@@ -577,3 +577,659 @@ item (FEAT_TRAINS , ITEM_CI_1906_DB, 7234)
 			cost_factor						: 175;
 			running_cost_factor				: switch_running_cost_CI_1906;
 			}}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11063-11074) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (CI_1906_BC_KPEV)
+spriteset (spriteset_spriteset_CI_1906_BC_KPEV_purchase, "gfx\CI_1906/CI_1906_BC_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_CI_1906_BC_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\CI_1906/CI_1906_BC_KPEV_1x_32bpp.png", "gfx\CI_1906/CI_1906_BC_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV 3-axle Gangway Coach - 2nd/3rd class (BC) (ID 11063, variant_group 7232)
+item (FEAT_TRAINS, ITEM_CI_1906_KPEV_BC, 11063)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_CI_1906_KPEV_BC);
+						variant_group:					7232;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1906,01,01);
+						model_life: 					50;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					50;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_CI_1906_BC_KPEV;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_CI_1906_BC_KPEV_purchase;
+			cost_factor						: 175;
+			running_cost_factor				: switch_running_cost_CI_1906;
+			}}
+
+// Purchase sprite (CI_1906_C_KPEV)
+spriteset (spriteset_spriteset_CI_1906_C_KPEV_purchase, "gfx\CI_1906/CI_1906_C_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_CI_1906_C_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\CI_1906/CI_1906_C_KPEV_1x_32bpp.png", "gfx\CI_1906/CI_1906_C_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV 3-axle Gangway Coach - 3rd class (C) (ID 11064, variant_group 7232)
+item (FEAT_TRAINS, ITEM_CI_1906_KPEV_C, 11064)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_CI_1906_KPEV_C);
+						variant_group:					7232;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1906,01,01);
+						model_life: 					50;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					50;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_CI_1906_C_KPEV;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_CI_1906_C_KPEV_purchase;
+			cost_factor						: 175;
+			running_cost_factor				: switch_running_cost_CI_1906;
+			}}
+
+// Purchase sprite (CI_1906_CD_KPEV)
+spriteset (spriteset_spriteset_CI_1906_CD_KPEV_purchase, "gfx\CI_1906/CI_1906_CD_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_CI_1906_CD_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\CI_1906/CI_1906_CD_KPEV_1x_32bpp.png", "gfx\CI_1906/CI_1906_CD_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV 3-axle Gangway Coach - 3rd/4th class (CD) (ID 11065, variant_group 7232)
+item (FEAT_TRAINS, ITEM_CI_1906_KPEV_CD, 11065)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_CI_1906_KPEV_CD);
+						variant_group:					7232;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1906,01,01);
+						model_life: 					50;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					50;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_CI_1906_CD_KPEV;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_CI_1906_CD_KPEV_purchase;
+			cost_factor						: 175;
+			running_cost_factor				: switch_running_cost_CI_1906;
+			}}
+
+// Purchase sprite (CI_1906_D_KPEV)
+spriteset (spriteset_spriteset_CI_1906_D_KPEV_purchase, "gfx\CI_1906/CI_1906_D_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_CI_1906_D_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\CI_1906/CI_1906_D_KPEV_1x_32bpp.png", "gfx\CI_1906/CI_1906_D_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV 3-axle Gangway Coach - 4th class (D) (ID 11066, variant_group 7232)
+item (FEAT_TRAINS, ITEM_CI_1906_KPEV_D, 11066)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_CI_1906_KPEV_D);
+						variant_group:					7232;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1906,01,01);
+						model_life: 					50;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					50;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_CI_1906_D_KPEV;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_CI_1906_D_KPEV_purchase;
+			cost_factor						: 175;
+			running_cost_factor				: switch_running_cost_CI_1906;
+			}}
+
+// Purchase sprite (CI_1906_BC_DRG)
+spriteset (spriteset_spriteset_CI_1906_BC_DRG_purchase, "gfx\CI_1906/CI_1906_BC_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_CI_1906_BC_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\CI_1906/CI_1906_BC_DRG_1x_32bpp.png", "gfx\CI_1906/CI_1906_BC_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG 3-axle Gangway Coach - 2nd/3rd class (BC) (ID 11067, variant_group 7233)
+item (FEAT_TRAINS, ITEM_CI_1906_DRG_BC, 11067)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_CI_1906_DRG_BC);
+						variant_group:					7233;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					36;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					50;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_CI_1906_BC_DRG;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_CI_1906_BC_DRG_purchase;
+			cost_factor						: 175;
+			running_cost_factor				: switch_running_cost_CI_1906;
+			}}
+
+// Purchase sprite (CI_1906_C_DRG)
+spriteset (spriteset_spriteset_CI_1906_C_DRG_purchase, "gfx\CI_1906/CI_1906_C_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_CI_1906_C_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\CI_1906/CI_1906_C_DRG_1x_32bpp.png", "gfx\CI_1906/CI_1906_C_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG 3-axle Gangway Coach - 3rd class (C) (ID 11068, variant_group 7233)
+item (FEAT_TRAINS, ITEM_CI_1906_DRG_C, 11068)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_CI_1906_DRG_C);
+						variant_group:					7233;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					36;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					50;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_CI_1906_C_DRG;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_CI_1906_C_DRG_purchase;
+			cost_factor						: 175;
+			running_cost_factor				: switch_running_cost_CI_1906;
+			}}
+
+// Purchase sprite (CI_1906_CD_DRG)
+spriteset (spriteset_spriteset_CI_1906_CD_DRG_purchase, "gfx\CI_1906/CI_1906_CD_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_CI_1906_CD_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\CI_1906/CI_1906_CD_DRG_1x_32bpp.png", "gfx\CI_1906/CI_1906_CD_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG 3-axle Gangway Coach - 3rd/4th class (CD) (ID 11069, variant_group 7233)
+item (FEAT_TRAINS, ITEM_CI_1906_DRG_CD, 11069)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_CI_1906_DRG_CD);
+						variant_group:					7233;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					36;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					50;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_CI_1906_CD_DRG;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_CI_1906_CD_DRG_purchase;
+			cost_factor						: 175;
+			running_cost_factor				: switch_running_cost_CI_1906;
+			}}
+
+// Purchase sprite (CI_1906_D_DRG)
+spriteset (spriteset_spriteset_CI_1906_D_DRG_purchase, "gfx\CI_1906/CI_1906_D_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_CI_1906_D_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\CI_1906/CI_1906_D_DRG_1x_32bpp.png", "gfx\CI_1906/CI_1906_D_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG 3-axle Gangway Coach - 4th class (D) (ID 11070, variant_group 7233)
+item (FEAT_TRAINS, ITEM_CI_1906_DRG_D, 11070)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_CI_1906_DRG_D);
+						variant_group:					7233;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					36;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					50;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_CI_1906_D_DRG;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_CI_1906_D_DRG_purchase;
+			cost_factor						: 175;
+			running_cost_factor				: switch_running_cost_CI_1906;
+			}}
+
+// Purchase sprite (CI_1906_BC_DB)
+spriteset (spriteset_spriteset_CI_1906_BC_DB_purchase, "gfx\CI_1906/CI_1906_BC_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_CI_1906_BC_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\CI_1906/CI_1906_BC_DB_1x_32bpp.png", "gfx\CI_1906/CI_1906_BC_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB 3-axle Gangway Coach - 2nd/3rd class (BC) (ID 11071, variant_group 7234)
+item (FEAT_TRAINS, ITEM_CI_1906_DB_BC, 11071)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_CI_1906_DB_BC);
+						variant_group:					7234;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					4;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					50;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_CI_1906_BC_DB;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_CI_1906_BC_DB_purchase;
+			cost_factor						: 175;
+			running_cost_factor				: switch_running_cost_CI_1906;
+			}}
+
+// Purchase sprite (CI_1906_C_DB)
+spriteset (spriteset_spriteset_CI_1906_C_DB_purchase, "gfx\CI_1906/CI_1906_C_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_CI_1906_C_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\CI_1906/CI_1906_C_DB_1x_32bpp.png", "gfx\CI_1906/CI_1906_C_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB 3-axle Gangway Coach - 3rd class (C) (ID 11072, variant_group 7234)
+item (FEAT_TRAINS, ITEM_CI_1906_DB_C, 11072)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_CI_1906_DB_C);
+						variant_group:					7234;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					4;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					50;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_CI_1906_C_DB;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_CI_1906_C_DB_purchase;
+			cost_factor						: 175;
+			running_cost_factor				: switch_running_cost_CI_1906;
+			}}
+
+// Purchase sprite (CI_1906_CD_DB)
+spriteset (spriteset_spriteset_CI_1906_CD_DB_purchase, "gfx\CI_1906/CI_1906_CD_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_CI_1906_CD_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\CI_1906/CI_1906_CD_DB_1x_32bpp.png", "gfx\CI_1906/CI_1906_CD_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB 3-axle Gangway Coach - 3rd/4th class (CD) (ID 11073, variant_group 7234)
+item (FEAT_TRAINS, ITEM_CI_1906_DB_CD, 11073)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_CI_1906_DB_CD);
+						variant_group:					7234;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					4;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					50;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_CI_1906_CD_DB;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_CI_1906_CD_DB_purchase;
+			cost_factor						: 175;
+			running_cost_factor				: switch_running_cost_CI_1906;
+			}}
+
+// Purchase sprite (CI_1906_D_DB)
+spriteset (spriteset_spriteset_CI_1906_D_DB_purchase, "gfx\CI_1906/CI_1906_D_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_CI_1906_D_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\CI_1906/CI_1906_D_DB_1x_32bpp.png", "gfx\CI_1906/CI_1906_D_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB 3-axle Gangway Coach - 4th class (D) (ID 11074, variant_group 7234)
+item (FEAT_TRAINS, ITEM_CI_1906_DB_D, 11074)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_CI_1906_DB_D);
+						variant_group:					7234;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					4;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					50;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_CI_1906_D_DB;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_CI_1906_D_DB_purchase;
+			cost_factor						: 175;
+			running_cost_factor				: switch_running_cost_CI_1906;
+			}}

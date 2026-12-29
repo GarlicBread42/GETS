@@ -698,3 +698,694 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_NUERNBERG, 7896)
 			running_cost_factor				: switch_running_cost_X_Wagen;					
 			 }
 		}
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11169-11178) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (X_Wagen_B_orange)
+spriteset (spriteset_spriteset_X_Wagen_B_orange_purchase, "gfx\X_Wagen/X_Wagen_B_orange_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_X_Wagen_B_orange_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\X_Wagen/X_Wagen_B_orange_1x_32bpp.png", "gfx\X_Wagen/X_Wagen_B_orange_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_X_WAGEN_ORANGE_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_X_WAGEN_ORANGE_B_graphics, position_in_articulated_veh  % 3) {
+        0:     spriteset_empty;
+        1:     return switch_spritestack_X_Wagen_B_orange;
+        2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_X_WAGEN_ORANGE_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_X_WAGEN_ORANGE_B, extra_callback_info1) {
+        1 .. 2: return ITEM_X_WAGEN_ORANGE_B;
+            return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB X-Wagen S-Bahn Coach kieselgrau/orange livery - 2nd class (ID 11169, variant_group 7892)
+item (FEAT_TRAINS, ITEM_X_WAGEN_ORANGE_B, 11169)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_X_WAGEN_ORANGE_B);
+						variant_group:					7892;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1979,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					34;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_X_WAGEN_ORANGE_B_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_X_Wagen;
+			articulated_part				: switch_articulated_ITEM_X_WAGEN_ORANGE_B;
+			purchase						: spriteset_spriteset_X_Wagen_B_orange_purchase;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_X_Wagen;					
+			 }
+		}
+
+// Purchase sprite (X_Wagen_AB_orange)
+spriteset (spriteset_spriteset_X_Wagen_AB_orange_purchase, "gfx\X_Wagen/X_Wagen_AB_orange_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_X_Wagen_AB_orange_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\X_Wagen/X_Wagen_AB_orange_1x_32bpp.png", "gfx\X_Wagen/X_Wagen_AB_orange_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_X_WAGEN_ORANGE_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_X_WAGEN_ORANGE_AB_graphics, position_in_articulated_veh  % 3) {
+        0:     spriteset_empty;
+        1:     return switch_spritestack_X_Wagen_AB_orange;
+        2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_X_WAGEN_ORANGE_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_X_WAGEN_ORANGE_AB, extra_callback_info1) {
+        1 .. 2: return ITEM_X_WAGEN_ORANGE_AB;
+            return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB X-Wagen S-Bahn Coach kieselgrau/orange livery - 1st/2nd class (ID 11170, variant_group 7892)
+item (FEAT_TRAINS, ITEM_X_WAGEN_ORANGE_AB, 11170)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_X_WAGEN_ORANGE_AB);
+						variant_group:					7892;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1979,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					34;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_X_WAGEN_ORANGE_AB_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_X_Wagen;
+			articulated_part				: switch_articulated_ITEM_X_WAGEN_ORANGE_AB;
+			purchase						: spriteset_spriteset_X_Wagen_AB_orange_purchase;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_X_Wagen;					
+			 }
+		}
+
+switch (FEAT_TRAINS, SELF, switch_spritestack_ITEM_X_WAGEN_JAEGER_B_purchase, [STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100), getbits(extra_callback_info1, 8, 8)]) {
+	0: spriteset_X_Wagen_B_orange_purchase;
+	1: spriteset_X_Wagen_overlay_Jaeger_purchase;
+}
+
+// Fixed graphics switch for ITEM_X_WAGEN_JAEGER_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_X_WAGEN_JAEGER_B_graphics, position_in_articulated_veh  % 3) {
+        0:     spriteset_empty;
+        1:     return switch_spritestack_X_Wagen_B_Jaeger;
+        2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_X_WAGEN_JAEGER_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_X_WAGEN_JAEGER_B, extra_callback_info1) {
+        1 .. 2: return ITEM_X_WAGEN_JAEGER_B;
+            return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB X-Wagen S-Bahn Coach kieselgrau/orange livery w/ commercials - 2nd class (ID 11171, variant_group 7893)
+item (FEAT_TRAINS, ITEM_X_WAGEN_JAEGER_B, 11171)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_X_WAGEN_JAEGER_B);
+						variant_group:					7893;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1979,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					34;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_X_WAGEN_JAEGER_B_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_X_Wagen;
+			articulated_part				: switch_articulated_ITEM_X_WAGEN_JAEGER_B;
+			purchase						: switch_spritestack_ITEM_X_WAGEN_JAEGER_B_purchase;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_X_Wagen;					
+			 }
+		}
+
+// Purchase sprite (X_Wagen_AB_orange)
+spriteset (spriteset_X_Wagen_AB_orange_purchase, "gfx\X_Wagen/X_Wagen_AB_orange_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_X_Wagen_AB_orange_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\X_Wagen/X_Wagen_AB_orange_1x_32bpp.png", "gfx\X_Wagen/X_Wagen_AB_orange_1x_mask.png")
+	{template_purchase(0, 0)}
+
+switch (FEAT_TRAINS, SELF, switch_spritestack_ITEM_X_WAGEN_JAEGER_AB_purchase, [STORE_TEMP((getbits(extra_callback_info1, 8, 8) < 1 ? CB_FLAG_MORE_SPRITES : 0) | PALETTE_USE_DEFAULT, 0x100), getbits(extra_callback_info1, 8, 8)]) {
+	0: spriteset_X_Wagen_AB_orange_purchase;
+	1: spriteset_X_Wagen_overlay_Jaeger_purchase;
+}
+
+// Fixed graphics switch for ITEM_X_WAGEN_JAEGER_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_X_WAGEN_JAEGER_AB_graphics, position_in_articulated_veh  % 3) {
+        0:     spriteset_empty;
+        1:     return switch_spritestack_X_Wagen_AB_Jaeger;
+        2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_X_WAGEN_JAEGER_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_X_WAGEN_JAEGER_AB, extra_callback_info1) {
+        1 .. 2: return ITEM_X_WAGEN_JAEGER_AB;
+            return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB X-Wagen S-Bahn Coach kieselgrau/orange livery w/ commercials - 1st/2nd class (ID 11172, variant_group 7893)
+item (FEAT_TRAINS, ITEM_X_WAGEN_JAEGER_AB, 11172)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_X_WAGEN_JAEGER_AB);
+						variant_group:					7893;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1979,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					34;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_X_WAGEN_JAEGER_AB_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_X_Wagen;
+			articulated_part				: switch_articulated_ITEM_X_WAGEN_JAEGER_AB;
+			purchase						: switch_spritestack_ITEM_X_WAGEN_JAEGER_AB_purchase;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_X_Wagen;					
+			 }
+		}
+
+// Purchase sprite (X_Wagen_B_sbahn)
+spriteset (spriteset_spriteset_X_Wagen_B_sbahn_purchase, "gfx\X_Wagen/X_Wagen_B_sbahn_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_X_Wagen_B_sbahn_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\X_Wagen/X_Wagen_B_sbahn_1x_32bpp.png", "gfx\X_Wagen/X_Wagen_B_sbahn_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_X_WAGEN_SBAHN_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_X_WAGEN_SBAHN_B_graphics, position_in_articulated_veh  % 3) {
+        0:     spriteset_empty;
+        1:     return switch_spritestack_X_Wagen_B_sbahn;
+        2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_X_WAGEN_SBAHN_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_X_WAGEN_SBAHN_B, extra_callback_info1) {
+        1 .. 2: return ITEM_X_WAGEN_SBAHN_B;
+            return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB X-Wagen S-Bahn Coach 1987 S-Bahn livery - 2nd class (ID 11173, variant_group 7894)
+item (FEAT_TRAINS, ITEM_X_WAGEN_SBAHN_B, 11173)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_X_WAGEN_SBAHN_B);
+						variant_group:					7894;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1987,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					34;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_X_WAGEN_SBAHN_B_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_X_Wagen;
+			articulated_part				: switch_articulated_ITEM_X_WAGEN_SBAHN_B;
+			purchase						: spriteset_spriteset_X_Wagen_B_sbahn_purchase;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_X_Wagen;					
+			 }
+		}
+
+// Purchase sprite (X_Wagen_AB_sbahn)
+spriteset (spriteset_spriteset_X_Wagen_AB_sbahn_purchase, "gfx\X_Wagen/X_Wagen_AB_sbahn_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_X_Wagen_AB_sbahn_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\X_Wagen/X_Wagen_AB_sbahn_1x_32bpp.png", "gfx\X_Wagen/X_Wagen_AB_sbahn_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_X_WAGEN_SBAHN_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_X_WAGEN_SBAHN_AB_graphics, position_in_articulated_veh  % 3) {
+        0:     spriteset_empty;
+        1:     return switch_spritestack_X_Wagen_AB_sbahn;
+        2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_X_WAGEN_SBAHN_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_X_WAGEN_SBAHN_AB, extra_callback_info1) {
+        1 .. 2: return ITEM_X_WAGEN_SBAHN_AB;
+            return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB X-Wagen S-Bahn Coach 1987 S-Bahn livery - 1st/2nd class (ID 11174, variant_group 7894)
+item (FEAT_TRAINS, ITEM_X_WAGEN_SBAHN_AB, 11174)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_X_WAGEN_SBAHN_AB);
+						variant_group:					7894;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1987,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					34;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_X_WAGEN_SBAHN_AB_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_X_Wagen;
+			articulated_part				: switch_articulated_ITEM_X_WAGEN_SBAHN_AB;
+			purchase						: spriteset_spriteset_X_Wagen_AB_sbahn_purchase;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_X_Wagen;					
+			 }
+		}
+
+// Purchase sprite (X_Wagen_B_verkehrsrot)
+spriteset (spriteset_spriteset_X_Wagen_B_verkehrsrot_purchase, "gfx\X_Wagen/X_Wagen_B_verkehrsrot_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_X_Wagen_B_verkehrsrot_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\X_Wagen/X_Wagen_B_verkehrsrot_1x_32bpp.png", "gfx\X_Wagen/X_Wagen_B_verkehrsrot_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_X_WAGEN_VERKEHRSROT_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_X_WAGEN_VERKEHRSROT_B_graphics, position_in_articulated_veh  % 3) {
+        0:     spriteset_empty;
+        1:     return switch_spritestack_X_Wagen_B_verkehrsrot;
+        2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_X_WAGEN_VERKEHRSROT_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_X_WAGEN_VERKEHRSROT_B, extra_callback_info1) {
+        1 .. 2: return ITEM_X_WAGEN_VERKEHRSROT_B;
+            return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB X-Wagen S-Bahn Coach traffic red livery - 2nd class (ID 11175, variant_group 7895)
+item (FEAT_TRAINS, ITEM_X_WAGEN_VERKEHRSROT_B, 11175)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_X_WAGEN_VERKEHRSROT_B);
+						variant_group:					7895;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					34;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_X_WAGEN_VERKEHRSROT_B_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_X_Wagen;
+			articulated_part				: switch_articulated_ITEM_X_WAGEN_VERKEHRSROT_B;
+			purchase						: spriteset_spriteset_X_Wagen_B_verkehrsrot_purchase;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_X_Wagen;					
+			 }
+		}
+
+// Purchase sprite (X_Wagen_AB_verkehrsrot)
+spriteset (spriteset_spriteset_X_Wagen_AB_verkehrsrot_purchase, "gfx\X_Wagen/X_Wagen_AB_verkehrsrot_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_X_Wagen_AB_verkehrsrot_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\X_Wagen/X_Wagen_AB_verkehrsrot_1x_32bpp.png", "gfx\X_Wagen/X_Wagen_AB_verkehrsrot_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_X_WAGEN_VERKEHRSROT_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_X_WAGEN_VERKEHRSROT_AB_graphics, position_in_articulated_veh  % 3) {
+        0:     spriteset_empty;
+        1:     return switch_spritestack_X_Wagen_AB_verkehrsrot;
+        2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_X_WAGEN_VERKEHRSROT_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_X_WAGEN_VERKEHRSROT_AB, extra_callback_info1) {
+        1 .. 2: return ITEM_X_WAGEN_VERKEHRSROT_AB;
+            return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB X-Wagen S-Bahn Coach traffic red livery - 1st/2nd class (ID 11176, variant_group 7895)
+item (FEAT_TRAINS, ITEM_X_WAGEN_VERKEHRSROT_AB, 11176)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_X_WAGEN_VERKEHRSROT_AB);
+						variant_group:					7895;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					34;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_X_WAGEN_VERKEHRSROT_AB_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_X_Wagen;
+			articulated_part				: switch_articulated_ITEM_X_WAGEN_VERKEHRSROT_AB;
+			purchase						: spriteset_spriteset_X_Wagen_AB_verkehrsrot_purchase;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_X_Wagen;					
+			 }
+		}
+
+// Purchase sprite (X_Wagen_B_Nuernberg)
+spriteset (spriteset_spriteset_X_Wagen_B_Nuernberg_purchase, "gfx\X_Wagen/X_Wagen_B_Nuernberg_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_X_Wagen_B_Nuernberg_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\X_Wagen/X_Wagen_B_Nuernberg_1x_32bpp.png", "gfx\X_Wagen/X_Wagen_B_Nuernberg_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_X_WAGEN_NUERNBERG_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_X_WAGEN_NUERNBERG_B_graphics, position_in_articulated_veh  % 3) {
+        0:     spriteset_empty;
+        1:     return switch_spritestack_X_Wagen_B_Nuernberg;
+        2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_X_WAGEN_NUERNBERG_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_X_WAGEN_NUERNBERG_B, extra_callback_info1) {
+        1 .. 2: return ITEM_X_WAGEN_NUERNBERG_B;
+            return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB X-Wagen S-Bahn Coach S-Bahn Nürnberg livery - 2nd class (ID 11177, variant_group 7896)
+item (FEAT_TRAINS, ITEM_X_WAGEN_NUERNBERG_B, 11177)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_X_WAGEN_NUERNBERG_B);
+						variant_group:					7896;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2001,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					34;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_X_WAGEN_NUERNBERG_B_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_X_Wagen;
+			articulated_part				: switch_articulated_ITEM_X_WAGEN_NUERNBERG_B;
+			purchase						: spriteset_spriteset_X_Wagen_B_Nuernberg_purchase;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_X_Wagen;					
+			 }
+		}
+
+// Purchase sprite (X_Wagen_AB_Nuernberg)
+spriteset (spriteset_spriteset_X_Wagen_AB_Nuernberg_purchase, "gfx\X_Wagen/X_Wagen_AB_Nuernberg_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_X_Wagen_AB_Nuernberg_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\X_Wagen/X_Wagen_AB_Nuernberg_1x_32bpp.png", "gfx\X_Wagen/X_Wagen_AB_Nuernberg_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_X_WAGEN_NUERNBERG_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_X_WAGEN_NUERNBERG_AB_graphics, position_in_articulated_veh  % 3) {
+        0:     spriteset_empty;
+        1:     return switch_spritestack_X_Wagen_AB_Nuernberg;
+        2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_X_WAGEN_NUERNBERG_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_X_WAGEN_NUERNBERG_AB, extra_callback_info1) {
+        1 .. 2: return ITEM_X_WAGEN_NUERNBERG_AB;
+            return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB X-Wagen S-Bahn Coach S-Bahn Nürnberg livery - 1st/2nd class (ID 11178, variant_group 7896)
+item (FEAT_TRAINS, ITEM_X_WAGEN_NUERNBERG_AB, 11178)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_X_WAGEN_NUERNBERG_AB);
+						variant_group:					7896;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2001,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					34;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_X_WAGEN_NUERNBERG_AB_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_X_Wagen;
+			articulated_part				: switch_articulated_ITEM_X_WAGEN_NUERNBERG_AB;
+			purchase						: spriteset_spriteset_X_Wagen_AB_Nuernberg_purchase;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_X_Wagen;					
+			 }
+		}

@@ -362,3 +362,335 @@ item (FEAT_TRAINS , ITEM_COACH_1891_DRG, 7213)
 			cost_factor						: 170;
 			running_cost_factor				: switch_running_cost_Coach_1891;
 			}}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11010-11015) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (Coach_1891_KPEV_AB)
+spriteset (spriteset_spriteset_Coach_1891_KPEV_AB_purchase, "gfx\Coach_1891/Coach_1891_KPEV_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Coach_1891_KPEV_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Coach_1891/Coach_1891_KPEV_AB_1x_32bpp.png", "gfx\Coach_1891/Coach_1891_KPEV_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV Plattform Coach - 1st/2nd class (AB) (ID 11010, variant_group 7212)
+item (FEAT_TRAINS, ITEM_COACH_1891_KPEV_AB, 11010)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_COACH_1891_KPEV_AB);
+						variant_group:					7212;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1891,01,01);
+						model_life: 					47;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						14 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					38;
+						ai_engine_rank: 				0;
+						length: 						7;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_Coach_1891_KPEV_AB;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Coach_1891_KPEV_AB_purchase;
+			cost_factor						: 170;
+			running_cost_factor				: switch_running_cost_Coach_1891;
+			}}
+
+// Purchase sprite (Coach_1891_KPEV_C)
+spriteset (spriteset_spriteset_Coach_1891_KPEV_C_purchase, "gfx\Coach_1891/Coach_1891_KPEV_C_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Coach_1891_KPEV_C_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Coach_1891/Coach_1891_KPEV_C_1x_32bpp.png", "gfx\Coach_1891/Coach_1891_KPEV_C_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV Plattform Coach - 3rd class (C) (ID 11011, variant_group 7212)
+item (FEAT_TRAINS, ITEM_COACH_1891_KPEV_C, 11011)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_COACH_1891_KPEV_C);
+						variant_group:					7212;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1891,01,01);
+						model_life: 					47;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						14 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					38;
+						ai_engine_rank: 				0;
+						length: 						7;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_Coach_1891_KPEV_C;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Coach_1891_KPEV_C_purchase;
+			cost_factor						: 170;
+			running_cost_factor				: switch_running_cost_Coach_1891;
+			}}
+
+// Purchase sprite (Coach_1891_KPEV_CD)
+spriteset (spriteset_spriteset_Coach_1891_KPEV_CD_purchase, "gfx\Coach_1891/Coach_1891_KPEV_CD_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Coach_1891_KPEV_CD_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Coach_1891/Coach_1891_KPEV_CD_1x_32bpp.png", "gfx\Coach_1891/Coach_1891_KPEV_CD_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV Plattform Coach - 3rd/4th class (CD) (ID 11012, variant_group 7212)
+item (FEAT_TRAINS, ITEM_COACH_1891_KPEV_CD, 11012)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_COACH_1891_KPEV_CD);
+						variant_group:					7212;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1891,01,01);
+						model_life: 					47;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						14 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					38;
+						ai_engine_rank: 				0;
+						length: 						7;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_Coach_1891_KPEV_CD;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Coach_1891_KPEV_CD_purchase;
+			cost_factor						: 170;
+			running_cost_factor				: switch_running_cost_Coach_1891;
+			}}
+
+// Purchase sprite (Coach_1891_KPEV_D)
+spriteset (spriteset_spriteset_Coach_1891_KPEV_D_purchase, "gfx\Coach_1891/Coach_1891_KPEV_D_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Coach_1891_KPEV_D_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Coach_1891/Coach_1891_KPEV_D_1x_32bpp.png", "gfx\Coach_1891/Coach_1891_KPEV_D_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV Plattform Coach - 4th class (D) (ID 11013, variant_group 7212)
+item (FEAT_TRAINS, ITEM_COACH_1891_KPEV_D, 11013)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_COACH_1891_KPEV_D);
+						variant_group:					7212;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1891,01,01);
+						model_life: 					47;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						14 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					38;
+						ai_engine_rank: 				0;
+						length: 						7;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_Coach_1891_KPEV_D;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Coach_1891_KPEV_D_purchase;
+			cost_factor						: 170;
+			running_cost_factor				: switch_running_cost_Coach_1891;
+			}}
+
+// Purchase sprite (Coach_1891_DRG_AB)
+spriteset (spriteset_spriteset_Coach_1891_DRG_AB_purchase, "gfx\Coach_1891/Coach_1891_DRG_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Coach_1891_DRG_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Coach_1891/Coach_1891_DRG_AB_1x_32bpp.png", "gfx\Coach_1891/Coach_1891_DRG_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG Plattform Coach - 1st/2nd class (AB) (ID 11014, variant_group 7213)
+item (FEAT_TRAINS, ITEM_COACH_1891_DRG_AB, 11014)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_COACH_1891_DRG_AB);
+						variant_group:					7213;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					18;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						14 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					38;
+						ai_engine_rank: 				0;
+						length: 						7;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_Coach_1891_DRG_AB;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Coach_1891_DRG_AB_purchase;
+			cost_factor						: 170;
+			running_cost_factor				: switch_running_cost_Coach_1891;
+			}}
+
+// Purchase sprite (Coach_1891_DRG_D)
+spriteset (spriteset_spriteset_Coach_1891_DRG_D_purchase, "gfx\Coach_1891/Coach_1891_DRG_D_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Coach_1891_DRG_D_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Coach_1891/Coach_1891_DRG_D_1x_32bpp.png", "gfx\Coach_1891/Coach_1891_DRG_D_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG Plattform Coach - 4th class (D) (ID 11015, variant_group 7213)
+item (FEAT_TRAINS, ITEM_COACH_1891_DRG_D, 11015)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_COACH_1891_DRG_D);
+						variant_group:					7213;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					18;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						14 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					38;
+						ai_engine_rank: 				0;
+						length: 						7;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_Coach_1891_DRG_D;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Coach_1891_DRG_D_purchase;
+			cost_factor						: 170;
+			running_cost_factor				: switch_running_cost_Coach_1891;
+			}}

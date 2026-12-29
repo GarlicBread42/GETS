@@ -1461,3 +1461,1373 @@ item (FEAT_TRAINS , ITEM_MZ_COACH_ALEX, 7786)
 			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
 			}
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11256-11275) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (MZ_A1_TEE)
+spriteset (spriteset_spriteset_MZ_A1_TEE_purchase, "gfx\MZ_WAGEN/MZ_A1_TEE_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_A1_TEE_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_A1_TEE_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_A1_TEE_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_TEE_A1
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_TEE_A1_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_TEE_A1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_TEE_A1
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_TEE_A1, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_TEE_A1;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches IC 79/TEE livery - 1st class (var. 1) (ID 11256, variant_group 7777)
+item (FEAT_TRAINS, ITEM_MZ_COACH_TEE_A1, 11256)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_TEE_A1);
+						variant_group:					7777;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1978,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_TEE_A1_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_TEE_A1;
+			purchase						: spriteset_spriteset_MZ_A1_TEE_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_A2_TEE)
+spriteset (spriteset_spriteset_MZ_A2_TEE_purchase, "gfx\MZ_WAGEN/MZ_A2_TEE_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_A2_TEE_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_A2_TEE_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_A2_TEE_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_TEE_A2
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_TEE_A2_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_TEE_A2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_TEE_A2
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_TEE_A2, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_TEE_A2;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches IC 79/TEE livery - 1st class (var. 2) (ID 11257, variant_group 7777)
+item (FEAT_TRAINS, ITEM_MZ_COACH_TEE_A2, 11257)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_TEE_A2);
+						variant_group:					7777;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1978,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_TEE_A2_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_TEE_A2;
+			purchase						: spriteset_spriteset_MZ_A2_TEE_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_A3_TEE)
+spriteset (spriteset_spriteset_MZ_A3_TEE_purchase, "gfx\MZ_WAGEN/MZ_A3_TEE_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_A3_TEE_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_A3_TEE_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_A3_TEE_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_TEE_A3
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_TEE_A3_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_TEE_A3;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_TEE_A3
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_TEE_A3, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_TEE_A3;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches IC 79/TEE livery - 1st class (var. 3) (ID 11258, variant_group 7777)
+item (FEAT_TRAINS, ITEM_MZ_COACH_TEE_A3, 11258)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_TEE_A3);
+						variant_group:					7777;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1978,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_TEE_A3_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_TEE_A3;
+			purchase						: spriteset_spriteset_MZ_A3_TEE_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_B_TEE)
+spriteset (spriteset_spriteset_MZ_B_TEE_purchase, "gfx\MZ_WAGEN/MZ_B_TEE_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_B_TEE_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_B_TEE_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_B_TEE_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_TEE_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_TEE_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_TEE_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_TEE_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_TEE_B, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_TEE_B;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches IC 79/TEE livery - 2nd class (ID 11259, variant_group 7777)
+item (FEAT_TRAINS, ITEM_MZ_COACH_TEE_B, 11259)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_TEE_B);
+						variant_group:					7777;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1978,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_TEE_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_TEE_B;
+			purchase						: spriteset_spriteset_MZ_B_TEE_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_A1_ICOLD)
+spriteset (spriteset_spriteset_MZ_A1_ICOLD_purchase, "gfx\MZ_WAGEN/MZ_A1_ICOLD_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_A1_ICOLD_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_A1_ICOLD_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_A1_ICOLD_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_ICOLD_A1
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_ICOLD_A1_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_ICOLD_A1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_ICOLD_A1
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_ICOLD_A1, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_ICOLD_A1;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches (old) InterCity livery - 1st class (var. 1) (ID 11260, variant_group 7778)
+item (FEAT_TRAINS, ITEM_MZ_COACH_ICOLD_A1, 11260)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_ICOLD_A1);
+						variant_group:					7778;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1986,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_ICOLD_A1_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_ICOLD_A1;
+			purchase						: spriteset_spriteset_MZ_A1_ICOLD_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_A2_ICOLD)
+spriteset (spriteset_spriteset_MZ_A2_ICOLD_purchase, "gfx\MZ_WAGEN/MZ_A2_ICOLD_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_A2_ICOLD_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_A2_ICOLD_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_A2_ICOLD_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_ICOLD_A2
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_ICOLD_A2_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_ICOLD_A2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_ICOLD_A2
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_ICOLD_A2, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_ICOLD_A2;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches (old) InterCity livery - 1st class (var. 2) (ID 11261, variant_group 7778)
+item (FEAT_TRAINS, ITEM_MZ_COACH_ICOLD_A2, 11261)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_ICOLD_A2);
+						variant_group:					7778;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1986,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_ICOLD_A2_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_ICOLD_A2;
+			purchase						: spriteset_spriteset_MZ_A2_ICOLD_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_A3_ICOLD)
+spriteset (spriteset_spriteset_MZ_A3_ICOLD_purchase, "gfx\MZ_WAGEN/MZ_A3_ICOLD_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_A3_ICOLD_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_A3_ICOLD_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_A3_ICOLD_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_ICOLD_A3
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_ICOLD_A3_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_ICOLD_A3;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_ICOLD_A3
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_ICOLD_A3, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_ICOLD_A3;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches (old) InterCity livery - 1st class (var. 3) (ID 11262, variant_group 7778)
+item (FEAT_TRAINS, ITEM_MZ_COACH_ICOLD_A3, 11262)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_ICOLD_A3);
+						variant_group:					7778;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1986,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_ICOLD_A3_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_ICOLD_A3;
+			purchase						: spriteset_spriteset_MZ_A3_ICOLD_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_B_ICOLD)
+spriteset (spriteset_spriteset_MZ_B_ICOLD_purchase, "gfx\MZ_WAGEN/MZ_B_ICOLD_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_B_ICOLD_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_B_ICOLD_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_B_ICOLD_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_ICOLD_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_ICOLD_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_ICOLD_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_ICOLD_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_ICOLD_B, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_ICOLD_B;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches (old) InterCity livery - 2nd class (ID 11263, variant_group 7778)
+item (FEAT_TRAINS, ITEM_MZ_COACH_ICOLD_B, 11263)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_ICOLD_B);
+						variant_group:					7778;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1986,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_ICOLD_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_ICOLD_B;
+			purchase						: spriteset_spriteset_MZ_B_ICOLD_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_A1_FERN)
+spriteset (spriteset_spriteset_MZ_A1_FERN_purchase, "gfx\MZ_WAGEN/MZ_A1_FERN_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_A1_FERN_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_A1_FERN_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_A1_FERN_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_FERN_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_FERN_A_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_FERN_A1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_FERN_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_FERN_A, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_FERN_A;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches DB Fernverkehr livery - 1st class (ID 11264, variant_group 7779)
+item (FEAT_TRAINS, ITEM_MZ_COACH_FERN_A, 11264)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_FERN_A);
+						variant_group:					7779;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_FERN_A_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_FERN_A;
+			purchase						: spriteset_spriteset_MZ_A1_FERN_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			
+			}
+		}
+
+// Purchase sprite (MZ_B_FERN)
+spriteset (spriteset_spriteset_MZ_B_FERN_purchase, "gfx\MZ_WAGEN/MZ_B_FERN_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_B_FERN_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_B_FERN_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_B_FERN_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_FERN_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_FERN_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_FERN_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_FERN_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_FERN_B, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_FERN_B;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches DB Fernverkehr livery - 2nd class (ID 11265, variant_group 7779)
+item (FEAT_TRAINS, ITEM_MZ_COACH_FERN_B, 11265)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_FERN_B);
+						variant_group:					7779;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_FERN_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_FERN_B;
+			purchase						: spriteset_spriteset_MZ_B_FERN_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			
+			}
+		}
+
+// Purchase sprite (MZ_A1_ICNEW)
+spriteset (spriteset_spriteset_MZ_A1_ICNEW_purchase, "gfx\MZ_WAGEN/MZ_A1_ICNEW_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_A1_ICNEW_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_A1_ICNEW_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_A1_ICNEW_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_ICNEW_A1
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_ICNEW_A1_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_ICNEW_A1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_ICNEW_A1
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_ICNEW_A1, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_ICNEW_A1;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches (new) InterCity livery - 1st class (var. 1) (ID 11266, variant_group 7780)
+item (FEAT_TRAINS, ITEM_MZ_COACH_ICNEW_A1, 11266)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_ICNEW_A1);
+						variant_group:					7780;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1999,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_ICNEW_A1_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_ICNEW_A1;
+			purchase						: spriteset_spriteset_MZ_A1_ICNEW_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_A2_ICNEW)
+spriteset (spriteset_spriteset_MZ_A2_ICNEW_purchase, "gfx\MZ_WAGEN/MZ_A2_ICNEW_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_A2_ICNEW_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_A2_ICNEW_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_A2_ICNEW_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_ICNEW_A2
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_ICNEW_A2_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_ICNEW_A2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_ICNEW_A2
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_ICNEW_A2, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_ICNEW_A2;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches (new) InterCity livery - 1st class (var. 2) (ID 11267, variant_group 7780)
+item (FEAT_TRAINS, ITEM_MZ_COACH_ICNEW_A2, 11267)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_ICNEW_A2);
+						variant_group:					7780;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1999,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_ICNEW_A2_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_ICNEW_A2;
+			purchase						: spriteset_spriteset_MZ_A2_ICNEW_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_A3_ICNEW)
+spriteset (spriteset_spriteset_MZ_A3_ICNEW_purchase, "gfx\MZ_WAGEN/MZ_A3_ICNEW_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_A3_ICNEW_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_A3_ICNEW_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_A3_ICNEW_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_ICNEW_A3
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_ICNEW_A3_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_ICNEW_A3;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_ICNEW_A3
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_ICNEW_A3, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_ICNEW_A3;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches (new) InterCity livery - 1st class (var. 3) (ID 11268, variant_group 7780)
+item (FEAT_TRAINS, ITEM_MZ_COACH_ICNEW_A3, 11268)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_ICNEW_A3);
+						variant_group:					7780;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1999,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_ICNEW_A3_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_ICNEW_A3;
+			purchase						: spriteset_spriteset_MZ_A3_ICNEW_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_B_ICNEW)
+spriteset (spriteset_spriteset_MZ_B_ICNEW_purchase, "gfx\MZ_WAGEN/MZ_B_ICNEW_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_B_ICNEW_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_B_ICNEW_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_B_ICNEW_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_ICNEW_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_ICNEW_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_ICNEW_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_ICNEW_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_ICNEW_B, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_ICNEW_B;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches (new) InterCity livery - 2nd class (ID 11269, variant_group 7780)
+item (FEAT_TRAINS, ITEM_MZ_COACH_ICNEW_B, 11269)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_ICNEW_B);
+						variant_group:					7780;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1999,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_ICNEW_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_ICNEW_B;
+			purchase						: spriteset_spriteset_MZ_B_ICNEW_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_A3_LAX)
+spriteset (spriteset_spriteset_MZ_A3_LAX_purchase, "gfx\MZ_WAGEN/MZ_A3_LAX_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_A3_LAX_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_A3_LAX_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_A3_LAX_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_LAX_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_LAX_A_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_LAX_A3;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_LAX_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_LAX_A, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_LAX_A;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches Lufthansa-Airport Express livery - 1st class (ID 11270, variant_group 7782)
+item (FEAT_TRAINS, ITEM_MZ_COACH_LAX_A, 11270)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_LAX_A);
+						variant_group:					7782;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1990,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_LAX_A_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_LAX_A;
+			purchase						: spriteset_spriteset_MZ_A3_LAX_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_B_LAX)
+spriteset (spriteset_spriteset_MZ_B_LAX_purchase, "gfx\MZ_WAGEN/MZ_B_LAX_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_B_LAX_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_B_LAX_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_B_LAX_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_LAX_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_LAX_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_LAX_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_LAX_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_LAX_B, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_LAX_B;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches Lufthansa-Airport Express livery - 2nd class (ID 11271, variant_group 7782)
+item (FEAT_TRAINS, ITEM_MZ_COACH_LAX_B, 11271)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_LAX_B);
+						variant_group:					7782;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1990,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_LAX_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_LAX_B;
+			purchase						: spriteset_spriteset_MZ_B_LAX_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_A3_BWX)
+spriteset (spriteset_spriteset_MZ_A3_BWX_purchase, "gfx\MZ_WAGEN/MZ_A3_BWX_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_A3_BWX_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_A3_BWX_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_A3_BWX_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_BWX_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_BWX_A_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_BWX_A3;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_BWX_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_BWX_A, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_BWX_A;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches Berlin-Warszwawa Express livery - 1st class (ID 11272, variant_group 7783)
+item (FEAT_TRAINS, ITEM_MZ_COACH_BWX_A, 11272)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_BWX_A);
+						variant_group:					7783;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2002,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_BWX_A_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_BWX_A;
+			purchase						: spriteset_spriteset_MZ_A3_BWX_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_B_BWX)
+spriteset (spriteset_spriteset_MZ_B_BWX_purchase, "gfx\MZ_WAGEN/MZ_B_BWX_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_B_BWX_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_B_BWX_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_B_BWX_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_BWX_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_BWX_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_BWX_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_BWX_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_BWX_B, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_BWX_B;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches Berlin-Warszwawa Express livery - 2nd class (ID 11273, variant_group 7783)
+item (FEAT_TRAINS, ITEM_MZ_COACH_BWX_B, 11273)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_BWX_B);
+						variant_group:					7783;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2002,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_BWX_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_BWX_B;
+			purchase						: spriteset_spriteset_MZ_B_BWX_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_AB_MNX)
+spriteset (spriteset_spriteset_MZ_AB_MNX_purchase, "gfx\MZ_WAGEN/MZ_AB_MNX_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_AB_MNX_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_AB_MNX_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_AB_MNX_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_MNX_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_MNX_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_MNX_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_MNX_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_MNX_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_MNX_AB;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches München-Nürnberg Express livery - 1st/2nd class (ID 11274, variant_group 7784)
+item (FEAT_TRAINS, ITEM_MZ_COACH_MNX_AB, 11274)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_MNX_AB);
+						variant_group:					7784;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2006,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_MNX_AB_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_MNX_AB;
+			purchase						: spriteset_spriteset_MZ_AB_MNX_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}
+
+// Purchase sprite (MZ_B_MNX)
+spriteset (spriteset_spriteset_MZ_B_MNX_purchase, "gfx\MZ_WAGEN/MZ_B_MNX_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_MZ_B_MNX_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\MZ_WAGEN/MZ_B_MNX_1x_32bpp.png", "gfx\MZ_WAGEN/MZ_B_MNX_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_MZ_COACH_MNX_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_MZ_COACH_MNX_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_MZ_MNX_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_MZ_COACH_MNX_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_MZ_COACH_MNX_B, extra_callback_info1) {
+							1 .. 2: return ITEM_MZ_COACH_MNX_B;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB mz-Coaches München-Nürnberg Express livery - 2nd class (ID 11275, variant_group 7784)
+item (FEAT_TRAINS, ITEM_MZ_COACH_MNX_B, 11275)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_MZ_COACH_MNX_B);
+						variant_group:					7784;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2006,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					27;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_MZ_COACH_MNX_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_MZ_COACH;
+			articulated_part				: switch_articulated_ITEM_MZ_COACH_MNX_B;
+			purchase						: spriteset_spriteset_MZ_B_MNX_purchase;
+			cost_factor						: 540;
+			running_cost_factor				: switch_running_cost_MZ_COACH;
+			purchase_running_cost_factor	: 2650;
+			cargo_age_period				: switch_cargo_aging_MZ_COACH;	
+			}
+		}

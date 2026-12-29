@@ -623,3 +623,149 @@ item (FEAT_TRAINS , ITEM_UICX_D_REGIO, 5926)
 			
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11286-11287) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (UICX_D_popfarben1)
+spriteset (spriteset_spriteset_UICX_D_popfarben1_purchase, "gfx\UICX/UICX_D_popfarben1_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_D_popfarben1_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_D_popfarben1_1x_32bpp.png", "gfx\UICX/UICX_D_popfarben1_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_D_POPFARBEN_V1
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_D_POPFARBEN_V1_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_D_popfarben1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_D_POPFARBEN_V1
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_D_POPFARBEN_V1, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_D_POPFARBEN_V1;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Baggage Coach popfarben livery - var. 1 (ID 11286, variant_group 5923)
+item (FEAT_TRAINS, ITEM_UICX_D_POPFARBEN_V1, 11286)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_D_POPFARBEN_V1);
+						variant_group:					5923;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1969,01,01);
+						model_life: 					39;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[MAIL, GOOD, VALU];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				MAIL;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_D_POPFARBEN_V1_graphics;
+			additional_text					: string(STR_DESC_UICX_D);
+			length							: switch_length_UICX_D;
+			articulated_part				: switch_articulated_ITEM_UICX_D_POPFARBEN_V1;
+			purchase						: spriteset_spriteset_UICX_D_popfarben1_purchase;
+			speed							: switch_speed_UICX_D;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX_D;				
+			
+			 }
+		}
+
+// Purchase sprite (UICX_D_popfarben2)
+spriteset (spriteset_spriteset_UICX_D_popfarben2_purchase, "gfx\UICX/UICX_D_popfarben2_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_D_popfarben2_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_D_popfarben2_1x_32bpp.png", "gfx\UICX/UICX_D_popfarben2_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_D_POPFARBEN_V2
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_D_POPFARBEN_V2_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_D_popfarben2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_D_POPFARBEN_V2
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_D_POPFARBEN_V2, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_D_POPFARBEN_V2;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Baggage Coach popfarben livery - var. 2 (ID 11287, variant_group 5923)
+item (FEAT_TRAINS, ITEM_UICX_D_POPFARBEN_V2, 11287)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_D_POPFARBEN_V2);
+						variant_group:					5923;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1969,01,01);
+						model_life: 					39;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[MAIL, GOOD, VALU];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				MAIL;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_D_POPFARBEN_V2_graphics;
+			additional_text					: string(STR_DESC_UICX_D);
+			length							: switch_length_UICX_D;
+			articulated_part				: switch_articulated_ITEM_UICX_D_POPFARBEN_V2;
+			purchase						: spriteset_spriteset_UICX_D_popfarben2_purchase;
+			speed							: switch_speed_UICX_D;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX_D;				
+			
+			 }
+		}

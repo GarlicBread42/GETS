@@ -444,3 +444,283 @@ item (FEAT_TRAINS , ITEM_UICX_HSW_OZEANBLAU, 5554)
 			running_cost_factor				: switch_running_cost_UICX_HSW;				
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11288-11291) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (UICX_HSW_blau)
+spriteset (spriteset_spriteset_UICX_HSW_blau_purchase, "gfx/UICX_HSW/UICX_HSW_blau_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_HSW_blau_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/UICX_HSW/UICX_HSW_blau_1x_32bpp.png", "gfx/UICX_HSW/UICX_HSW_blau_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_HSW_FULL_BLUE
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_HSW_FULL_BLUE_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_UICX_HSW_blau;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_HSW_FULL_BLUE
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_HSW_FULL_BLUE, extra_callback_info1) {
+							1 ..2: return ITEM_UICX_HSW_FULL_BLUE;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB UIC-X Half Restaurant Car blue/green livery - blue (ID 11288, variant_group 5552)
+item (FEAT_TRAINS, ITEM_UICX_HSW_FULL_BLUE, 11288)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_HSW_FULL_BLUE);
+						variant_group:					5552;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1954,01,01);
+						model_life: 					55;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						cargo_age_period:				232;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					16;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_HSW_FULL_BLUE_graphics;
+			additional_text					: string(STR_DESC_RESTAURANT);
+			length							: switch_length_UICX_HSW;
+			articulated_part				: switch_articulated_ITEM_UICX_HSW_FULL_BLUE;
+			purchase						: spriteset_spriteset_UICX_HSW_blau_purchase;
+			cost_factor						: 820;
+			running_cost_factor				: switch_running_cost_UICX_HSW;				
+			 }
+		}
+
+// Purchase sprite (UICX_HSW_gruen)
+spriteset (spriteset_spriteset_UICX_HSW_gruen_purchase, "gfx/UICX_HSW/UICX_HSW_gruen_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_HSW_gruen_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/UICX_HSW/UICX_HSW_gruen_1x_32bpp.png", "gfx/UICX_HSW/UICX_HSW_gruen_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_HSW_FULL_GREEN
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_HSW_FULL_GREEN_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_UICX_HSW_gruen;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_HSW_FULL_GREEN
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_HSW_FULL_GREEN, extra_callback_info1) {
+							1 ..2: return ITEM_UICX_HSW_FULL_GREEN;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB UIC-X Half Restaurant Car blue/green livery - green (ID 11289, variant_group 5552)
+item (FEAT_TRAINS, ITEM_UICX_HSW_FULL_GREEN, 11289)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_HSW_FULL_GREEN);
+						variant_group:					5552;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1954,01,01);
+						model_life: 					55;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						cargo_age_period:				232;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					16;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_HSW_FULL_GREEN_graphics;
+			additional_text					: string(STR_DESC_RESTAURANT);
+			length							: switch_length_UICX_HSW;
+			articulated_part				: switch_articulated_ITEM_UICX_HSW_FULL_GREEN;
+			purchase						: spriteset_spriteset_UICX_HSW_gruen_purchase;
+			cost_factor						: 820;
+			running_cost_factor				: switch_running_cost_UICX_HSW;				
+			 }
+		}
+
+// Purchase sprite (UICX_HSW_blaurot)
+spriteset (spriteset_spriteset_UICX_HSW_blaurot_purchase, "gfx/UICX_HSW/UICX_HSW_blaurot_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_HSW_blaurot_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/UICX_HSW/UICX_HSW_blaurot_1x_32bpp.png", "gfx/UICX_HSW/UICX_HSW_blaurot_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_HSW_HALF_BLUERED
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_HSW_HALF_BLUERED_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_UICX_HSW_blaurot;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_HSW_HALF_BLUERED
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_HSW_HALF_BLUERED, extra_callback_info1) {
+							1 ..2: return ITEM_UICX_HSW_HALF_BLUERED;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB UIC-X Half Restaurant Car "Kakadu" livery - blue/red (ID 11290, variant_group 5553)
+item (FEAT_TRAINS, ITEM_UICX_HSW_HALF_BLUERED, 11290)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_HSW_HALF_BLUERED);
+						variant_group:					5553;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1964,01,01);
+						model_life: 					45;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						cargo_age_period:				232;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					16;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_HSW_HALF_BLUERED_graphics;
+			additional_text					: string(STR_DESC_RESTAURANT);
+			length							: switch_length_UICX_HSW;
+			articulated_part				: switch_articulated_ITEM_UICX_HSW_HALF_BLUERED;
+			purchase						: spriteset_spriteset_UICX_HSW_blaurot_purchase;
+			cost_factor						: 820;
+			running_cost_factor				: switch_running_cost_UICX_HSW;				
+			 }
+		}
+
+// Purchase sprite (UICX_HSW_gruenrot)
+spriteset (spriteset_spriteset_UICX_HSW_gruenrot_purchase, "gfx/UICX_HSW/UICX_HSW_gruenrot_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_HSW_gruenrot_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/UICX_HSW/UICX_HSW_gruenrot_1x_32bpp.png", "gfx/UICX_HSW/UICX_HSW_gruenrot_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_HSW_HALF_GREENRED
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_HSW_HALF_GREENRED_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_UICX_HSW_gruenrot;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_HSW_HALF_GREENRED
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_HSW_HALF_GREENRED, extra_callback_info1) {
+							1 ..2: return ITEM_UICX_HSW_HALF_GREENRED;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB UIC-X Half Restaurant Car "Kakadu" livery - green/red (ID 11291, variant_group 5553)
+item (FEAT_TRAINS, ITEM_UICX_HSW_HALF_GREENRED, 11291)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_HSW_HALF_GREENRED);
+						variant_group:					5553;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1964,01,01);
+						model_life: 					45;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						cargo_age_period:				232;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						39 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					16;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_HSW_HALF_GREENRED_graphics;
+			additional_text					: string(STR_DESC_RESTAURANT);
+			length							: switch_length_UICX_HSW;
+			articulated_part				: switch_articulated_ITEM_UICX_HSW_HALF_GREENRED;
+			purchase						: spriteset_spriteset_UICX_HSW_gruenrot_purchase;
+			cost_factor						: 820;
+			running_cost_factor				: switch_running_cost_UICX_HSW;				
+			 }
+		}

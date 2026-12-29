@@ -492,3 +492,443 @@ item (FEAT_TRAINS , ITEM_ABTEIL_21_DB_RANDOM, 7303)
 			}
 		}
 		
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11090-11097) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (Abteil_21_B_DRG)
+spriteset (spriteset_spriteset_Abteil_21_B_DRG_purchase, "gfx\Abteil_21\Abteil_21_B_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Abteil_21_B_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Abteil_21\Abteil_21_B_DRG_1x_32bpp.png", "gfx\Abteil_21\Abteil_21_B_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG Compartment Coach - 2nd class (ID 11090, variant_group 7302)
+item (FEAT_TRAINS, ITEM_ABTEIL_21_DRG_RANDOM_B, 11090)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_ABTEIL_21_DRG_RANDOM_B);
+						variant_group:					7302;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1921,01,01);
+						model_life: 					53;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_loadstack_Abteil_21_B_DRG;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Abteil_21_B_DRG_purchase;
+			cost_factor						: 220;
+			running_cost_factor				: switch_running_cost_Abteil_21;
+			}
+		}
+
+// Purchase sprite (Abteil_21_BC_DRG)
+spriteset (spriteset_spriteset_Abteil_21_BC_DRG_purchase, "gfx\Abteil_21\Abteil_21_BC_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Abteil_21_BC_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Abteil_21\Abteil_21_BC_DRG_1x_32bpp.png", "gfx\Abteil_21\Abteil_21_BC_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG Compartment Coach - 2nd/3rd class (ID 11091, variant_group 7302)
+item (FEAT_TRAINS, ITEM_ABTEIL_21_DRG_RANDOM_BC, 11091)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_ABTEIL_21_DRG_RANDOM_BC);
+						variant_group:					7302;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1921,01,01);
+						model_life: 					53;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_loadstack_Abteil_21_BC_DRG;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Abteil_21_BC_DRG_purchase;
+			cost_factor						: 220;
+			running_cost_factor				: switch_running_cost_Abteil_21;
+			}
+		}
+
+// Purchase sprite (Abteil_21_D_DRG)
+spriteset (spriteset_spriteset_Abteil_21_D_DRG_purchase, "gfx\Abteil_21\Abteil_21_D_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Abteil_21_D_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Abteil_21\Abteil_21_D_DRG_1x_32bpp.png", "gfx\Abteil_21\Abteil_21_D_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG Compartment Coach - 4th class (var. 1) (ID 11092, variant_group 7302)
+item (FEAT_TRAINS, ITEM_ABTEIL_21_DRG_RANDOM_D1, 11092)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_ABTEIL_21_DRG_RANDOM_D1);
+						variant_group:					7302;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1921,01,01);
+						model_life: 					53;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_loadstack_Abteil_21_D_DRG;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Abteil_21_D_DRG_purchase;
+			cost_factor						: 220;
+			running_cost_factor				: switch_running_cost_Abteil_21;
+			}
+		}
+
+// Purchase sprite (Abteil_21_D2_DRG)
+spriteset (spriteset_spriteset_Abteil_21_D2_DRG_purchase, "gfx\Abteil_21\Abteil_21_D2_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Abteil_21_D2_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Abteil_21\Abteil_21_D2_DRG_1x_32bpp.png", "gfx\Abteil_21\Abteil_21_D2_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG Compartment Coach - 4th class (var. 2) (ID 11093, variant_group 7302)
+item (FEAT_TRAINS, ITEM_ABTEIL_21_DRG_RANDOM_D2, 11093)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_ABTEIL_21_DRG_RANDOM_D2);
+						variant_group:					7302;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1921,01,01);
+						model_life: 					53;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_loadstack_Abteil_21_D2_DRG;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Abteil_21_D2_DRG_purchase;
+			cost_factor						: 220;
+			running_cost_factor				: switch_running_cost_Abteil_21;
+			}
+		}
+
+// Purchase sprite (Abteil_21_B_DB)
+spriteset (spriteset_spriteset_Abteil_21_B_DB_purchase, "gfx\Abteil_21\Abteil_21_B_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Abteil_21_B_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Abteil_21\Abteil_21_B_DB_1x_32bpp.png", "gfx\Abteil_21\Abteil_21_B_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB Compartment Coach - 2nd class (ID 11094, variant_group 7303)
+item (FEAT_TRAINS, ITEM_ABTEIL_21_DB_RANDOM_B, 11094)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_ABTEIL_21_DB_RANDOM_B);
+						variant_group:					7303;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					28;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_loadstack_Abteil_21_B_DB;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Abteil_21_B_DB_purchase;
+			cost_factor						: 220;
+			running_cost_factor				: switch_running_cost_Abteil_21;
+			}
+		}
+
+// Purchase sprite (Abteil_21_BC_DB)
+spriteset (spriteset_spriteset_Abteil_21_BC_DB_purchase, "gfx\Abteil_21\Abteil_21_BC_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Abteil_21_BC_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Abteil_21\Abteil_21_BC_DB_1x_32bpp.png", "gfx\Abteil_21\Abteil_21_BC_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB Compartment Coach - 2nd/3rd class (ID 11095, variant_group 7303)
+item (FEAT_TRAINS, ITEM_ABTEIL_21_DB_RANDOM_BC, 11095)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_ABTEIL_21_DB_RANDOM_BC);
+						variant_group:					7303;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					28;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_loadstack_Abteil_21_BC_DB;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Abteil_21_BC_DB_purchase;
+			cost_factor						: 220;
+			running_cost_factor				: switch_running_cost_Abteil_21;
+			}
+		}
+
+// Purchase sprite (Abteil_21_D_DB)
+spriteset (spriteset_spriteset_Abteil_21_D_DB_purchase, "gfx\Abteil_21\Abteil_21_D_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Abteil_21_D_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Abteil_21\Abteil_21_D_DB_1x_32bpp.png", "gfx\Abteil_21\Abteil_21_D_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB Compartment Coach - 4th class (var. 1) (ID 11096, variant_group 7303)
+item (FEAT_TRAINS, ITEM_ABTEIL_21_DB_RANDOM_D1, 11096)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_ABTEIL_21_DB_RANDOM_D1);
+						variant_group:					7303;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					28;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_loadstack_Abteil_21_D_DB;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Abteil_21_D_DB_purchase;
+			cost_factor						: 220;
+			running_cost_factor				: switch_running_cost_Abteil_21;
+			}
+		}
+
+// Purchase sprite (Abteil_21_D2_DB)
+spriteset (spriteset_spriteset_Abteil_21_D2_DB_purchase, "gfx\Abteil_21\Abteil_21_D2_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Abteil_21_D2_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Abteil_21\Abteil_21_D2_DB_1x_32bpp.png", "gfx\Abteil_21\Abteil_21_D2_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB Compartment Coach - 4th class (var. 2) (ID 11097, variant_group 7303)
+item (FEAT_TRAINS, ITEM_ABTEIL_21_DB_RANDOM_D2, 11097)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_ABTEIL_21_DB_RANDOM_D2);
+						variant_group:					7303;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					28;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_loadstack_Abteil_21_D2_DB;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Abteil_21_D2_DB_purchase;
+			cost_factor						: 220;
+			running_cost_factor				: switch_running_cost_Abteil_21;
+			}
+		}

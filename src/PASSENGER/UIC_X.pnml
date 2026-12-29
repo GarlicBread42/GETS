@@ -1390,3 +1390,1811 @@ item (FEAT_TRAINS , ITEM_UICX_FLIX, 7661)
 			 }
 		}
 
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11231-11255) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (UICX_A_blau)
+spriteset (spriteset_spriteset_UICX_A_blau_purchase, "gfx\UICX/UICX_A_blau_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_A_blau_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_A_blau_1x_32bpp.png", "gfx\UICX/UICX_A_blau_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_BLUEGREEN_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_BLUEGREEN_A_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_A_blau;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_BLUEGREEN_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_BLUEGREEN_A, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_BLUEGREEN_A;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches blue/green livery - 1st class (ID 11231, variant_group 7652)
+item (FEAT_TRAINS, ITEM_UICX_BLUEGREEN_A, 11231)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_BLUEGREEN_A);
+						variant_group:					7652;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1953,01,01);
+						model_life: 					55;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_BLUEGREEN_A_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_BLUEGREEN_A;
+			purchase						: spriteset_spriteset_UICX_A_blau_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_AB_gruen)
+spriteset (spriteset_spriteset_UICX_AB_gruen_purchase, "gfx\UICX/UICX_AB_gruen_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_AB_gruen_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_AB_gruen_1x_32bpp.png", "gfx\UICX/UICX_AB_gruen_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_BLUEGREEN_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_BLUEGREEN_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_AB_gruen;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_BLUEGREEN_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_BLUEGREEN_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_BLUEGREEN_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches blue/green livery - 1st/2nd class (ID 11232, variant_group 7652)
+item (FEAT_TRAINS, ITEM_UICX_BLUEGREEN_AB, 11232)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_BLUEGREEN_AB);
+						variant_group:					7652;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1953,01,01);
+						model_life: 					55;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_BLUEGREEN_AB_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_BLUEGREEN_AB;
+			purchase						: spriteset_spriteset_UICX_AB_gruen_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_B_gruen)
+spriteset (spriteset_spriteset_UICX_B_gruen_purchase, "gfx\UICX/UICX_B_gruen_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_B_gruen_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_B_gruen_1x_32bpp.png", "gfx\UICX/UICX_B_gruen_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_BLUEGREEN_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_BLUEGREEN_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_B_gruen;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_BLUEGREEN_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_BLUEGREEN_B, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_BLUEGREEN_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches blue/green livery - 2nd class (ID 11233, variant_group 7652)
+item (FEAT_TRAINS, ITEM_UICX_BLUEGREEN_B, 11233)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_BLUEGREEN_B);
+						variant_group:					7652;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1953,01,01);
+						model_life: 					55;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_BLUEGREEN_B_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_BLUEGREEN_B;
+			purchase						: spriteset_spriteset_UICX_B_gruen_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_A_popfarben)
+spriteset (spriteset_spriteset_UICX_A_popfarben_purchase, "gfx\UICX/UICX_A_popfarben_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_A_popfarben_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_A_popfarben_1x_32bpp.png", "gfx\UICX/UICX_A_popfarben_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_POPFARBEN_A1
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_POPFARBEN_A1_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_A_popfarben;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_POPFARBEN_A1
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_POPFARBEN_A1, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_POPFARBEN_A1;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches popfarben livery - 1st class (var. 1) (ID 11234, variant_group 7653)
+item (FEAT_TRAINS, ITEM_UICX_POPFARBEN_A1, 11234)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_POPFARBEN_A1);
+						variant_group:					7653;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1969,01,01);
+						model_life: 					39;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_POPFARBEN_A1_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_POPFARBEN_A1;
+			purchase						: spriteset_spriteset_UICX_A_popfarben_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;	
+			cargo_age_period				: switch_cargo_aging_UICX;		
+		
+			 }
+		}
+
+// Purchase sprite (UICX_A_popfarben2)
+spriteset (spriteset_spriteset_UICX_A_popfarben2_purchase, "gfx\UICX/UICX_A_popfarben2_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_A_popfarben2_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_A_popfarben2_1x_32bpp.png", "gfx\UICX/UICX_A_popfarben2_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_POPFARBEN_A2
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_POPFARBEN_A2_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_A_popfarben2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_POPFARBEN_A2
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_POPFARBEN_A2, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_POPFARBEN_A2;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches popfarben livery - 1st class (var. 2) (ID 11235, variant_group 7653)
+item (FEAT_TRAINS, ITEM_UICX_POPFARBEN_A2, 11235)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_POPFARBEN_A2);
+						variant_group:					7653;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1969,01,01);
+						model_life: 					39;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_POPFARBEN_A2_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_POPFARBEN_A2;
+			purchase						: spriteset_spriteset_UICX_A_popfarben2_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;	
+			cargo_age_period				: switch_cargo_aging_UICX;		
+		
+			 }
+		}
+
+// Purchase sprite (UICX_AB_popfarben)
+spriteset (spriteset_spriteset_UICX_AB_popfarben_purchase, "gfx\UICX/UICX_AB_popfarben_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_AB_popfarben_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_AB_popfarben_1x_32bpp.png", "gfx\UICX/UICX_AB_popfarben_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_POPFARBEN_AB1
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_POPFARBEN_AB1_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_AB_popfarben;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_POPFARBEN_AB1
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_POPFARBEN_AB1, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_POPFARBEN_AB1;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches popfarben livery - 1st/2nd class (var. 1) (ID 11236, variant_group 7653)
+item (FEAT_TRAINS, ITEM_UICX_POPFARBEN_AB1, 11236)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_POPFARBEN_AB1);
+						variant_group:					7653;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1969,01,01);
+						model_life: 					39;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_POPFARBEN_AB1_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_POPFARBEN_AB1;
+			purchase						: spriteset_spriteset_UICX_AB_popfarben_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;	
+			cargo_age_period				: switch_cargo_aging_UICX;		
+		
+			 }
+		}
+
+// Purchase sprite (UICX_AB_popfarben2)
+spriteset (spriteset_spriteset_UICX_AB_popfarben2_purchase, "gfx\UICX/UICX_AB_popfarben2_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_AB_popfarben2_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_AB_popfarben2_1x_32bpp.png", "gfx\UICX/UICX_AB_popfarben2_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_POPFARBEN_AB2
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_POPFARBEN_AB2_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_AB_popfarben2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_POPFARBEN_AB2
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_POPFARBEN_AB2, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_POPFARBEN_AB2;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches popfarben livery - 1st/2nd class (var. 2) (ID 11237, variant_group 7653)
+item (FEAT_TRAINS, ITEM_UICX_POPFARBEN_AB2, 11237)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_POPFARBEN_AB2);
+						variant_group:					7653;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1969,01,01);
+						model_life: 					39;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_POPFARBEN_AB2_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_POPFARBEN_AB2;
+			purchase						: spriteset_spriteset_UICX_AB_popfarben2_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;	
+			cargo_age_period				: switch_cargo_aging_UICX;		
+		
+			 }
+		}
+
+// Purchase sprite (UICX_B_popfarben)
+spriteset (spriteset_spriteset_UICX_B_popfarben_purchase, "gfx\UICX/UICX_B_popfarben_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_B_popfarben_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_B_popfarben_1x_32bpp.png", "gfx\UICX/UICX_B_popfarben_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_POPFARBEN_B1
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_POPFARBEN_B1_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_B_popfarben;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_POPFARBEN_B1
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_POPFARBEN_B1, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_POPFARBEN_B1;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches popfarben livery - 2nd class (var. 1) (ID 11238, variant_group 7653)
+item (FEAT_TRAINS, ITEM_UICX_POPFARBEN_B1, 11238)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_POPFARBEN_B1);
+						variant_group:					7653;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1969,01,01);
+						model_life: 					39;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_POPFARBEN_B1_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_POPFARBEN_B1;
+			purchase						: spriteset_spriteset_UICX_B_popfarben_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;	
+			cargo_age_period				: switch_cargo_aging_UICX;		
+		
+			 }
+		}
+
+// Purchase sprite (UICX_B_popfarben2)
+spriteset (spriteset_spriteset_UICX_B_popfarben2_purchase, "gfx\UICX/UICX_B_popfarben2_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_B_popfarben2_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_B_popfarben2_1x_32bpp.png", "gfx\UICX/UICX_B_popfarben2_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_POPFARBEN_B2
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_POPFARBEN_B2_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_B_popfarben2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_POPFARBEN_B2
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_POPFARBEN_B2, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_POPFARBEN_B2;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches popfarben livery - 2nd class (var. 2) (ID 11239, variant_group 7653)
+item (FEAT_TRAINS, ITEM_UICX_POPFARBEN_B2, 11239)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_POPFARBEN_B2);
+						variant_group:					7653;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1969,01,01);
+						model_life: 					39;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_POPFARBEN_B2_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_POPFARBEN_B2;
+			purchase						: spriteset_spriteset_UICX_B_popfarben2_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;	
+			cargo_age_period				: switch_cargo_aging_UICX;		
+		
+			 }
+		}
+
+// Purchase sprite (UICX_A_oceanblau)
+spriteset (spriteset_spriteset_UICX_A_oceanblau_purchase, "gfx\UICX/UICX_A_oceanblau_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_A_oceanblau_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_A_oceanblau_1x_32bpp.png", "gfx\UICX/UICX_A_oceanblau_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_OZEANBLAU_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_OZEANBLAU_A_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_A_oceanblau;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_OZEANBLAU_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_OZEANBLAU_A, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_OZEANBLAU_A;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches oceanblue/beige livery - 1st class (ID 11240, variant_group 7654)
+item (FEAT_TRAINS, ITEM_UICX_OZEANBLAU_A, 11240)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_OZEANBLAU_A);
+						variant_group:					7654;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1975,01,01);
+						model_life: 					33;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_OZEANBLAU_A_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_OZEANBLAU_A;
+			purchase						: spriteset_spriteset_UICX_A_oceanblau_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_AB_oceanblau)
+spriteset (spriteset_spriteset_UICX_AB_oceanblau_purchase, "gfx\UICX/UICX_AB_oceanblau_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_AB_oceanblau_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_AB_oceanblau_1x_32bpp.png", "gfx\UICX/UICX_AB_oceanblau_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_OZEANBLAU_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_OZEANBLAU_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_AB_oceanblau;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_OZEANBLAU_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_OZEANBLAU_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_OZEANBLAU_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches oceanblue/beige livery - 1st/2nd class (ID 11241, variant_group 7654)
+item (FEAT_TRAINS, ITEM_UICX_OZEANBLAU_AB, 11241)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_OZEANBLAU_AB);
+						variant_group:					7654;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1975,01,01);
+						model_life: 					33;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_OZEANBLAU_AB_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_OZEANBLAU_AB;
+			purchase						: spriteset_spriteset_UICX_AB_oceanblau_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_B_oceanblau)
+spriteset (spriteset_spriteset_UICX_B_oceanblau_purchase, "gfx\UICX/UICX_B_oceanblau_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_B_oceanblau_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_B_oceanblau_1x_32bpp.png", "gfx\UICX/UICX_B_oceanblau_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_OZEANBLAU_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_OZEANBLAU_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_B_oceanblau;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_OZEANBLAU_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_OZEANBLAU_B, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_OZEANBLAU_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches oceanblue/beige livery - 2nd class (ID 11242, variant_group 7654)
+item (FEAT_TRAINS, ITEM_UICX_OZEANBLAU_B, 11242)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_OZEANBLAU_B);
+						variant_group:					7654;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1975,01,01);
+						model_life: 					33;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_OZEANBLAU_B_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_OZEANBLAU_B;
+			purchase						: spriteset_spriteset_UICX_B_oceanblau_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_A_interregio)
+spriteset (spriteset_spriteset_UICX_A_interregio_purchase, "gfx\UICX/UICX_A_interregio_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_A_interregio_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_A_interregio_1x_32bpp.png", "gfx\UICX/UICX_A_interregio_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_INTERREGIO_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_INTERREGIO_A_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_A_interregio;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_INTERREGIO_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_INTERREGIO_A, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_INTERREGIO_A;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches InterRegio livery - 1st class (ID 11243, variant_group 7655)
+item (FEAT_TRAINS, ITEM_UICX_INTERREGIO_A, 11243)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_INTERREGIO_A);
+						variant_group:					7655;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1988,01,01);
+						model_life: 					20;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_INTERREGIO_A_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_INTERREGIO_A;
+			purchase						: spriteset_spriteset_UICX_A_interregio_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;		
+		
+			 }
+		}
+
+// Purchase sprite (UICX_B_interregio)
+spriteset (spriteset_spriteset_UICX_B_interregio_purchase, "gfx\UICX/UICX_B_interregio_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_B_interregio_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_B_interregio_1x_32bpp.png", "gfx\UICX/UICX_B_interregio_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_INTERREGIO_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_INTERREGIO_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_B_interregio;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_INTERREGIO_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_INTERREGIO_B, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_INTERREGIO_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches InterRegio livery - 2nd class (ID 11244, variant_group 7655)
+item (FEAT_TRAINS, ITEM_UICX_INTERREGIO_B, 11244)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_INTERREGIO_B);
+						variant_group:					7655;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1988,01,01);
+						model_life: 					20;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_INTERREGIO_B_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_INTERREGIO_B;
+			purchase						: spriteset_spriteset_UICX_B_interregio_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;		
+		
+			 }
+		}
+
+// Purchase sprite (UICX_A_ic_alt)
+spriteset (spriteset_spriteset_UICX_A_ic_alt_purchase, "gfx\UICX/UICX_A_ic_alt_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_A_ic_alt_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_A_ic_alt_1x_32bpp.png", "gfx\UICX/UICX_A_ic_alt_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_IC_ALT_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_IC_ALT_A_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_A_ic_alt;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_IC_ALT_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_IC_ALT_A, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_IC_ALT_A;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches (old) InterCity livery - 1st class (ID 11245, variant_group 7656)
+item (FEAT_TRAINS, ITEM_UICX_IC_ALT_A, 11245)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_IC_ALT_A);
+						variant_group:					7656;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1988,01,01);
+						model_life: 					20;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_IC_ALT_A_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_IC_ALT_A;
+			purchase						: spriteset_spriteset_UICX_A_ic_alt_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_AB_ic_alt)
+spriteset (spriteset_spriteset_UICX_AB_ic_alt_purchase, "gfx\UICX/UICX_AB_ic_alt_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_AB_ic_alt_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_AB_ic_alt_1x_32bpp.png", "gfx\UICX/UICX_AB_ic_alt_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_IC_ALT_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_IC_ALT_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_AB_ic_alt;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_IC_ALT_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_IC_ALT_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_IC_ALT_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches (old) InterCity livery - 1st/2nd class (ID 11246, variant_group 7656)
+item (FEAT_TRAINS, ITEM_UICX_IC_ALT_AB, 11246)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_IC_ALT_AB);
+						variant_group:					7656;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1988,01,01);
+						model_life: 					20;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_IC_ALT_AB_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_IC_ALT_AB;
+			purchase						: spriteset_spriteset_UICX_AB_ic_alt_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_B_ic_alt)
+spriteset (spriteset_spriteset_UICX_B_ic_alt_purchase, "gfx\UICX/UICX_B_ic_alt_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_B_ic_alt_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_B_ic_alt_1x_32bpp.png", "gfx\UICX/UICX_B_ic_alt_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_IC_ALT_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_IC_ALT_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_B_ic_alt;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_IC_ALT_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_IC_ALT_B, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_IC_ALT_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches (old) InterCity livery - 2nd class (ID 11247, variant_group 7656)
+item (FEAT_TRAINS, ITEM_UICX_IC_ALT_B, 11247)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_IC_ALT_B);
+						variant_group:					7656;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1988,01,01);
+						model_life: 					20;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_IC_ALT_B_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_IC_ALT_B;
+			purchase						: spriteset_spriteset_UICX_B_ic_alt_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_A_Fernverkehr)
+spriteset (spriteset_spriteset_UICX_A_Fernverkehr_purchase, "gfx\UICX/UICX_A_Fernverkehr_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_A_Fernverkehr_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_A_Fernverkehr_1x_32bpp.png", "gfx\UICX/UICX_A_Fernverkehr_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_FERNVERKEHR_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_FERNVERKEHR_A_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_A_Fernverkehr;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_FERNVERKEHR_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_FERNVERKEHR_A, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_FERNVERKEHR_A;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches DB Fernverkehr livery - 1st class (ID 11248, variant_group 7657)
+item (FEAT_TRAINS, ITEM_UICX_FERNVERKEHR_A, 11248)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_FERNVERKEHR_A);
+						variant_group:					7657;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					12;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_FERNVERKEHR_A_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_FERNVERKEHR_A;
+			purchase						: spriteset_spriteset_UICX_A_Fernverkehr_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_B_Fernverkehr)
+spriteset (spriteset_spriteset_UICX_B_Fernverkehr_purchase, "gfx\UICX/UICX_B_Fernverkehr_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_B_Fernverkehr_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_B_Fernverkehr_1x_32bpp.png", "gfx\UICX/UICX_B_Fernverkehr_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_FERNVERKEHR_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_FERNVERKEHR_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_B_Fernverkehr;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_FERNVERKEHR_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_FERNVERKEHR_B, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_FERNVERKEHR_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches DB Fernverkehr livery - 2nd class (ID 11249, variant_group 7657)
+item (FEAT_TRAINS, ITEM_UICX_FERNVERKEHR_B, 11249)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_FERNVERKEHR_B);
+						variant_group:					7657;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					12;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_FERNVERKEHR_B_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_FERNVERKEHR_B;
+			purchase						: spriteset_spriteset_UICX_B_Fernverkehr_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_A_intercity)
+spriteset (spriteset_spriteset_UICX_A_intercity_purchase, "gfx\UICX/UICX_A_intercity_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_A_intercity_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_A_intercity_1x_32bpp.png", "gfx\UICX/UICX_A_intercity_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_INTERCITY_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_INTERCITY_A_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_A_intercity;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_INTERCITY_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_INTERCITY_A, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_INTERCITY_A;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches (new) InterCity livery - 1st class (ID 11250, variant_group 7658)
+item (FEAT_TRAINS, ITEM_UICX_INTERCITY_A, 11250)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_INTERCITY_A);
+						variant_group:					7658;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					12;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_INTERCITY_A_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_INTERCITY_A;
+			purchase						: spriteset_spriteset_UICX_A_intercity_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_B_intercity)
+spriteset (spriteset_spriteset_UICX_B_intercity_purchase, "gfx\UICX/UICX_B_intercity_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_B_intercity_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_B_intercity_1x_32bpp.png", "gfx\UICX/UICX_B_intercity_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_INTERCITY_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_INTERCITY_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_B_intercity;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_INTERCITY_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_INTERCITY_B, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_INTERCITY_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches (new) InterCity livery - 2nd class (ID 11251, variant_group 7658)
+item (FEAT_TRAINS, ITEM_UICX_INTERCITY_B, 11251)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_INTERCITY_B);
+						variant_group:					7658;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					12;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_INTERCITY_B_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_INTERCITY_B;
+			purchase						: spriteset_spriteset_UICX_B_intercity_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_A_Regio)
+spriteset (spriteset_spriteset_UICX_A_Regio_purchase, "gfx\UICX/UICX_A_Regio_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_A_Regio_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_A_Regio_1x_32bpp.png", "gfx\UICX/UICX_A_Regio_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_REGIO_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_REGIO_A_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_A_Regio;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_REGIO_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_REGIO_A, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_REGIO_A;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches traffic red livery - 1st class (ID 11252, variant_group 7659)
+item (FEAT_TRAINS, ITEM_UICX_REGIO_A, 11252)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_REGIO_A);
+						variant_group:					7659;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					12;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_REGIO_A_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_REGIO_A;
+			purchase						: spriteset_spriteset_UICX_A_Regio_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;	
+			cargo_age_period				: switch_cargo_aging_UICX;		
+		
+			 }
+		}
+
+// Purchase sprite (UICX_B_Regio)
+spriteset (spriteset_spriteset_UICX_B_Regio_purchase, "gfx\UICX/UICX_B_Regio_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_B_Regio_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_B_Regio_1x_32bpp.png", "gfx\UICX/UICX_B_Regio_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_REGIO_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_REGIO_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_B_Regio;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_REGIO_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_REGIO_B, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_REGIO_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches traffic red livery - 2nd class (ID 11253, variant_group 7659)
+item (FEAT_TRAINS, ITEM_UICX_REGIO_B, 11253)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_REGIO_B);
+						variant_group:					7659;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					12;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_REGIO_B_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_REGIO_B;
+			purchase						: spriteset_spriteset_UICX_B_Regio_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;	
+			cargo_age_period				: switch_cargo_aging_UICX;		
+		
+			 }
+		}
+
+// Purchase sprite (UICX_B_FLIX1)
+spriteset (spriteset_spriteset_UICX_B_FLIX1_purchase, "gfx\UICX/UICX_B_FLIX1_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_B_FLIX1_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_B_FLIX1_1x_32bpp.png", "gfx\UICX/UICX_B_FLIX1_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_FLIX_B1
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_FLIX_B1_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_B_FLIX1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_FLIX_B1
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_FLIX_B1, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_FLIX_B1;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches "FlixTrain" livery - 2nd class (var. 1) (ID 11254, variant_group 7661)
+item (FEAT_TRAINS, ITEM_UICX_FLIX_B1, 11254)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_FLIX_B1);
+						variant_group:					7661;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2017,01,01);
+						model_life: 					20;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_FLIX_B1_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_FLIX_B1;
+			purchase						: spriteset_spriteset_UICX_B_FLIX1_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}
+
+// Purchase sprite (UICX_B_FLIX2)
+spriteset (spriteset_spriteset_UICX_B_FLIX2_purchase, "gfx\UICX/UICX_B_FLIX2_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_UICX_B_FLIX2_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\UICX/UICX_B_FLIX2_1x_32bpp.png", "gfx\UICX/UICX_B_FLIX2_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_UICX_FLIX_B2
+switch(FEAT_TRAINS, SELF, switch_ITEM_UICX_FLIX_B2_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_UICX_B_FLIX2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_UICX_FLIX_B2
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_UICX_FLIX_B2, extra_callback_info1) {
+							1 .. 2: return ITEM_UICX_FLIX_B2;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "UIC-X" Express Coaches "FlixTrain" livery - 2nd class (var. 2) (ID 11255, variant_group 7661)
+item (FEAT_TRAINS, ITEM_UICX_FLIX_B2, 11255)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_UICX_FLIX_B2);
+						variant_group:					7661;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2017,01,01);
+						model_life: 					20;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_UICX_FLIX_B2_graphics;
+			additional_text					: string(STR_DESC_UICX);
+			length							: switch_length_UICX;
+			articulated_part				: switch_articulated_ITEM_UICX_FLIX_B2;
+			purchase						: spriteset_spriteset_UICX_B_FLIX2_purchase;
+			speed							: switch_speed_UICX;
+			cost_factor						: 455;
+			running_cost_factor				: switch_running_cost_UICX;
+			purchase_running_cost_factor	: 2250;
+			cargo_age_period				: switch_cargo_aging_UICX;			
+		
+			 }
+		}

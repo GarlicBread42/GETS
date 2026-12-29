@@ -555,3 +555,605 @@ item (FEAT_TRAINS , ITEM_DOBUE_RED, 7309)
 			running_cost_factor				: switch_running_cost_Dobue;
 			}
 		}		
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11098-11108) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (Dobue_B_DRG)
+spriteset (spriteset_spriteset_Dobue_B_DRG_purchase, "gfx\Dobue\Dobue_B_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Dobue_B_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Dobue\Dobue_B_DRG_1x_32bpp.png", "gfx\Dobue\Dobue_B_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG "Donnerbüchse" - 2nd class (ID 11098, variant_group 7307)
+item (FEAT_TRAINS, ITEM_DOBUE_DRG_B, 11098)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOBUE_DRG_B);
+						variant_group:					7307;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1923,01,01);
+						model_life: 					53;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: spritegroup_Dobue_B_DRG;
+			additional_text					: string(STR_DESC_PASS); 
+			purchase						: spriteset_spriteset_Dobue_B_DRG_purchase;
+			cost_factor						: 250;
+			running_cost_factor				: switch_running_cost_Dobue;
+			}
+		}
+
+// Purchase sprite (Dobue_BC_DRG)
+spriteset (spriteset_spriteset_Dobue_BC_DRG_purchase, "gfx\Dobue\Dobue_BC_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Dobue_BC_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Dobue\Dobue_BC_DRG_1x_32bpp.png", "gfx\Dobue\Dobue_BC_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG "Donnerbüchse" - 2nd/3rd class (ID 11099, variant_group 7307)
+item (FEAT_TRAINS, ITEM_DOBUE_DRG_BC, 11099)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOBUE_DRG_BC);
+						variant_group:					7307;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1923,01,01);
+						model_life: 					53;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_spritestack_Dobue_BC_DRG;
+			additional_text					: string(STR_DESC_PASS); 
+			purchase						: spriteset_spriteset_Dobue_BC_DRG_purchase;
+			cost_factor						: 250;
+			running_cost_factor				: switch_running_cost_Dobue;
+			}
+		}
+
+// Purchase sprite (Dobue_C_DRG)
+spriteset (spriteset_spriteset_Dobue_C_DRG_purchase, "gfx\Dobue\Dobue_C_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Dobue_C_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Dobue\Dobue_C_DRG_1x_32bpp.png", "gfx\Dobue\Dobue_C_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG "Donnerbüchse" - 3rd class (ID 11100, variant_group 7307)
+item (FEAT_TRAINS, ITEM_DOBUE_DRG_C, 11100)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOBUE_DRG_C);
+						variant_group:					7307;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1923,01,01);
+						model_life: 					53;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_spritestack_Dobue_C_DRG;
+			additional_text					: string(STR_DESC_PASS); 
+			purchase						: spriteset_spriteset_Dobue_C_DRG_purchase;
+			cost_factor						: 250;
+			running_cost_factor				: switch_running_cost_Dobue;
+			}
+		}
+
+// Purchase sprite (Dobue_D1_DRG)
+spriteset (spriteset_spriteset_Dobue_D1_DRG_purchase, "gfx\Dobue\Dobue_D1_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Dobue_D1_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Dobue\Dobue_D1_DRG_1x_32bpp.png", "gfx\Dobue\Dobue_D1_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG "Donnerbüchse" - 4th class (var. 1) (ID 11101, variant_group 7307)
+item (FEAT_TRAINS, ITEM_DOBUE_DRG_D1, 11101)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOBUE_DRG_D1);
+						variant_group:					7307;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1923,01,01);
+						model_life: 					53;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_spritestack_Dobue_D1_DRG;
+			additional_text					: string(STR_DESC_PASS); 
+			purchase						: spriteset_spriteset_Dobue_D1_DRG_purchase;
+			cost_factor						: 250;
+			running_cost_factor				: switch_running_cost_Dobue;
+			}
+		}
+
+// Purchase sprite (Dobue_D2_DRG)
+spriteset (spriteset_spriteset_Dobue_D2_DRG_purchase, "gfx\Dobue\Dobue_D2_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Dobue_D2_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Dobue\Dobue_D2_DRG_1x_32bpp.png", "gfx\Dobue\Dobue_D2_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG "Donnerbüchse" - 4th class (var. 2) (ID 11102, variant_group 7307)
+item (FEAT_TRAINS, ITEM_DOBUE_DRG_D2, 11102)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOBUE_DRG_D2);
+						variant_group:					7307;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1923,01,01);
+						model_life: 					53;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_spritestack_Dobue_D2_DRG;
+			additional_text					: string(STR_DESC_PASS); 
+			purchase						: spriteset_spriteset_Dobue_D2_DRG_purchase;
+			cost_factor						: 250;
+			running_cost_factor				: switch_running_cost_Dobue;
+			}
+		}
+
+// Purchase sprite (Dobue_A_DB)
+spriteset (spriteset_spriteset_Dobue_A_DB_purchase, "gfx\Dobue\Dobue_A_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Dobue_A_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Dobue\Dobue_A_DB_1x_32bpp.png", "gfx\Dobue\Dobue_A_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB "Donnerbüchse" DB livery - 1st class (ID 11103, variant_group 7308)
+item (FEAT_TRAINS, ITEM_DOBUE_DB_A, 11103)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOBUE_DB_A);
+						variant_group:					7308;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					23;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: spritegroup_Dobue_A_DB;
+			additional_text					: string(STR_DESC_PASS); 
+			purchase						: spriteset_spriteset_Dobue_A_DB_purchase;
+			cost_factor						: 250;
+			running_cost_factor				: switch_running_cost_Dobue;
+			}
+		}
+
+// Purchase sprite (Dobue_AB_DB)
+spriteset (spriteset_spriteset_Dobue_AB_DB_purchase, "gfx\Dobue\Dobue_AB_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Dobue_AB_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Dobue\Dobue_AB_DB_1x_32bpp.png", "gfx\Dobue\Dobue_AB_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB "Donnerbüchse" DB livery - 1st/2nd class (ID 11104, variant_group 7308)
+item (FEAT_TRAINS, ITEM_DOBUE_DB_AB, 11104)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOBUE_DB_AB);
+						variant_group:					7308;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					23;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_spritestack_Dobue_AB_DB;
+			additional_text					: string(STR_DESC_PASS); 
+			purchase						: spriteset_spriteset_Dobue_AB_DB_purchase;
+			cost_factor						: 250;
+			running_cost_factor				: switch_running_cost_Dobue;
+			}
+		}
+
+// Purchase sprite (Dobue_B1_DB)
+spriteset (spriteset_spriteset_Dobue_B1_DB_purchase, "gfx\Dobue\Dobue_B1_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Dobue_B1_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Dobue\Dobue_B1_DB_1x_32bpp.png", "gfx\Dobue\Dobue_B1_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB "Donnerbüchse" DB livery - 2nd class (var. 1) (ID 11105, variant_group 7308)
+item (FEAT_TRAINS, ITEM_DOBUE_DB_B1, 11105)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOBUE_DB_B1);
+						variant_group:					7308;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					23;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_spritestack_Dobue_B1_DB;
+			additional_text					: string(STR_DESC_PASS); 
+			purchase						: spriteset_spriteset_Dobue_B1_DB_purchase;
+			cost_factor						: 250;
+			running_cost_factor				: switch_running_cost_Dobue;
+			}
+		}
+
+// Purchase sprite (Dobue_B2_DB)
+spriteset (spriteset_spriteset_Dobue_B2_DB_purchase, "gfx\Dobue\Dobue_B2_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Dobue_B2_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Dobue\Dobue_B2_DB_1x_32bpp.png", "gfx\Dobue\Dobue_B2_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB "Donnerbüchse" DB livery - 2nd class (var. 2) (ID 11106, variant_group 7308)
+item (FEAT_TRAINS, ITEM_DOBUE_DB_B2, 11106)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOBUE_DB_B2);
+						variant_group:					7308;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					23;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_spritestack_Dobue_B2_DB;
+			additional_text					: string(STR_DESC_PASS); 
+			purchase						: spriteset_spriteset_Dobue_B2_DB_purchase;
+			cost_factor						: 250;
+			running_cost_factor				: switch_running_cost_Dobue;
+			}
+		}
+
+// Purchase sprite (Dobue_AB_red)
+spriteset (spriteset_spriteset_Dobue_AB_red_purchase, "gfx\Dobue\Dobue_AB_red_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Dobue_AB_red_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Dobue\Dobue_AB_red_1x_32bpp.png", "gfx\Dobue\Dobue_AB_red_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB "Donnerbüchse" DB Red livery - 1st/2nd class (ID 11107, variant_group 7309)
+item (FEAT_TRAINS, ITEM_DOBUE_RED_AB, 11107)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOBUE_RED_AB);
+						variant_group:					7309;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					23;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_spritestack_Dobue_AB_red;
+			additional_text					: string(STR_DESC_PASS); 
+			purchase						: spriteset_spriteset_Dobue_AB_red_purchase;
+			cost_factor						: 250;
+			running_cost_factor				: switch_running_cost_Dobue;
+			}
+		}
+
+// Purchase sprite (Dobue_B_red)
+spriteset (spriteset_spriteset_Dobue_B_red_purchase, "gfx\Dobue\Dobue_B_red_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Dobue_B_red_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Dobue\Dobue_B_red_1x_32bpp.png", "gfx\Dobue\Dobue_B_red_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB "Donnerbüchse" DB Red livery - 2nd class (ID 11108, variant_group 7309)
+item (FEAT_TRAINS, ITEM_DOBUE_RED_B, 11108)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOBUE_RED_B);
+						variant_group:					7309;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					23;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						20 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					58;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_spritestack_Dobue_B_red;
+			additional_text					: string(STR_DESC_PASS); 
+			purchase						: spriteset_spriteset_Dobue_B_red_purchase;
+			cost_factor						: 250;
+			running_cost_factor				: switch_running_cost_Dobue;
+			}
+		}

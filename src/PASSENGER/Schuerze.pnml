@@ -680,3 +680,839 @@ item (FEAT_TRAINS , ITEM_SCHUERZE_DB_GRUEN, 7635)
 			cargo_age_period				: switch_cargo_aging_Schuerze;			
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11219-11230) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (Schuerze_DRG_B)
+spriteset (spriteset_spriteset_Schuerze_DRG_B_purchase, "gfx/Schuerze/Schuerze_DRG_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Schuerze_DRG_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Schuerze/Schuerze_DRG_B_1x_32bpp.png", "gfx/Schuerze/Schuerze_DRG_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_SCHUERZE_DRG_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_SCHUERZE_DRG_B_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Schuerze_DRG_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_SCHUERZE_DRG_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_SCHUERZE_DRG_B, extra_callback_info1) {
+						1 ..2 : return ITEM_SCHUERZE_DRG_B;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Schürzenwagen" Express Coach - 2nd class (ID 11219, variant_group 7632)
+item (FEAT_TRAINS, ITEM_SCHUERZE_DRG_B, 11219)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_SCHUERZE_DRG_B);
+						variant_group:					7632;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1939,01,01);
+						model_life: 					45;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							180 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						40 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					19;
+						ai_engine_rank: 				0;
+						length: 						8;													
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_SCHUERZE_DRG_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Schuerze;
+			articulated_part				: switch_articulated_ITEM_SCHUERZE_DRG_B;
+			purchase						: spriteset_spriteset_Schuerze_DRG_B_purchase;
+			cost_factor						: 410;
+			running_cost_factor				: switch_running_cost_Schuerze;
+			purchase_running_cost_factor	: 2050;
+			cargo_age_period				: switch_cargo_aging_Schuerze;				
+			 }
+		}
+
+// Purchase sprite (Schuerze_DRG_BC)
+spriteset (spriteset_spriteset_Schuerze_DRG_BC_purchase, "gfx/Schuerze/Schuerze_DRG_BC_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Schuerze_DRG_BC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Schuerze/Schuerze_DRG_BC_1x_32bpp.png", "gfx/Schuerze/Schuerze_DRG_BC_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_SCHUERZE_DRG_BC
+switch(FEAT_TRAINS, SELF, switch_ITEM_SCHUERZE_DRG_BC_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Schuerze_DRG_BC;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_SCHUERZE_DRG_BC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_SCHUERZE_DRG_BC, extra_callback_info1) {
+						1 ..2 : return ITEM_SCHUERZE_DRG_BC;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Schürzenwagen" Express Coach - 2nd/3rd class (ID 11220, variant_group 7632)
+item (FEAT_TRAINS, ITEM_SCHUERZE_DRG_BC, 11220)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_SCHUERZE_DRG_BC);
+						variant_group:					7632;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1939,01,01);
+						model_life: 					45;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							180 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						40 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					19;
+						ai_engine_rank: 				0;
+						length: 						8;													
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_SCHUERZE_DRG_BC_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Schuerze;
+			articulated_part				: switch_articulated_ITEM_SCHUERZE_DRG_BC;
+			purchase						: spriteset_spriteset_Schuerze_DRG_BC_purchase;
+			cost_factor						: 410;
+			running_cost_factor				: switch_running_cost_Schuerze;
+			purchase_running_cost_factor	: 2050;
+			cargo_age_period				: switch_cargo_aging_Schuerze;				
+			 }
+		}
+
+// Purchase sprite (Schuerze_DRG_C)
+spriteset (spriteset_spriteset_Schuerze_DRG_C_purchase, "gfx/Schuerze/Schuerze_DRG_C_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Schuerze_DRG_C_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Schuerze/Schuerze_DRG_C_1x_32bpp.png", "gfx/Schuerze/Schuerze_DRG_C_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_SCHUERZE_DRG_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_SCHUERZE_DRG_C_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Schuerze_DRG_C;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_SCHUERZE_DRG_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_SCHUERZE_DRG_C, extra_callback_info1) {
+						1 ..2 : return ITEM_SCHUERZE_DRG_C;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Schürzenwagen" Express Coach - 3rd class (ID 11221, variant_group 7632)
+item (FEAT_TRAINS, ITEM_SCHUERZE_DRG_C, 11221)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_SCHUERZE_DRG_C);
+						variant_group:					7632;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1939,01,01);
+						model_life: 					45;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							180 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						40 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					19;
+						ai_engine_rank: 				0;
+						length: 						8;													
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_SCHUERZE_DRG_C_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Schuerze;
+			articulated_part				: switch_articulated_ITEM_SCHUERZE_DRG_C;
+			purchase						: spriteset_spriteset_Schuerze_DRG_C_purchase;
+			cost_factor						: 410;
+			running_cost_factor				: switch_running_cost_Schuerze;
+			purchase_running_cost_factor	: 2050;
+			cargo_age_period				: switch_cargo_aging_Schuerze;				
+			 }
+		}
+
+// Purchase sprite (Schuerze_DB_Schrift_B)
+spriteset (spriteset_spriteset_Schuerze_DB_Schrift_B_purchase, "gfx/Schuerze/Schuerze_DB_Schrift_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Schuerze_DB_Schrift_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Schuerze/Schuerze_DB_Schrift_B_1x_32bpp.png", "gfx/Schuerze/Schuerze_DB_Schrift_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_SCHUERZE_DB_SCHRIFT_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_SCHUERZE_DB_SCHRIFT_B_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Schuerze_DB_Schrift_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_SCHUERZE_DB_SCHRIFT_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_SCHUERZE_DB_SCHRIFT_B, extra_callback_info1) {
+						1 ..2 : return ITEM_SCHUERZE_DB_SCHRIFT_B;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Schürzenwagen" Express Coach Blue livery w/ lettering - 2nd class (ID 11222, variant_group 7633)
+item (FEAT_TRAINS, ITEM_SCHUERZE_DB_SCHRIFT_B, 11222)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_SCHUERZE_DB_SCHRIFT_B);
+						variant_group:					7633;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					38;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							180 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						40 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					19;
+						ai_engine_rank: 				0;
+						length: 						8;													
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_SCHUERZE_DB_SCHRIFT_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Schuerze;
+			articulated_part				: switch_articulated_ITEM_SCHUERZE_DB_SCHRIFT_B;
+			purchase						: spriteset_spriteset_Schuerze_DB_Schrift_B_purchase;
+			cost_factor						: 410;
+			running_cost_factor				: switch_running_cost_Schuerze;
+			purchase_running_cost_factor	: 2050;
+			cargo_age_period				: switch_cargo_aging_Schuerze;				
+			 }
+		}
+
+// Purchase sprite (Schuerze_DB_Schrift_BC)
+spriteset (spriteset_spriteset_Schuerze_DB_Schrift_BC_purchase, "gfx/Schuerze/Schuerze_DB_Schrift_BC_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Schuerze_DB_Schrift_BC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Schuerze/Schuerze_DB_Schrift_BC_1x_32bpp.png", "gfx/Schuerze/Schuerze_DB_Schrift_BC_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_SCHUERZE_DB_SCHRIFT_BC
+switch(FEAT_TRAINS, SELF, switch_ITEM_SCHUERZE_DB_SCHRIFT_BC_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Schuerze_DB_Schrift_BC;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_SCHUERZE_DB_SCHRIFT_BC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_SCHUERZE_DB_SCHRIFT_BC, extra_callback_info1) {
+						1 ..2 : return ITEM_SCHUERZE_DB_SCHRIFT_BC;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Schürzenwagen" Express Coach Blue livery w/ lettering - 2nd/3rd class (ID 11223, variant_group 7633)
+item (FEAT_TRAINS, ITEM_SCHUERZE_DB_SCHRIFT_BC, 11223)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_SCHUERZE_DB_SCHRIFT_BC);
+						variant_group:					7633;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					38;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							180 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						40 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					19;
+						ai_engine_rank: 				0;
+						length: 						8;													
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_SCHUERZE_DB_SCHRIFT_BC_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Schuerze;
+			articulated_part				: switch_articulated_ITEM_SCHUERZE_DB_SCHRIFT_BC;
+			purchase						: spriteset_spriteset_Schuerze_DB_Schrift_BC_purchase;
+			cost_factor						: 410;
+			running_cost_factor				: switch_running_cost_Schuerze;
+			purchase_running_cost_factor	: 2050;
+			cargo_age_period				: switch_cargo_aging_Schuerze;				
+			 }
+		}
+
+// Purchase sprite (Schuerze_DB_Schrift_C)
+spriteset (spriteset_spriteset_Schuerze_DB_Schrift_C_purchase, "gfx/Schuerze/Schuerze_DB_Schrift_C_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Schuerze_DB_Schrift_C_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Schuerze/Schuerze_DB_Schrift_C_1x_32bpp.png", "gfx/Schuerze/Schuerze_DB_Schrift_C_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_SCHUERZE_DB_SCHRIFT_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_SCHUERZE_DB_SCHRIFT_C_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Schuerze_DB_Schrift_C;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_SCHUERZE_DB_SCHRIFT_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_SCHUERZE_DB_SCHRIFT_C, extra_callback_info1) {
+						1 ..2 : return ITEM_SCHUERZE_DB_SCHRIFT_C;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Schürzenwagen" Express Coach Blue livery w/ lettering - 3rd class (ID 11224, variant_group 7633)
+item (FEAT_TRAINS, ITEM_SCHUERZE_DB_SCHRIFT_C, 11224)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_SCHUERZE_DB_SCHRIFT_C);
+						variant_group:					7633;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					38;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							180 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						40 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					19;
+						ai_engine_rank: 				0;
+						length: 						8;													
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_SCHUERZE_DB_SCHRIFT_C_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Schuerze;
+			articulated_part				: switch_articulated_ITEM_SCHUERZE_DB_SCHRIFT_C;
+			purchase						: spriteset_spriteset_Schuerze_DB_Schrift_C_purchase;
+			cost_factor						: 410;
+			running_cost_factor				: switch_running_cost_Schuerze;
+			purchase_running_cost_factor	: 2050;
+			cargo_age_period				: switch_cargo_aging_Schuerze;				
+			 }
+		}
+
+// Purchase sprite (Schuerze_DB_blau_B)
+spriteset (spriteset_spriteset_Schuerze_DB_blau_B_purchase, "gfx/Schuerze/Schuerze_DB_blau_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Schuerze_DB_blau_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Schuerze/Schuerze_DB_blau_B_1x_32bpp.png", "gfx/Schuerze/Schuerze_DB_blau_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_SCHUERZE_DB_BLAU_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_SCHUERZE_DB_BLAU_B_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Schuerze_DB_blau_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_SCHUERZE_DB_BLAU_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_SCHUERZE_DB_BLAU_B, extra_callback_info1) {
+						1 ..2 : return ITEM_SCHUERZE_DB_BLAU_B;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Schürzenwagen" Express Coach Blue livery - 2nd class (ID 11225, variant_group 7634)
+item (FEAT_TRAINS, ITEM_SCHUERZE_DB_BLAU_B, 11225)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_SCHUERZE_DB_BLAU_B);
+						variant_group:					7634;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					38;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							180 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						40 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					19;
+						ai_engine_rank: 				0;
+						length: 						8;													
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_SCHUERZE_DB_BLAU_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Schuerze;
+			articulated_part				: switch_articulated_ITEM_SCHUERZE_DB_BLAU_B;
+			purchase						: spriteset_spriteset_Schuerze_DB_blau_B_purchase;
+			cost_factor						: 410;
+			running_cost_factor				: switch_running_cost_Schuerze;
+			purchase_running_cost_factor	: 2050;	
+			cargo_age_period				: switch_cargo_aging_Schuerze;			
+			 }
+		}
+
+// Purchase sprite (Schuerze_DB_blau_BC)
+spriteset (spriteset_spriteset_Schuerze_DB_blau_BC_purchase, "gfx/Schuerze/Schuerze_DB_blau_BC_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Schuerze_DB_blau_BC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Schuerze/Schuerze_DB_blau_BC_1x_32bpp.png", "gfx/Schuerze/Schuerze_DB_blau_BC_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_SCHUERZE_DB_BLAU_BC
+switch(FEAT_TRAINS, SELF, switch_ITEM_SCHUERZE_DB_BLAU_BC_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Schuerze_DB_blau_BC;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_SCHUERZE_DB_BLAU_BC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_SCHUERZE_DB_BLAU_BC, extra_callback_info1) {
+						1 ..2 : return ITEM_SCHUERZE_DB_BLAU_BC;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Schürzenwagen" Express Coach Blue livery - 2nd/3rd class (ID 11226, variant_group 7634)
+item (FEAT_TRAINS, ITEM_SCHUERZE_DB_BLAU_BC, 11226)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_SCHUERZE_DB_BLAU_BC);
+						variant_group:					7634;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					38;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							180 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						40 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					19;
+						ai_engine_rank: 				0;
+						length: 						8;													
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_SCHUERZE_DB_BLAU_BC_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Schuerze;
+			articulated_part				: switch_articulated_ITEM_SCHUERZE_DB_BLAU_BC;
+			purchase						: spriteset_spriteset_Schuerze_DB_blau_BC_purchase;
+			cost_factor						: 410;
+			running_cost_factor				: switch_running_cost_Schuerze;
+			purchase_running_cost_factor	: 2050;	
+			cargo_age_period				: switch_cargo_aging_Schuerze;			
+			 }
+		}
+
+// Purchase sprite (Schuerze_DB_blau_C)
+spriteset (spriteset_spriteset_Schuerze_DB_blau_C_purchase, "gfx/Schuerze/Schuerze_DB_blau_C_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Schuerze_DB_blau_C_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Schuerze/Schuerze_DB_blau_C_1x_32bpp.png", "gfx/Schuerze/Schuerze_DB_blau_C_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_SCHUERZE_DB_BLAU_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_SCHUERZE_DB_BLAU_C_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Schuerze_DB_blau_C;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_SCHUERZE_DB_BLAU_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_SCHUERZE_DB_BLAU_C, extra_callback_info1) {
+						1 ..2 : return ITEM_SCHUERZE_DB_BLAU_C;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Schürzenwagen" Express Coach Blue livery - 3rd class (ID 11227, variant_group 7634)
+item (FEAT_TRAINS, ITEM_SCHUERZE_DB_BLAU_C, 11227)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_SCHUERZE_DB_BLAU_C);
+						variant_group:					7634;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					38;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							180 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						40 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					19;
+						ai_engine_rank: 				0;
+						length: 						8;													
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_SCHUERZE_DB_BLAU_C_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Schuerze;
+			articulated_part				: switch_articulated_ITEM_SCHUERZE_DB_BLAU_C;
+			purchase						: spriteset_spriteset_Schuerze_DB_blau_C_purchase;
+			cost_factor						: 410;
+			running_cost_factor				: switch_running_cost_Schuerze;
+			purchase_running_cost_factor	: 2050;	
+			cargo_age_period				: switch_cargo_aging_Schuerze;			
+			 }
+		}
+
+// Purchase sprite (Schuerze_DB_gruen_B)
+spriteset (spriteset_spriteset_Schuerze_DB_gruen_B_purchase, "gfx/Schuerze/Schuerze_DB_gruen_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Schuerze_DB_gruen_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Schuerze/Schuerze_DB_gruen_B_1x_32bpp.png", "gfx/Schuerze/Schuerze_DB_gruen_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_SCHUERZE_DB_GRUEN_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_SCHUERZE_DB_GRUEN_B_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Schuerze_DB_gruen_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_SCHUERZE_DB_GRUEN_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_SCHUERZE_DB_GRUEN_B, extra_callback_info1) {
+						1 ..2 : return ITEM_SCHUERZE_DB_GRUEN_B;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Schürzenwagen" Express Coach Green livery - 2nd class (ID 11228, variant_group 7635)
+item (FEAT_TRAINS, ITEM_SCHUERZE_DB_GRUEN_B, 11228)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_SCHUERZE_DB_GRUEN_B);
+						variant_group:					7635;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					38;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							180 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						40 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					19;
+						ai_engine_rank: 				0;
+						length: 						8;													
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_SCHUERZE_DB_GRUEN_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Schuerze;
+			articulated_part				: switch_articulated_ITEM_SCHUERZE_DB_GRUEN_B;
+			purchase						: spriteset_spriteset_Schuerze_DB_gruen_B_purchase;
+			cost_factor						: 410;
+			running_cost_factor				: switch_running_cost_Schuerze;	
+			purchase_running_cost_factor	: 2050;
+			cargo_age_period				: switch_cargo_aging_Schuerze;			
+			 }
+		}
+
+// Purchase sprite (Schuerze_DB_gruen_BC)
+spriteset (spriteset_spriteset_Schuerze_DB_gruen_BC_purchase, "gfx/Schuerze/Schuerze_DB_gruen_BC_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Schuerze_DB_gruen_BC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Schuerze/Schuerze_DB_gruen_BC_1x_32bpp.png", "gfx/Schuerze/Schuerze_DB_gruen_BC_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_SCHUERZE_DB_GRUEN_BC
+switch(FEAT_TRAINS, SELF, switch_ITEM_SCHUERZE_DB_GRUEN_BC_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Schuerze_DB_gruen_BC;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_SCHUERZE_DB_GRUEN_BC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_SCHUERZE_DB_GRUEN_BC, extra_callback_info1) {
+						1 ..2 : return ITEM_SCHUERZE_DB_GRUEN_BC;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Schürzenwagen" Express Coach Green livery - 2nd/3rd class (ID 11229, variant_group 7635)
+item (FEAT_TRAINS, ITEM_SCHUERZE_DB_GRUEN_BC, 11229)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_SCHUERZE_DB_GRUEN_BC);
+						variant_group:					7635;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					38;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							180 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						40 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					19;
+						ai_engine_rank: 				0;
+						length: 						8;													
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_SCHUERZE_DB_GRUEN_BC_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Schuerze;
+			articulated_part				: switch_articulated_ITEM_SCHUERZE_DB_GRUEN_BC;
+			purchase						: spriteset_spriteset_Schuerze_DB_gruen_BC_purchase;
+			cost_factor						: 410;
+			running_cost_factor				: switch_running_cost_Schuerze;	
+			purchase_running_cost_factor	: 2050;
+			cargo_age_period				: switch_cargo_aging_Schuerze;			
+			 }
+		}
+
+// Purchase sprite (Schuerze_DB_gruen_C)
+spriteset (spriteset_spriteset_Schuerze_DB_gruen_C_purchase, "gfx/Schuerze/Schuerze_DB_gruen_C_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Schuerze_DB_gruen_C_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Schuerze/Schuerze_DB_gruen_C_1x_32bpp.png", "gfx/Schuerze/Schuerze_DB_gruen_C_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_SCHUERZE_DB_GRUEN_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_SCHUERZE_DB_GRUEN_C_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Schuerze_DB_gruen_C;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_SCHUERZE_DB_GRUEN_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_SCHUERZE_DB_GRUEN_C, extra_callback_info1) {
+						1 ..2 : return ITEM_SCHUERZE_DB_GRUEN_C;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Schürzenwagen" Express Coach Green livery - 3rd class (ID 11230, variant_group 7635)
+item (FEAT_TRAINS, ITEM_SCHUERZE_DB_GRUEN_C, 11230)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_SCHUERZE_DB_GRUEN_C);
+						variant_group:					7635;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					38;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							180 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						40 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					19;
+						ai_engine_rank: 				0;
+						length: 						8;													
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_SCHUERZE_DB_GRUEN_C_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Schuerze;
+			articulated_part				: switch_articulated_ITEM_SCHUERZE_DB_GRUEN_C;
+			purchase						: spriteset_spriteset_Schuerze_DB_gruen_C_purchase;
+			cost_factor						: 410;
+			running_cost_factor				: switch_running_cost_Schuerze;	
+			purchase_running_cost_factor	: 2050;
+			cargo_age_period				: switch_cargo_aging_Schuerze;			
+			 }
+		}

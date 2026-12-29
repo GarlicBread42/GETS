@@ -2173,3 +2173,307 @@ STR_LENGTH_ETA_177						: ... train too long! (max. 5 coupled consists)
 STR_LENGTH_VT_085						: ... train too long! (max. 8 coupled consists)
 STR_LENGTH_VT_125						: ... train too long! (max. 8 coupled consists)
 
+
+
+###Manual class/sprite selection variants (IDs 11000-11297)###
+# Fixed buy-menu variants grouped under their parent livery via variant_group.
+# Original randomized items remain unchanged for savegame compatibility.
+
+STR_NAME_HASENKASTEN_LOCO_SCHWARZ_GANGWAY	:DB n-Coach DVT "Hasenkasten" w/ black frame - w/ gangway
+STR_NAME_HASENKASTEN_LOCO_SCHWARZ_NO_GANGWAY	:DB n-Coach DVT "Hasenkasten" w/ black frame - w/o gangway
+STR_NAME_HASENKASTEN_LOCO_OZEANBLAU_GANGWAY	:DB n-Coach DVT "Hasenkasten" w/ oceanblue frame - w/ gangway
+STR_NAME_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY	:DB n-Coach DVT "Hasenkasten" w/ oceanblue frame - w/o gangway
+STR_NAME_COACH_1878_KPEV_AB	:KPEV Branch line Coach - 1st/2nd class (AB)
+STR_NAME_COACH_1878_KPEV_C	:KPEV Branch line Coach - 3rd class (C)
+STR_NAME_COACH_1878_KPEV_D	:KPEV Branch line Coach - 4th class (D)
+STR_NAME_COACH_1878_DRG_AB	:DRG Branch line Coach - 1st/2nd class (AB)
+STR_NAME_COACH_1878_DRG_C	:DRG Branch line Coach - 3rd class (C)
+STR_NAME_COACH_1878_DRG_D	:DRG Branch line Coach - 4th class (D)
+STR_NAME_COACH_1891_KPEV_AB	:KPEV Plattform Coach - 1st/2nd class (AB)
+STR_NAME_COACH_1891_KPEV_C	:KPEV Plattform Coach - 3rd class (C)
+STR_NAME_COACH_1891_KPEV_CD	:KPEV Plattform Coach - 3rd/4th class (CD)
+STR_NAME_COACH_1891_KPEV_D	:KPEV Plattform Coach - 4th class (D)
+STR_NAME_COACH_1891_DRG_AB	:DRG Plattform Coach - 1st/2nd class (AB)
+STR_NAME_COACH_1891_DRG_D	:DRG Plattform Coach - 4th class (D)
+STR_NAME_KPEV_PR99_KPEV_AB	:KPEV 3-axle Compartment Coach - 1st/2nd class (AB)
+STR_NAME_KPEV_PR99_KPEV_BC	:KPEV 3-axle Compartment Coach - 2nd/3rd class (BC)
+STR_NAME_KPEV_PR99_KPEV_D	:KPEV 3-axle Compartment Coach - 4th class (D)
+STR_NAME_KPEV_PR99_KPEV_C	:KPEV 3-axle Compartment Coach - 3rd class (C)
+STR_NAME_KPEV_PR99_DRG_AB_BH	:DRG 3-axle Compartment Coach - 1st/2nd class (AB) w/ brakeman's cab
+STR_NAME_KPEV_PR99_DRG_AB_OBH	:DRG 3-axle Compartment Coach - 1st/2nd class (AB) w/o brakeman's cab
+STR_NAME_KPEV_PR99_DRG_BC_BH	:DRG 3-axle Compartment Coach - 2nd/3rd class (BC) w/ brakeman's cab
+STR_NAME_KPEV_PR99_DRG_BC_OBH	:DRG 3-axle Compartment Coach - 2nd/3rd class (BC) w/o brakeman's cab
+STR_NAME_KPEV_PR99_DRG_C_BH	:DRG 3-axle Compartment Coach - 3rd class (C) w/ brakeman's cab
+STR_NAME_KPEV_PR99_DRG_C_OBH	:DRG 3-axle Compartment Coach - 3rd class (C) w/o brakeman's cab
+STR_NAME_KPEV_PR99_DRG_D_BH	:DRG 3-axle Compartment Coach - 4th class (D) w/ brakeman's cab
+STR_NAME_KPEV_PR99_DRG_D_OBH	:DRG 3-axle Compartment Coach - 4th class (D) w/o brakeman's cab
+STR_NAME_KPEV_PR99_DB_AB_BH	:DB 3-axle Compartment Coach - 1st/2nd class (AB) w/ brakeman's cab
+STR_NAME_KPEV_PR99_DB_AB_OBH	:DB 3-axle Compartment Coach - 1st/2nd class (AB) w/o brakeman's cab
+STR_NAME_KPEV_PR99_DB_BC_BH	:DB 3-axle Compartment Coach - 2nd/3rd class (BC) w/ brakeman's cab
+STR_NAME_KPEV_PR99_DB_BC_OBH	:DB 3-axle Compartment Coach - 2nd/3rd class (BC) w/o brakeman's cab
+STR_NAME_KPEV_PR99_DB_C_BH	:DB 3-axle Compartment Coach - 3rd class (C) w/ brakeman's cab
+STR_NAME_KPEV_PR99_DB_C_OBH	:DB 3-axle Compartment Coach - 3rd class (C) w/o brakeman's cab
+STR_NAME_KPEV_PR99_DB_D_BH	:DB 3-axle Compartment Coach - 4th class (D) w/ brakeman's cab
+STR_NAME_KPEV_PR99_DB_D_OBH	:DB 3-axle Compartment Coach - 4th class (D) w/o brakeman's cab
+STR_NAME_KPEV_PR05_KPEV_AB_BH	:KPEV 4-axle Compartment Coach - 1st/2nd class (AB)
+STR_NAME_KPEV_PR05_KPEV_ABC_BH	:KPEV 4-axle Compartment Coach - 1st/2nd/3rd class (ABC)
+STR_NAME_KPEV_PR05_KPEV_C_BH	:KPEV 4-axle Compartment Coach - 3rd class (C)
+STR_NAME_KPEV_PR05_DRG_BC_BH	:DRG 4-axle Compartment Coach - 2nd/3rd class (BC) w/ brakeman's cab
+STR_NAME_KPEV_PR05_DRG_C1_BH	:DRG 4-axle Compartment Coach - 3rd class (C var. 1) w/ brakeman's cab
+STR_NAME_KPEV_PR05_DRG_C2_BH	:DRG 4-axle Compartment Coach - 3rd class (C var. 2) w/ brakeman's cab
+STR_NAME_KPEV_PR05_DRG_BC_OBH	:DRG 4-axle Compartment Coach - 2nd/3rd class (BC) w/o brakeman's cab
+STR_NAME_KPEV_PR05_DRG_C1_OBH	:DRG 4-axle Compartment Coach - 3rd class (C var. 1) w/o brakeman's cab
+STR_NAME_KPEV_PR05_DRG_C2_OBH	:DRG 4-axle Compartment Coach - 3rd class (C var. 2) w/o brakeman's cab
+STR_NAME_KPEV_PR05_RSV1_BC_BH	:DRG 4-axle Compartment Coach early "Ruhrschnellverkehr" livery - 2nd/3rd class (BC) w/ brakeman's cab
+STR_NAME_KPEV_PR05_RSV1_C1_BH	:DRG 4-axle Compartment Coach early "Ruhrschnellverkehr" livery - 3rd class (C var. 1) w/ brakeman's cab
+STR_NAME_KPEV_PR05_RSV1_C2_BH	:DRG 4-axle Compartment Coach early "Ruhrschnellverkehr" livery - 3rd class (C var. 2) w/ brakeman's cab
+STR_NAME_KPEV_PR05_RSV1_BC_OBH	:DRG 4-axle Compartment Coach early "Ruhrschnellverkehr" livery - 2nd/3rd class (BC) w/o brakeman's cab
+STR_NAME_KPEV_PR05_RSV1_C1_OBH	:DRG 4-axle Compartment Coach early "Ruhrschnellverkehr" livery - 3rd class (C var. 1) w/o brakeman's cab
+STR_NAME_KPEV_PR05_RSV1_C2_OBH	:DRG 4-axle Compartment Coach early "Ruhrschnellverkehr" livery - 3rd class (C var. 2) w/o brakeman's cab
+STR_NAME_KPEV_PR05_RSV2_BC_BH	:DRG 4-axle Compartment Coach late "Ruhrschnellverkehr" livery - 2nd/3rd class (BC) w/ brakeman's cab
+STR_NAME_KPEV_PR05_RSV2_C1_BH	:DRG 4-axle Compartment Coach late "Ruhrschnellverkehr" livery - 3rd class (C var. 1) w/ brakeman's cab
+STR_NAME_KPEV_PR05_RSV2_C2_BH	:DRG 4-axle Compartment Coach late "Ruhrschnellverkehr" livery - 3rd class (C var. 2) w/ brakeman's cab
+STR_NAME_KPEV_PR05_RSV2_BC_OBH	:DRG 4-axle Compartment Coach late "Ruhrschnellverkehr" livery - 2nd/3rd class (BC) w/o brakeman's cab
+STR_NAME_KPEV_PR05_RSV2_C1_OBH	:DRG 4-axle Compartment Coach late "Ruhrschnellverkehr" livery - 3rd class (C var. 1) w/o brakeman's cab
+STR_NAME_KPEV_PR05_RSV2_C2_OBH	:DRG 4-axle Compartment Coach late "Ruhrschnellverkehr" livery - 3rd class (C var. 2) w/o brakeman's cab
+STR_NAME_KPEV_PR05_DB_BC_BH	:DB 4-axle Compartment Coach - 2nd/3rd class (BC) w/ brakeman's cab
+STR_NAME_KPEV_PR05_DB_C1_BH	:DB 4-axle Compartment Coach - 3rd class (C var. 1) w/ brakeman's cab
+STR_NAME_KPEV_PR05_DB_C2_BH	:DB 4-axle Compartment Coach - 3rd class (C var. 2) w/ brakeman's cab
+STR_NAME_KPEV_PR05_DB_BC_OBH	:DB 4-axle Compartment Coach - 2nd/3rd class (BC) w/o brakeman's cab
+STR_NAME_KPEV_PR05_DB_C1_OBH	:DB 4-axle Compartment Coach - 3rd class (C var. 1) w/o brakeman's cab
+STR_NAME_KPEV_PR05_DB_C2_OBH	:DB 4-axle Compartment Coach - 3rd class (C var. 2) w/o brakeman's cab
+STR_NAME_CI_1906_KPEV_BC	:KPEV 3-axle Gangway Coach - 2nd/3rd class (BC)
+STR_NAME_CI_1906_KPEV_C	:KPEV 3-axle Gangway Coach - 3rd class (C)
+STR_NAME_CI_1906_KPEV_CD	:KPEV 3-axle Gangway Coach - 3rd/4th class (CD)
+STR_NAME_CI_1906_KPEV_D	:KPEV 3-axle Gangway Coach - 4th class (D)
+STR_NAME_CI_1906_DRG_BC	:DRG 3-axle Gangway Coach - 2nd/3rd class (BC)
+STR_NAME_CI_1906_DRG_C	:DRG 3-axle Gangway Coach - 3rd class (C)
+STR_NAME_CI_1906_DRG_CD	:DRG 3-axle Gangway Coach - 3rd/4th class (CD)
+STR_NAME_CI_1906_DRG_D	:DRG 3-axle Gangway Coach - 4th class (D)
+STR_NAME_CI_1906_DB_BC	:DB 3-axle Gangway Coach - 2nd/3rd class (BC)
+STR_NAME_CI_1906_DB_C	:DB 3-axle Gangway Coach - 3rd class (C)
+STR_NAME_CI_1906_DB_CD	:DB 3-axle Gangway Coach - 3rd/4th class (CD)
+STR_NAME_CI_1906_DB_D	:DB 3-axle Gangway Coach - 4th class (D)
+STR_NAME_WUE_LITERA_E_KWSE_BC	:KWSE Coach "Litera E" - 2nd/3rd class (BCi)
+STR_NAME_WUE_LITERA_E_KWSE_C	:KWSE Coach "Litera E" - 3rd class (Ci)
+STR_NAME_WUE_LITERA_E_KWSE_D	:KWSE Coach "Litera E" - 4th class (Di)
+STR_NAME_WUE_LITERA_E_DRG_C	:DRG Coach "Litera E" - 3rd class (Ci)
+STR_NAME_WUE_LITERA_E_DRG_B	:DRG Coach "Litera E" - 2nd class (Bi)
+STR_NAME_WUE_LITERA_E_DB_B1	:DB Coach "Litera E" - 2nd class (Bi var. 1)
+STR_NAME_WUE_LITERA_E_DB_B2	:DB Coach "Litera E" - 2nd class (Bi var. 2)
+STR_NAME_WUE_CI_KWSE_BCC	:KWSE 4-axle platform Coach - 2nd/3rd class (BCCi)
+STR_NAME_WUE_CI_KWSE_BC	:KWSE 4-axle platform Coach - 2nd/3rd class (BCi)
+STR_NAME_WUE_CI_KWSE_CC	:KWSE 4-axle platform Coach - 3rd class (CCi)
+STR_NAME_WUE_CI_KWSE_CC2	:KWSE 4-axle platform Coach - 3rd class (CCi, large windows)
+STR_NAME_WUE_CI_KWSE_DC	:KWSE 4-axle platform Coach - 4th/3rd class (DCi)
+STR_NAME_WUE_CI_DRG_BCC	:DRG 4-axle platform Coach - 2nd/3rd class (BCCi)
+STR_NAME_WUE_CI_DRG_CC2	:DRG 4-axle platform Coach - 3rd class (CCi, large windows)
+STR_NAME_WUE_CI_DRG_CC	:DRG 4-axle platform Coach - 3rd class (CCi)
+STR_NAME_ABTEIL_21_DRG_RANDOM_B	:DRG Compartment Coach - 2nd class
+STR_NAME_ABTEIL_21_DRG_RANDOM_BC	:DRG Compartment Coach - 2nd/3rd class
+STR_NAME_ABTEIL_21_DRG_RANDOM_D1	:DRG Compartment Coach - 4th class (var. 1)
+STR_NAME_ABTEIL_21_DRG_RANDOM_D2	:DRG Compartment Coach - 4th class (var. 2)
+STR_NAME_ABTEIL_21_DB_RANDOM_B	:DB Compartment Coach - 2nd class
+STR_NAME_ABTEIL_21_DB_RANDOM_BC	:DB Compartment Coach - 2nd/3rd class
+STR_NAME_ABTEIL_21_DB_RANDOM_D1	:DB Compartment Coach - 4th class (var. 1)
+STR_NAME_ABTEIL_21_DB_RANDOM_D2	:DB Compartment Coach - 4th class (var. 2)
+STR_NAME_DOBUE_DRG_B	:DRG "Donnerbüchse" - 2nd class
+STR_NAME_DOBUE_DRG_BC	:DRG "Donnerbüchse" - 2nd/3rd class
+STR_NAME_DOBUE_DRG_C	:DRG "Donnerbüchse" - 3rd class
+STR_NAME_DOBUE_DRG_D1	:DRG "Donnerbüchse" - 4th class (var. 1)
+STR_NAME_DOBUE_DRG_D2	:DRG "Donnerbüchse" - 4th class (var. 2)
+STR_NAME_DOBUE_DB_A	:DB "Donnerbüchse" DB livery - 1st class
+STR_NAME_DOBUE_DB_AB	:DB "Donnerbüchse" DB livery - 1st/2nd class
+STR_NAME_DOBUE_DB_B1	:DB "Donnerbüchse" DB livery - 2nd class (var. 1)
+STR_NAME_DOBUE_DB_B2	:DB "Donnerbüchse" DB livery - 2nd class (var. 2)
+STR_NAME_DOBUE_RED_AB	:DB "Donnerbüchse" DB Red livery - 1st/2nd class
+STR_NAME_DOBUE_RED_B	:DB "Donnerbüchse" DB Red livery - 2nd class
+STR_NAME_4IPR23_DRG_CD	:DRG "Langenschwalbacher" Coach - 3rd/4th class
+STR_NAME_4IPR23_DRG_C	:DRG "Langenschwalbacher" Coach - 3rd class
+STR_NAME_4IPR23_DRG_BC	:DRG "Langenschwalbacher" Coach - 2nd/3rd class
+STR_NAME_4IPR23_DB_CD	:DB "Langenschwalbacher" Coach - 3rd class (var. 2)
+STR_NAME_4IPR23_DB_C	:DB "Langenschwalbacher" Coach - 3rd class (var. 1)
+STR_NAME_4IPR23_DB_BC	:DB "Langenschwalbacher" Coach - 2nd/3rd class
+STR_NAME_WUE_29_DRG_BB	:DRG "Stuttgarter Vorortwagen" Coach - 2nd / 2nd class
+STR_NAME_WUE_29_DRG_BC	:DRG "Stuttgarter Vorortwagen" Coach - 2nd / 3rd class
+STR_NAME_WUE_29_DRG_CB	:DRG "Stuttgarter Vorortwagen" Coach - 3rd / 2nd class
+STR_NAME_WUE_29_DRG_CC	:DRG "Stuttgarter Vorortwagen" Coach - 3rd / 3rd class
+STR_NAME_WUE_29_DB_BB	:DB "Stuttgarter Vorortwagen" Coach - 2nd / 2nd class
+STR_NAME_WUE_29_DB_BC	:DB "Stuttgarter Vorortwagen" Coach - 2nd / 3rd class
+STR_NAME_WUE_29_DB_CB	:DB "Stuttgarter Vorortwagen" Coach - 3rd / 2nd class
+STR_NAME_WUE_29_DB_CC	:DB "Stuttgarter Vorortwagen" Coach - 3rd / 3rd class
+STR_NAME_WUE_29_RED_BB	:DB "Stuttgarter Vorortwagen" Coach Red livery - 2nd / 2nd class
+STR_NAME_WUE_29_RED_BC	:DB "Stuttgarter Vorortwagen" Coach Red livery - 2nd / 3rd class
+STR_NAME_WUE_29_RED_CB	:DB "Stuttgarter Vorortwagen" Coach Red livery - 3rd / 2nd class
+STR_NAME_WUE_29_RED_CC	:DB "Stuttgarter Vorortwagen" Coach Red livery - 3rd / 3rd class
+STR_NAME_DOSTO_57_GRUEN_B	:DB 1950's Bi-Level Coach Green livery - 2nd class
+STR_NAME_DOSTO_57_GRUEN_A	:DB 1950's Bi-Level Coach Green livery - 1st class
+STR_NAME_YL_GRUEN_B	:DB "Mitteleinstiegswagen" Coach green livery - 2nd class
+STR_NAME_YL_GRUEN_AB	:DB "Mitteleinstiegswagen" Coach green livery - 1st/2nd class
+STR_NAME_YL_OZEANBLAU_B	:DB "Mitteleinstiegswagen" Coach oceanblue/beige livery - 2nd class
+STR_NAME_YL_OZEANBLAU_AB	:DB "Mitteleinstiegswagen" Coach oceanblue/beige livery - 1st/2nd class
+STR_NAME_3YG_B	:DB 3yg "Umbauwagen" Twin coaches - 2nd class
+STR_NAME_3YG_AB	:DB 3yg "Umbauwagen" Twin coaches - 1st/2nd class
+STR_NAME_4YG_DB_AB	:DB 4yg "Umbauwagen" Coach - 1st/2nd class
+STR_NAME_4YG_DB_B	:DB 4yg "Umbauwagen" Coach - 2nd class
+STR_NAME_4YG_AZB_AB	:4yg "Umbauwagen" Coach "Allgäu-Zollern Bahn" livery - 1st/2nd class
+STR_NAME_4YG_AZB_B	:4yg "Umbauwagen" Coach "Allgäu-Zollern Bahn" livery - 2nd class
+STR_NAME_N_WAGEN_SCHWARZ_B	:DB n-Wagen w/ black frame - 2nd class
+STR_NAME_N_WAGEN_SCHWARZ_AB	:DB n-Wagen w/ black frame - 1st/2nd class
+STR_NAME_N_WAGEN_OZEANBLAU_B	:DB n-Wagen w/ oceanblue frame - 2nd class
+STR_NAME_N_WAGEN_OZEANBLAU_AB	:DB n-Wagen w/ oceanblue frame - 1st/2nd class
+STR_NAME_N_WAGEN_MINT_CAFE	:DB n-Wagen mint livery - Café (Kaffeeküche)
+STR_NAME_N_WAGEN_MINT_B	:DB n-Wagen mint livery - 2nd class
+STR_NAME_N_WAGEN_MINT_AB	:DB n-Wagen mint livery - 1st/2nd class
+STR_NAME_N_WAGEN_VERKEHRSROT_B	:DB n-Wagen traffic red livery - 2nd class
+STR_NAME_N_WAGEN_VERKEHRSROT_AB	:DB n-Wagen traffic red livery - 1st/2nd class
+STR_NAME_N_WAGEN_KARLSRUHE_B	:DB n-Wagen "Karlsruher Zug" livery - 2nd class
+STR_NAME_N_WAGEN_KARLSRUHE_AB	:DB n-Wagen "Karlsruher Zug" livery - 1st/2nd class
+STR_NAME_N_WAGEN_FLUGHAFEN_B	:DB n-Wagen "Zug zum Flug" livery - 2nd class
+STR_NAME_N_WAGEN_FLUGHAFEN_AB	:DB n-Wagen "Zug zum Flug" livery - 1st/2nd class
+STR_NAME_N_WAGEN_CITYBAHN_CAFE	:DB n-Wagen City-Bahn livery - Café
+STR_NAME_N_WAGEN_CITYBAHN_B	:DB n-Wagen City-Bahn livery - 2nd class
+STR_NAME_N_WAGEN_CITYBAHN_AB	:DB n-Wagen City-Bahn livery - 1st/2nd class
+STR_NAME_N_WAGEN_NATX_B	:DB n-Wagen National Express livery - 2nd class
+STR_NAME_N_WAGEN_NATX_AB	:DB n-Wagen National Express livery - 1st/2nd class
+STR_NAME_N_WAGEN_GFF_B	:DB n-Wagen GFF livery - 2nd class
+STR_NAME_N_WAGEN_GFF_AB	:DB n-Wagen GFF livery - 1st/2nd class
+STR_NAME_N_WAGEN_BWEGT_B	:DB n-Wagen "Bwegt" livery - 2nd class
+STR_NAME_N_WAGEN_BWEGT_AB	:DB n-Wagen "Bwegt" livery - 1st/2nd class
+STR_NAME_DOSTO_1GEN_MINT_B	:DB 1st Gen Bi-Level Coach mint livery - 2nd class
+STR_NAME_DOSTO_1GEN_MINT_AB	:DB 1st Gen Bi-Level Coach mint livery - 1st/2nd class
+STR_NAME_DOSTO_1GEN_VERKEHRSROT_B	:DB 1st Gen Bi-Level Coach traffic red livery - 2nd class
+STR_NAME_DOSTO_1GEN_VERKEHRSROT_AB	:DB 1st Gen Bi-Level Coach traffic red livery - 1st/2nd class
+STR_NAME_DOSTO_1GEN_FEX_B	:DB 1st Gen Bi-Level Coach "Flughafen Express" livery - 2nd class
+STR_NAME_DOSTO_1GEN_FEX_AB	:DB 1st Gen Bi-Level Coach "Flughafen Express" livery - 1st/2nd class
+STR_NAME_DOSTO_2GEN_VERKEHRSROT_B	:DB 2nd Gen Bi-Level Coach traffic red livery - 2nd class
+STR_NAME_DOSTO_2GEN_VERKEHRSROT_AB	:DB 2nd Gen Bi-Level Coach traffic red livery - 1st/2nd class
+STR_NAME_X_WAGEN_ORANGE_B	:DB X-Wagen S-Bahn Coach kieselgrau/orange livery - 2nd class
+STR_NAME_X_WAGEN_ORANGE_AB	:DB X-Wagen S-Bahn Coach kieselgrau/orange livery - 1st/2nd class
+STR_NAME_X_WAGEN_JAEGER_B	:DB X-Wagen S-Bahn Coach kieselgrau/orange livery w/ commercials - 2nd class
+STR_NAME_X_WAGEN_JAEGER_AB	:DB X-Wagen S-Bahn Coach kieselgrau/orange livery w/ commercials - 1st/2nd class
+STR_NAME_X_WAGEN_SBAHN_B	:DB X-Wagen S-Bahn Coach 1987 S-Bahn livery - 2nd class
+STR_NAME_X_WAGEN_SBAHN_AB	:DB X-Wagen S-Bahn Coach 1987 S-Bahn livery - 1st/2nd class
+STR_NAME_X_WAGEN_VERKEHRSROT_B	:DB X-Wagen S-Bahn Coach traffic red livery - 2nd class
+STR_NAME_X_WAGEN_VERKEHRSROT_AB	:DB X-Wagen S-Bahn Coach traffic red livery - 1st/2nd class
+STR_NAME_X_WAGEN_NUERNBERG_B	:DB X-Wagen S-Bahn Coach S-Bahn Nürnberg livery - 2nd class
+STR_NAME_X_WAGEN_NUERNBERG_AB	:DB X-Wagen S-Bahn Coach S-Bahn Nürnberg livery - 1st/2nd class
+STR_NAME_3UE_1897_KPEV_AB	:KPEV 3-axle Express Coach - 1st/2nd class (AB)
+STR_NAME_3UE_1897_KPEV_C	:KPEV 3-axle Express Coach - 3rd class (C)
+STR_NAME_4ue_PR05_KPEV_AB	:KPEV 4-axle Express Coach - 1st/2nd class
+STR_NAME_4ue_PR05_KPEV_ABC	:KPEV 4-axle Express Coach - 1st/2nd/3rd class
+STR_NAME_4ue_PR05_KPEV_C	:KPEV 4-axle Express Coach - 3rd class
+STR_NAME_4ue_PR05_DRG_AB	:DRG 4-axle Express Coach - 1st/2nd class
+STR_NAME_4ue_PR05_DRG_ABC	:DRG 4-axle Express Coach - 1st/2nd/3rd class
+STR_NAME_4ue_PR05_DRG_C	:DRG 4-axle Express Coach - 3rd class
+STR_NAME_4ue_PR05_DB_AB	:DB 4-axle Express Coach - 1st/2nd class
+STR_NAME_4ue_PR05_DB_B	:DB 4-axle Express Coach - 2nd class
+STR_NAME_4ue_PR05_DB_A	:DB 4-axle Express Coach - 1st class
+STR_NAME_HECHT_23_DRG_C1	:DRG "Hechtwagen" Express Coach - 3rd class (var. 1)
+STR_NAME_HECHT_23_DRG_C2	:DRG "Hechtwagen" Express Coach - 3rd class (var. 2)
+STR_NAME_HECHT_23_DRG_B	:DRG "Hechtwagen" Express Coach - 2nd class
+STR_NAME_HECHT_23_DRG_AB	:DRG "Hechtwagen" Express Coach - 1st/2nd class
+STR_NAME_HECHT_23_DRG_A	:DRG "Hechtwagen" Express Coach - 1st class
+STR_NAME_HECHT_23_DB_B1	:DB "Hechtwagen" Express Coach - 2nd class (var. 1)
+STR_NAME_HECHT_23_DB_B2	:DB "Hechtwagen" Express Coach - 2nd class (var. 2)
+STR_NAME_HECHT_23_DB_AB	:DB "Hechtwagen" Express Coach - 1st/2nd class
+STR_NAME_HECHT_23_DB_A	:DB "Hechtwagen" Express Coach - 1st class
+STR_NAME_RHEINGOLD_28_A	:DRG "Rheingold" Express Coach - 1st class
+STR_NAME_RHEINGOLD_28_AK	:DRG "Rheingold" Express Coach - 1st class w/ kitchen
+STR_NAME_RHEINGOLD_28_B	:DRG "Rheingold" Express Coach - 2nd class
+STR_NAME_RHEINGOLD_28_BK	:DRG "Rheingold" Express Coach - 2nd class w/ kitchen
+STR_NAME_GRUPPE_28_DRG_28_AB	:DRG "Bauart 1928" Express Coaches - 1st/2nd class
+STR_NAME_GRUPPE_28_DRG_28_C	:DRG "Bauart 1928" Express Coaches - 3rd class
+STR_NAME_GRUPPE_28_DRG_30_B	:DRG "Bauart 1930" Express Coaches - 2nd class
+STR_NAME_GRUPPE_28_DRG_30_BC	:DRG "Bauart 1930" Express Coaches - 2nd/3rd class
+STR_NAME_GRUPPE_28_DRG_30_C	:DRG "Bauart 1930" Express Coaches - 3rd class
+STR_NAME_GRUPPE_28_DB_28_AB	:DB "Bauart 1928" Express Coaches - 1st/2nd class
+STR_NAME_GRUPPE_28_DB_28_C	:DB "Bauart 1928" Express Coaches - 3rd class
+STR_NAME_GRUPPE_28_DB_30_B	:DB "Bauart 1930" Express Coaches - 2nd class
+STR_NAME_GRUPPE_28_DB_30_BC	:DB "Bauart 1930" Express Coaches - 2nd/3rd class
+STR_NAME_GRUPPE_28_DB_30_C	:DB "Bauart 1930" Express Coaches - 3rd class
+STR_NAME_KARWENDEL_29_DRG_BLAU_B	:DRG "Karwendel" Express Coaches Blue DRG livery - 2nd class
+STR_NAME_KARWENDEL_29_DRG_BLAU_C	:DRG "Karwendel" Express Coaches Blue DRG livery - 3rd class
+STR_NAME_KARWENDEL_29_DRG_BEIGE_B	:DRG "Karwendel" Express Coaches Violet/Beige DRG livery - 2nd class
+STR_NAME_KARWENDEL_29_DRG_BEIGE_C	:DRG "Karwendel" Express Coaches Violet/Beige DRG livery - 3rd class
+STR_NAME_KARWENDEL_29_DB_B	:DB "Karwendel" Express Coaches - 2nd class
+STR_NAME_KARWENDEL_29_DB_C	:DB "Karwendel" Express Coaches - 3rd class
+STR_NAME_SCHUERZE_DRG_B	:DRG "Schürzenwagen" Express Coach - 2nd class
+STR_NAME_SCHUERZE_DRG_BC	:DRG "Schürzenwagen" Express Coach - 2nd/3rd class
+STR_NAME_SCHUERZE_DRG_C	:DRG "Schürzenwagen" Express Coach - 3rd class
+STR_NAME_SCHUERZE_DB_SCHRIFT_B	:DB "Schürzenwagen" Express Coach Blue livery w/ lettering - 2nd class
+STR_NAME_SCHUERZE_DB_SCHRIFT_BC	:DB "Schürzenwagen" Express Coach Blue livery w/ lettering - 2nd/3rd class
+STR_NAME_SCHUERZE_DB_SCHRIFT_C	:DB "Schürzenwagen" Express Coach Blue livery w/ lettering - 3rd class
+STR_NAME_SCHUERZE_DB_BLAU_B	:DB "Schürzenwagen" Express Coach Blue livery - 2nd class
+STR_NAME_SCHUERZE_DB_BLAU_BC	:DB "Schürzenwagen" Express Coach Blue livery - 2nd/3rd class
+STR_NAME_SCHUERZE_DB_BLAU_C	:DB "Schürzenwagen" Express Coach Blue livery - 3rd class
+STR_NAME_SCHUERZE_DB_GRUEN_B	:DB "Schürzenwagen" Express Coach Green livery - 2nd class
+STR_NAME_SCHUERZE_DB_GRUEN_BC	:DB "Schürzenwagen" Express Coach Green livery - 2nd/3rd class
+STR_NAME_SCHUERZE_DB_GRUEN_C	:DB "Schürzenwagen" Express Coach Green livery - 3rd class
+STR_NAME_UICX_BLUEGREEN_A	:DB "UIC-X" Express Coaches blue/green livery - 1st class
+STR_NAME_UICX_BLUEGREEN_AB	:DB "UIC-X" Express Coaches blue/green livery - 1st/2nd class
+STR_NAME_UICX_BLUEGREEN_B	:DB "UIC-X" Express Coaches blue/green livery - 2nd class
+STR_NAME_UICX_POPFARBEN_A1	:DB "UIC-X" Express Coaches popfarben livery - 1st class (var. 1)
+STR_NAME_UICX_POPFARBEN_A2	:DB "UIC-X" Express Coaches popfarben livery - 1st class (var. 2)
+STR_NAME_UICX_POPFARBEN_AB1	:DB "UIC-X" Express Coaches popfarben livery - 1st/2nd class (var. 1)
+STR_NAME_UICX_POPFARBEN_AB2	:DB "UIC-X" Express Coaches popfarben livery - 1st/2nd class (var. 2)
+STR_NAME_UICX_POPFARBEN_B1	:DB "UIC-X" Express Coaches popfarben livery - 2nd class (var. 1)
+STR_NAME_UICX_POPFARBEN_B2	:DB "UIC-X" Express Coaches popfarben livery - 2nd class (var. 2)
+STR_NAME_UICX_OZEANBLAU_A	:DB "UIC-X" Express Coaches oceanblue/beige livery - 1st class
+STR_NAME_UICX_OZEANBLAU_AB	:DB "UIC-X" Express Coaches oceanblue/beige livery - 1st/2nd class
+STR_NAME_UICX_OZEANBLAU_B	:DB "UIC-X" Express Coaches oceanblue/beige livery - 2nd class
+STR_NAME_UICX_INTERREGIO_A	:DB "UIC-X" Express Coaches InterRegio livery - 1st class
+STR_NAME_UICX_INTERREGIO_B	:DB "UIC-X" Express Coaches InterRegio livery - 2nd class
+STR_NAME_UICX_IC_ALT_A	:DB "UIC-X" Express Coaches (old) InterCity livery - 1st class
+STR_NAME_UICX_IC_ALT_AB	:DB "UIC-X" Express Coaches (old) InterCity livery - 1st/2nd class
+STR_NAME_UICX_IC_ALT_B	:DB "UIC-X" Express Coaches (old) InterCity livery - 2nd class
+STR_NAME_UICX_FERNVERKEHR_A	:DB "UIC-X" Express Coaches DB Fernverkehr livery - 1st class
+STR_NAME_UICX_FERNVERKEHR_B	:DB "UIC-X" Express Coaches DB Fernverkehr livery - 2nd class
+STR_NAME_UICX_INTERCITY_A	:DB "UIC-X" Express Coaches (new) InterCity livery - 1st class
+STR_NAME_UICX_INTERCITY_B	:DB "UIC-X" Express Coaches (new) InterCity livery - 2nd class
+STR_NAME_UICX_REGIO_A	:DB "UIC-X" Express Coaches traffic red livery - 1st class
+STR_NAME_UICX_REGIO_B	:DB "UIC-X" Express Coaches traffic red livery - 2nd class
+STR_NAME_UICX_FLIX_B1	:DB "UIC-X" Express Coaches "FlixTrain" livery - 2nd class (var. 1)
+STR_NAME_UICX_FLIX_B2	:DB "UIC-X" Express Coaches "FlixTrain" livery - 2nd class (var. 2)
+STR_NAME_MZ_COACH_TEE_A1	:DB mz-Coaches IC 79/TEE livery - 1st class (var. 1)
+STR_NAME_MZ_COACH_TEE_A2	:DB mz-Coaches IC 79/TEE livery - 1st class (var. 2)
+STR_NAME_MZ_COACH_TEE_A3	:DB mz-Coaches IC 79/TEE livery - 1st class (var. 3)
+STR_NAME_MZ_COACH_TEE_B	:DB mz-Coaches IC 79/TEE livery - 2nd class
+STR_NAME_MZ_COACH_ICOLD_A1	:DB mz-Coaches (old) InterCity livery - 1st class (var. 1)
+STR_NAME_MZ_COACH_ICOLD_A2	:DB mz-Coaches (old) InterCity livery - 1st class (var. 2)
+STR_NAME_MZ_COACH_ICOLD_A3	:DB mz-Coaches (old) InterCity livery - 1st class (var. 3)
+STR_NAME_MZ_COACH_ICOLD_B	:DB mz-Coaches (old) InterCity livery - 2nd class
+STR_NAME_MZ_COACH_FERN_A	:DB mz-Coaches DB Fernverkehr livery - 1st class
+STR_NAME_MZ_COACH_FERN_B	:DB mz-Coaches DB Fernverkehr livery - 2nd class
+STR_NAME_MZ_COACH_ICNEW_A1	:DB mz-Coaches (new) InterCity livery - 1st class (var. 1)
+STR_NAME_MZ_COACH_ICNEW_A2	:DB mz-Coaches (new) InterCity livery - 1st class (var. 2)
+STR_NAME_MZ_COACH_ICNEW_A3	:DB mz-Coaches (new) InterCity livery - 1st class (var. 3)
+STR_NAME_MZ_COACH_ICNEW_B	:DB mz-Coaches (new) InterCity livery - 2nd class
+STR_NAME_MZ_COACH_LAX_A	:DB mz-Coaches Lufthansa-Airport Express livery - 1st class
+STR_NAME_MZ_COACH_LAX_B	:DB mz-Coaches Lufthansa-Airport Express livery - 2nd class
+STR_NAME_MZ_COACH_BWX_A	:DB mz-Coaches Berlin-Warszwawa Express livery - 1st class
+STR_NAME_MZ_COACH_BWX_B	:DB mz-Coaches Berlin-Warszwawa Express livery - 2nd class
+STR_NAME_MZ_COACH_MNX_AB	:DB mz-Coaches München-Nürnberg Express livery - 1st/2nd class
+STR_NAME_MZ_COACH_MNX_B	:DB mz-Coaches München-Nürnberg Express livery - 2nd class
+STR_NAME_IC2_A	:DB IC 2 Bi-Level Coach - 1st class
+STR_NAME_IC2_B	:DB IC 2 Bi-Level Coach - 2nd class
+STR_NAME_HASENKASTEN_SCHWARZ_GANGWAY	:DB n-Coach DVT "Hasenkasten" w/ black frame - w/ gangway
+STR_NAME_HASENKASTEN_SCHWARZ_NO_GANGWAY	:DB n-Coach DVT "Hasenkasten" w/ black frame - w/o gangway
+STR_NAME_HASENKASTEN_OZEANBLAU_GANGWAY	:DB n-Coach DVT "Hasenkasten" w/ oceanblue frame - w/ gangway
+STR_NAME_HASENKASTEN_OZEANBLAU_NO_GANGWAY	:DB n-Coach DVT "Hasenkasten" w/ oceanblue frame - w/o gangway
+STR_NAME_PW4ue_KPEV_GW	:KPEV 4-axle Express Baggage Car - w/ gangway
+STR_NAME_PW4ue_KPEV_NGW	:KPEV 4-axle Express Baggage Car - w/o gangway
+STR_NAME_PW4ue_DRG_GW	:DRG 4-axle Express Baggage Car - w/ gangway
+STR_NAME_PW4ue_DRG_NGW	:DRG 4-axle Express Baggage Car - w/o gangway
+STR_NAME_UICX_D_POPFARBEN_V1	:DB "UIC-X" Baggage Coach popfarben livery - var. 1
+STR_NAME_UICX_D_POPFARBEN_V2	:DB "UIC-X" Baggage Coach popfarben livery - var. 2
+STR_NAME_UICX_HSW_FULL_BLUE	:DB UIC-X Half Restaurant Car blue/green livery - blue
+STR_NAME_UICX_HSW_FULL_GREEN	:DB UIC-X Half Restaurant Car blue/green livery - green
+STR_NAME_UICX_HSW_HALF_BLUERED	:DB UIC-X Half Restaurant Car "Kakadu" livery - blue/red
+STR_NAME_UICX_HSW_HALF_GREENRED	:DB UIC-X Half Restaurant Car "Kakadu" livery - green/red
+STR_NAME_WRMZ_135_TEE_TEE1	:DB Dining Coach "WRmz" TEE livery - early TEE
+STR_NAME_WRMZ_135_TEE_TEE2	:DB Dining Coach "WRmz" TEE livery - late TEE
+STR_NAME_WRMZ_135_QUICKPICK_QP1	:DB Dining Coach "WRmz" Quickpick livery - var. 1
+STR_NAME_WRMZ_135_QUICKPICK_QP2	:DB Dining Coach "WRmz" Quickpick livery - var. 2
+STR_NAME_WRMZ_135_ICALT_ICALT	:DB Dining Coach "WRmz" (old) InterCity livery - InterCity
+STR_NAME_WRMZ_135_ICALT_MCTRAIN	:DB Dining Coach "WRmz" (old) InterCity livery - McDonald's McTrain

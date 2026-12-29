@@ -354,3 +354,123 @@ item (FEAT_TRAINS , ITEM_3UE_1897_DRG, 7505)
 			purchase_running_cost_factor	: 1025;
 			cargo_age_period				: switch_cargo_aging_3UE_1897;			
 			}}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11179-11180) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (3UE_1897_KPEV_AB)
+spriteset (spriteset_spriteset_3UE_1897_KPEV_AB_purchase, "gfx\3UE_1897/3UE_1897_KPEV_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_3UE_1897_KPEV_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\3UE_1897/3UE_1897_KPEV_AB_1x_32bpp.png", "gfx\3UE_1897/3UE_1897_KPEV_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV 3-axle Express Coach - 1st/2nd class (AB) (ID 11179, variant_group 7504)
+item (FEAT_TRAINS, ITEM_3UE_1897_KPEV_AB, 11179)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_3UE_1897_KPEV_AB);
+						variant_group:					7504;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1897,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							100 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						18 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					36;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_3UE_1897_KPEV_AB;
+			additional_text					: string(STR_DESC_EXPRESS);
+			purchase						: spriteset_spriteset_3UE_1897_KPEV_AB_purchase;
+			cost_factor						: 204;
+			running_cost_factor				: switch_running_cost_3UE_1897;
+			purchase_running_cost_factor	: 1025;
+			cargo_age_period				: switch_cargo_aging_3UE_1897;			
+			}}
+
+// Purchase sprite (3UE_1897_KPEV_C)
+spriteset (spriteset_spriteset_3UE_1897_KPEV_C_purchase, "gfx\3UE_1897/3UE_1897_KPEV_C_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_3UE_1897_KPEV_C_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\3UE_1897/3UE_1897_KPEV_C_1x_32bpp.png", "gfx\3UE_1897/3UE_1897_KPEV_C_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV 3-axle Express Coach - 3rd class (C) (ID 11180, variant_group 7504)
+item (FEAT_TRAINS, ITEM_3UE_1897_KPEV_C, 11180)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_3UE_1897_KPEV_C);
+						variant_group:					7504;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1897,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							100 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						18 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					36;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_3UE_1897_KPEV_C;
+			additional_text					: string(STR_DESC_EXPRESS);
+			purchase						: spriteset_spriteset_3UE_1897_KPEV_C_purchase;
+			cost_factor						: 204;
+			running_cost_factor				: switch_running_cost_3UE_1897;
+			purchase_running_cost_factor	: 1025;
+			cargo_age_period				: switch_cargo_aging_3UE_1897;			
+			}}

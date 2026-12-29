@@ -442,3 +442,396 @@ item (FEAT_TRAINS , ITEM_WUE_LITERA_E_DB, 7254)
 
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11075-11081) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (Wue_Litera_E_BC_KWSE)
+spriteset (spriteset_spriteset_Wue_Litera_E_BC_KWSE_purchase, "gfx\Wue_Litera_E\Litera_E_BC_KWSE_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Wue_Litera_E_BC_KWSE_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_Litera_E\Litera_E_BC_KWSE_1x_32bpp.png", "gfx\Wue_Litera_E\Litera_E_BC_KWSE_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KWSE Coach "Litera E" - 2nd/3rd class (BCi) (ID 11075, variant_group 7252)
+item (FEAT_TRAINS, ITEM_WUE_LITERA_E_KWSE_BC, 11075)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_LITERA_E_KWSE_BC);
+						variant_group:					7252;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);							
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1899,01,01);
+						model_life: 					43;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags:						bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						18 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					42;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_Wue_Litera_E_BC_KWSE;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Wue_Litera_E_BC_KWSE_purchase;
+			cost_factor						: 145;
+			running_cost_factor				: switch_running_cost_Wue_Litera_E;
+
+			 }
+		}
+
+// Purchase sprite (Wue_Litera_E_C_KWSE)
+spriteset (spriteset_spriteset_Wue_Litera_E_C_KWSE_purchase, "gfx\Wue_Litera_E\Litera_E_C_KWSE_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Wue_Litera_E_C_KWSE_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_Litera_E\Litera_E_C_KWSE_1x_32bpp.png", "gfx\Wue_Litera_E\Litera_E_C_KWSE_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KWSE Coach "Litera E" - 3rd class (Ci) (ID 11076, variant_group 7252)
+item (FEAT_TRAINS, ITEM_WUE_LITERA_E_KWSE_C, 11076)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_LITERA_E_KWSE_C);
+						variant_group:					7252;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);							
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1899,01,01);
+						model_life: 					43;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags:						bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						18 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					42;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_Wue_Litera_E_C_KWSE;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Wue_Litera_E_C_KWSE_purchase;
+			cost_factor						: 145;
+			running_cost_factor				: switch_running_cost_Wue_Litera_E;
+
+			 }
+		}
+
+// Purchase sprite (Wue_Litera_E_D_KWSE)
+spriteset (spriteset_spriteset_Wue_Litera_E_D_KWSE_purchase, "gfx\Wue_Litera_E\Litera_E_D_KWSE_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Wue_Litera_E_D_KWSE_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_Litera_E\Litera_E_D_KWSE_1x_32bpp.png", "gfx\Wue_Litera_E\Litera_E_D_KWSE_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KWSE Coach "Litera E" - 4th class (Di) (ID 11077, variant_group 7252)
+item (FEAT_TRAINS, ITEM_WUE_LITERA_E_KWSE_D, 11077)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_LITERA_E_KWSE_D);
+						variant_group:					7252;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);							
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1899,01,01);
+						model_life: 					43;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags:						bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						18 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					42;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_Wue_Litera_E_D_KWSE;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Wue_Litera_E_D_KWSE_purchase;
+			cost_factor						: 145;
+			running_cost_factor				: switch_running_cost_Wue_Litera_E;
+
+			 }
+		}
+
+// Purchase sprite (Wue_Litera_E_C_DRG)
+spriteset (spriteset_spriteset_Wue_Litera_E_C_DRG_purchase, "gfx\Wue_Litera_E\Litera_E_C_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Wue_Litera_E_C_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_Litera_E\Litera_E_C_DRG_1x_32bpp.png", "gfx\Wue_Litera_E\Litera_E_C_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG Coach "Litera E" - 3rd class (Ci) (ID 11078, variant_group 7253)
+item (FEAT_TRAINS, ITEM_WUE_LITERA_E_DRG_C, 11078)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_LITERA_E_DRG_C);
+						variant_group:					7253;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);							
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					25;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags:						bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						18 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					42;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_Wue_Litera_E_C_DRG;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Wue_Litera_E_C_DRG_purchase;
+			cost_factor						: 145;
+			running_cost_factor				: switch_running_cost_Wue_Litera_E;
+
+			 }
+		}
+
+// Purchase sprite (Wue_Litera_E_B_DRG)
+spriteset (spriteset_spriteset_Wue_Litera_E_B_DRG_purchase, "gfx\Wue_Litera_E\Litera_E_B_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Wue_Litera_E_B_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_Litera_E\Litera_E_B_DRG_1x_32bpp.png", "gfx\Wue_Litera_E\Litera_E_B_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG Coach "Litera E" - 2nd class (Bi) (ID 11079, variant_group 7253)
+item (FEAT_TRAINS, ITEM_WUE_LITERA_E_DRG_B, 11079)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_LITERA_E_DRG_B);
+						variant_group:					7253;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);							
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					25;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags:						bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						18 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					42;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_Wue_Litera_E_B_DRG;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Wue_Litera_E_B_DRG_purchase;
+			cost_factor						: 145;
+			running_cost_factor				: switch_running_cost_Wue_Litera_E;
+
+			 }
+		}
+
+// Purchase sprite (Wue_Litera_E_B1_DB)
+spriteset (spriteset_spriteset_Wue_Litera_E_B1_DB_purchase, "gfx\Wue_Litera_E\Litera_E_B1_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Wue_Litera_E_B1_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_Litera_E\Litera_E_B1_DB_1x_32bpp.png", "gfx\Wue_Litera_E\Litera_E_B1_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB Coach "Litera E" - 2nd class (Bi var. 1) (ID 11080, variant_group 7254)
+item (FEAT_TRAINS, ITEM_WUE_LITERA_E_DB_B1, 11080)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_LITERA_E_DB_B1);
+						variant_group:					7254;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);							
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					5;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags:						bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						18 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					42;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_Wue_Litera_E_B1_DB;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Wue_Litera_E_B1_DB_purchase;
+			cost_factor						: 145;
+			running_cost_factor				: switch_running_cost_Wue_Litera_E;
+
+			 }
+		}
+
+// Purchase sprite (Wue_Litera_E_B2_DB)
+spriteset (spriteset_spriteset_Wue_Litera_E_B2_DB_purchase, "gfx\Wue_Litera_E\Litera_E_B2_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Wue_Litera_E_B2_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_Litera_E\Litera_E_B2_DB_1x_32bpp.png", "gfx\Wue_Litera_E\Litera_E_B2_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB Coach "Litera E" - 2nd class (Bi var. 2) (ID 11081, variant_group 7254)
+item (FEAT_TRAINS, ITEM_WUE_LITERA_E_DB_B2, 11081)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_LITERA_E_DB_B2);
+						variant_group:					7254;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);							
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					5;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags:						bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						18 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					42;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_spritestack_Wue_Litera_E_B2_DB;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_Wue_Litera_E_B2_DB_purchase;
+			cost_factor						: 145;
+			running_cost_factor				: switch_running_cost_Wue_Litera_E;
+
+			 }
+		}

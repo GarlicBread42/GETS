@@ -949,3 +949,1071 @@ item (FEAT_TRAINS , ITEM_KPEV_PR99_DB, 7209)
 			cost_factor						: 185;
 			running_cost_factor				: switch_running_cost_KPEV_PR99;
 			}}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11016-11035) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (PR99_AB_KPEV)
+spriteset (spriteset_spriteset_PR99_AB_KPEV_purchase, "gfx\KPEV_PR99\PR99_AB_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_AB_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_AB_KPEV_1x_32bpp.png", "gfx\KPEV_PR99\PR99_AB_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV 3-axle Compartment Coach - 1st/2nd class (AB) (ID 11016, variant_group 7207)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_KPEV_AB, 11016)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_KPEV_AB);
+						variant_group:					7207;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1891,01,01);
+						model_life: 					62;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_AB_KPEV;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_AB_KPEV_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_BC_KPEV)
+spriteset (spriteset_spriteset_PR99_BC_KPEV_purchase, "gfx\KPEV_PR99\PR99_BC_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_BC_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_BC_KPEV_1x_32bpp.png", "gfx\KPEV_PR99\PR99_BC_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV 3-axle Compartment Coach - 2nd/3rd class (BC) (ID 11017, variant_group 7207)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_KPEV_BC, 11017)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_KPEV_BC);
+						variant_group:					7207;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1891,01,01);
+						model_life: 					62;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_BC_KPEV;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_BC_KPEV_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_D_KPEV)
+spriteset (spriteset_spriteset_PR99_D_KPEV_purchase, "gfx\KPEV_PR99\PR99_D_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_D_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_D_KPEV_1x_32bpp.png", "gfx\KPEV_PR99\PR99_D_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV 3-axle Compartment Coach - 4th class (D) (ID 11018, variant_group 7207)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_KPEV_D, 11018)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_KPEV_D);
+						variant_group:					7207;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1891,01,01);
+						model_life: 					62;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_D_KPEV;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_D_KPEV_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_C_KPEV)
+spriteset (spriteset_spriteset_PR99_C_KPEV_purchase, "gfx\KPEV_PR99\PR99_C_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_C_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_C_KPEV_1x_32bpp.png", "gfx\KPEV_PR99\PR99_C_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// KPEV 3-axle Compartment Coach - 3rd class (C) (ID 11019, variant_group 7207)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_KPEV_C, 11019)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_KPEV_C);
+						variant_group:					7207;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1891,01,01);
+						model_life: 					62;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_C_KPEV;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_C_KPEV_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_AB_DRG_MBH)
+spriteset (spriteset_spriteset_PR99_AB_DRG_MBH_purchase, "gfx\KPEV_PR99\PR99_AB_DRG_MBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_AB_DRG_MBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_AB_DRG_MBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_AB_DRG_MBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG 3-axle Compartment Coach - 1st/2nd class (AB) w/ brakeman's cab (ID 11020, variant_group 7208)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DRG_AB_BH, 11020)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DRG_AB_BH);
+						variant_group:					7208;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					33;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_AB_DRG_MBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_AB_DRG_MBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_AB_DRG_OBH)
+spriteset (spriteset_spriteset_PR99_AB_DRG_OBH_purchase, "gfx\KPEV_PR99\PR99_AB_DRG_OBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_AB_DRG_OBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_AB_DRG_OBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_AB_DRG_OBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG 3-axle Compartment Coach - 1st/2nd class (AB) w/o brakeman's cab (ID 11021, variant_group 7208)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DRG_AB_OBH, 11021)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DRG_AB_OBH);
+						variant_group:					7208;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					33;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_AB_DRG_OBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_AB_DRG_OBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_BC_DRG_MBH)
+spriteset (spriteset_spriteset_PR99_BC_DRG_MBH_purchase, "gfx\KPEV_PR99\PR99_BC_DRG_MBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_BC_DRG_MBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_BC_DRG_MBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_BC_DRG_MBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG 3-axle Compartment Coach - 2nd/3rd class (BC) w/ brakeman's cab (ID 11022, variant_group 7208)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DRG_BC_BH, 11022)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DRG_BC_BH);
+						variant_group:					7208;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					33;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_BC_DRG_MBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_BC_DRG_MBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_BC_DRG_OBH)
+spriteset (spriteset_spriteset_PR99_BC_DRG_OBH_purchase, "gfx\KPEV_PR99\PR99_BC_DRG_OBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_BC_DRG_OBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_BC_DRG_OBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_BC_DRG_OBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG 3-axle Compartment Coach - 2nd/3rd class (BC) w/o brakeman's cab (ID 11023, variant_group 7208)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DRG_BC_OBH, 11023)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DRG_BC_OBH);
+						variant_group:					7208;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					33;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_BC_DRG_OBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_BC_DRG_OBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_C_DRG_MBH)
+spriteset (spriteset_spriteset_PR99_C_DRG_MBH_purchase, "gfx\KPEV_PR99\PR99_C_DRG_MBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_C_DRG_MBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_C_DRG_MBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_C_DRG_MBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG 3-axle Compartment Coach - 3rd class (C) w/ brakeman's cab (ID 11024, variant_group 7208)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DRG_C_BH, 11024)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DRG_C_BH);
+						variant_group:					7208;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					33;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_C_DRG_MBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_C_DRG_MBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_C_DRG_OBH)
+spriteset (spriteset_spriteset_PR99_C_DRG_OBH_purchase, "gfx\KPEV_PR99\PR99_C_DRG_OBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_C_DRG_OBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_C_DRG_OBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_C_DRG_OBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG 3-axle Compartment Coach - 3rd class (C) w/o brakeman's cab (ID 11025, variant_group 7208)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DRG_C_OBH, 11025)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DRG_C_OBH);
+						variant_group:					7208;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					33;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_C_DRG_OBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_C_DRG_OBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_D_DRG_MBH)
+spriteset (spriteset_spriteset_PR99_D_DRG_MBH_purchase, "gfx\KPEV_PR99\PR99_D_DRG_MBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_D_DRG_MBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_D_DRG_MBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_D_DRG_MBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG 3-axle Compartment Coach - 4th class (D) w/ brakeman's cab (ID 11026, variant_group 7208)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DRG_D_BH, 11026)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DRG_D_BH);
+						variant_group:					7208;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					33;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_D_DRG_MBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_D_DRG_MBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_D_DRG_OBH)
+spriteset (spriteset_spriteset_PR99_D_DRG_OBH_purchase, "gfx\KPEV_PR99\PR99_D_DRG_OBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_D_DRG_OBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_D_DRG_OBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_D_DRG_OBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DRG 3-axle Compartment Coach - 4th class (D) w/o brakeman's cab (ID 11027, variant_group 7208)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DRG_D_OBH, 11027)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DRG_D_OBH);
+						variant_group:					7208;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					33;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_D_DRG_OBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_D_DRG_OBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_AB_DB_MBH)
+spriteset (spriteset_spriteset_PR99_AB_DB_MBH_purchase, "gfx\KPEV_PR99\PR99_AB_DB_MBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_AB_DB_MBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_AB_DB_MBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_AB_DB_MBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB 3-axle Compartment Coach - 1st/2nd class (AB) w/ brakeman's cab (ID 11028, variant_group 7209)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DB_AB_BH, 11028)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DB_AB_BH);
+						variant_group:					7209;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					7;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_AB_DB_MBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_AB_DB_MBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_AB_DB_OBH)
+spriteset (spriteset_spriteset_PR99_AB_DB_OBH_purchase, "gfx\KPEV_PR99\PR99_AB_DB_OBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_AB_DB_OBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_AB_DB_OBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_AB_DB_OBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB 3-axle Compartment Coach - 1st/2nd class (AB) w/o brakeman's cab (ID 11029, variant_group 7209)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DB_AB_OBH, 11029)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DB_AB_OBH);
+						variant_group:					7209;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					7;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_AB_DB_OBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_AB_DB_OBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_BC_DB_MBH)
+spriteset (spriteset_spriteset_PR99_BC_DB_MBH_purchase, "gfx\KPEV_PR99\PR99_BC_DB_MBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_BC_DB_MBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_BC_DB_MBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_BC_DB_MBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB 3-axle Compartment Coach - 2nd/3rd class (BC) w/ brakeman's cab (ID 11030, variant_group 7209)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DB_BC_BH, 11030)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DB_BC_BH);
+						variant_group:					7209;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					7;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_BC_DB_MBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_BC_DB_MBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_BC_DB_OBH)
+spriteset (spriteset_spriteset_PR99_BC_DB_OBH_purchase, "gfx\KPEV_PR99\PR99_BC_DB_OBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_BC_DB_OBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_BC_DB_OBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_BC_DB_OBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB 3-axle Compartment Coach - 2nd/3rd class (BC) w/o brakeman's cab (ID 11031, variant_group 7209)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DB_BC_OBH, 11031)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DB_BC_OBH);
+						variant_group:					7209;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					7;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_BC_DB_OBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_BC_DB_OBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_C_DB_MBH)
+spriteset (spriteset_spriteset_PR99_C_DB_MBH_purchase, "gfx\KPEV_PR99\PR99_C_DB_MBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_C_DB_MBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_C_DB_MBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_C_DB_MBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB 3-axle Compartment Coach - 3rd class (C) w/ brakeman's cab (ID 11032, variant_group 7209)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DB_C_BH, 11032)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DB_C_BH);
+						variant_group:					7209;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					7;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_C_DB_MBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_C_DB_MBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_C_DB_OBH)
+spriteset (spriteset_spriteset_PR99_C_DB_OBH_purchase, "gfx\KPEV_PR99\PR99_C_DB_OBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_C_DB_OBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_C_DB_OBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_C_DB_OBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB 3-axle Compartment Coach - 3rd class (C) w/o brakeman's cab (ID 11033, variant_group 7209)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DB_C_OBH, 11033)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DB_C_OBH);
+						variant_group:					7209;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					7;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_C_DB_OBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_C_DB_OBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_D_DB_MBH)
+spriteset (spriteset_spriteset_PR99_D_DB_MBH_purchase, "gfx\KPEV_PR99\PR99_D_DB_MBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_D_DB_MBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_D_DB_MBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_D_DB_MBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB 3-axle Compartment Coach - 4th class (D) w/ brakeman's cab (ID 11034, variant_group 7209)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DB_D_BH, 11034)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DB_D_BH);
+						variant_group:					7209;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					7;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_D_DB_MBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_D_DB_MBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}
+
+// Purchase sprite (PR99_D_DB_OBH)
+spriteset (spriteset_spriteset_PR99_D_DB_OBH_purchase, "gfx\KPEV_PR99\PR99_D_DB_OBH_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR99_D_DB_OBH_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR99\PR99_D_DB_OBH_1x_32bpp.png", "gfx\KPEV_PR99\PR99_D_DB_OBH_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// DB 3-axle Compartment Coach - 4th class (D) w/o brakeman's cab (ID 11035, variant_group 7209)
+item (FEAT_TRAINS, ITEM_KPEV_PR99_DB_D_OBH, 11035)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR99_DB_D_OBH);
+						variant_group:					7209;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					7;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							80 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						16 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: spritegroup_PR99_D_DB_OBH;
+			additional_text					: string(STR_DESC_PASS);
+			purchase						: spriteset_spriteset_PR99_D_DB_OBH_purchase;
+			cost_factor						: 185;
+			running_cost_factor				: switch_running_cost_KPEV_PR99;
+			}}

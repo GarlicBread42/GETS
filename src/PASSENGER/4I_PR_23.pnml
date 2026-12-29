@@ -425,3 +425,407 @@ item (FEAT_TRAINS , ITEM_4IPR23_DB, 7313)
 			running_cost_factor				: switch_running_cost_4IPR23;
 			}
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11109-11114) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (4iPR23_DRG_CD)
+spriteset (spriteset_spriteset_4iPR23_DRG_CD_purchase, "gfx\4iPR23\4iPR23_DRG_CD_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4iPR23_DRG_CD_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\4iPR23\4iPR23_DRG_CD_1x_32bpp.png", "gfx\4iPR23\4iPR23_DRG_CD_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4IPR23_DRG_CD
+switch(FEAT_TRAINS, SELF, switch_ITEM_4IPR23_DRG_CD_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_4iPR23_CD_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4IPR23_DRG_CD
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4IPR23_DRG_CD, extra_callback_info1) {
+							1 .. 2: return ITEM_4IPR23_DRG_CD;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Langenschwalbacher" Coach - 3rd/4th class (ID 11109, variant_group 7312)
+item (FEAT_TRAINS, ITEM_4IPR23_DRG_CD, 11109)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4IPR23_DRG_CD);
+						variant_group:					7312;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1924,01,01);
+						model_life: 					38;
+						vehicle_life: 					38;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						23 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					15;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_4IPR23_DRG_CD_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_4iPR23;
+			articulated_part				: switch_articulated_ITEM_4IPR23_DRG_CD;
+			purchase						: spriteset_spriteset_4iPR23_DRG_CD_purchase;
+			cost_factor						: 192;
+			running_cost_factor				: switch_running_cost_4IPR23;
+			}
+		}
+
+// Purchase sprite (4iPR23_DRG_C)
+spriteset (spriteset_spriteset_4iPR23_DRG_C_purchase, "gfx\4iPR23\4iPR23_DRG_C_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4iPR23_DRG_C_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\4iPR23\4iPR23_DRG_C_1x_32bpp.png", "gfx\4iPR23\4iPR23_DRG_C_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4IPR23_DRG_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_4IPR23_DRG_C_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_4iPR23_C_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4IPR23_DRG_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4IPR23_DRG_C, extra_callback_info1) {
+							1 .. 2: return ITEM_4IPR23_DRG_C;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Langenschwalbacher" Coach - 3rd class (ID 11110, variant_group 7312)
+item (FEAT_TRAINS, ITEM_4IPR23_DRG_C, 11110)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4IPR23_DRG_C);
+						variant_group:					7312;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1924,01,01);
+						model_life: 					38;
+						vehicle_life: 					38;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						23 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					15;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_4IPR23_DRG_C_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_4iPR23;
+			articulated_part				: switch_articulated_ITEM_4IPR23_DRG_C;
+			purchase						: spriteset_spriteset_4iPR23_DRG_C_purchase;
+			cost_factor						: 192;
+			running_cost_factor				: switch_running_cost_4IPR23;
+			}
+		}
+
+// Purchase sprite (4iPR23_DRG_BC)
+spriteset (spriteset_spriteset_4iPR23_DRG_BC_purchase, "gfx\4iPR23\4iPR23_DRG_BC_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4iPR23_DRG_BC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\4iPR23\4iPR23_DRG_BC_1x_32bpp.png", "gfx\4iPR23\4iPR23_DRG_BC_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4IPR23_DRG_BC
+switch(FEAT_TRAINS, SELF, switch_ITEM_4IPR23_DRG_BC_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_4iPR23_BC_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4IPR23_DRG_BC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4IPR23_DRG_BC, extra_callback_info1) {
+							1 .. 2: return ITEM_4IPR23_DRG_BC;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Langenschwalbacher" Coach - 2nd/3rd class (ID 11111, variant_group 7312)
+item (FEAT_TRAINS, ITEM_4IPR23_DRG_BC, 11111)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4IPR23_DRG_BC);
+						variant_group:					7312;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1924,01,01);
+						model_life: 					38;
+						vehicle_life: 					38;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						23 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					15;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_4IPR23_DRG_BC_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_4iPR23;
+			articulated_part				: switch_articulated_ITEM_4IPR23_DRG_BC;
+			purchase						: spriteset_spriteset_4iPR23_DRG_BC_purchase;
+			cost_factor						: 192;
+			running_cost_factor				: switch_running_cost_4IPR23;
+			}
+		}
+
+// Purchase sprite (4iPR23_DB_CD)
+spriteset (spriteset_spriteset_4iPR23_DB_CD_purchase, "gfx\4iPR23\4iPR23_DB_CD_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4iPR23_DB_CD_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\4iPR23\4iPR23_DB_CD_1x_32bpp.png", "gfx\4iPR23\4iPR23_DB_CD_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4IPR23_DB_CD
+switch(FEAT_TRAINS, SELF, switch_ITEM_4IPR23_DB_CD_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_4iPR23_CD_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4IPR23_DB_CD
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4IPR23_DB_CD, extra_callback_info1) {
+							1 .. 2: return ITEM_4IPR23_DB_CD;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Langenschwalbacher" Coach - 3rd class (var. 2) (ID 11112, variant_group 7313)
+item (FEAT_TRAINS, ITEM_4IPR23_DB_CD, 11112)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4IPR23_DB_CD);
+						variant_group:					7313;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					16;
+						vehicle_life: 					38;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						23 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					15;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_4IPR23_DB_CD_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_4iPR23;
+			articulated_part				: switch_articulated_ITEM_4IPR23_DB_CD;
+			purchase						: spriteset_spriteset_4iPR23_DB_CD_purchase;
+			cost_factor						: 192;
+			running_cost_factor				: switch_running_cost_4IPR23;
+			}
+		}
+
+// Purchase sprite (4iPR23_DB_C)
+spriteset (spriteset_spriteset_4iPR23_DB_C_purchase, "gfx\4iPR23\4iPR23_DB_C_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4iPR23_DB_C_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\4iPR23\4iPR23_DB_C_1x_32bpp.png", "gfx\4iPR23\4iPR23_DB_C_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4IPR23_DB_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_4IPR23_DB_C_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_4iPR23_C_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4IPR23_DB_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4IPR23_DB_C, extra_callback_info1) {
+							1 .. 2: return ITEM_4IPR23_DB_C;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Langenschwalbacher" Coach - 3rd class (var. 1) (ID 11113, variant_group 7313)
+item (FEAT_TRAINS, ITEM_4IPR23_DB_C, 11113)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4IPR23_DB_C);
+						variant_group:					7313;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					16;
+						vehicle_life: 					38;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						23 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					15;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_4IPR23_DB_C_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_4iPR23;
+			articulated_part				: switch_articulated_ITEM_4IPR23_DB_C;
+			purchase						: spriteset_spriteset_4iPR23_DB_C_purchase;
+			cost_factor						: 192;
+			running_cost_factor				: switch_running_cost_4IPR23;
+			}
+		}
+
+// Purchase sprite (4iPR23_DB_BC)
+spriteset (spriteset_spriteset_4iPR23_DB_BC_purchase, "gfx\4iPR23\4iPR23_DB_BC_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4iPR23_DB_BC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\4iPR23\4iPR23_DB_BC_1x_32bpp.png", "gfx\4iPR23\4iPR23_DB_BC_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4IPR23_DB_BC
+switch(FEAT_TRAINS, SELF, switch_ITEM_4IPR23_DB_BC_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_4iPR23_BC_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4IPR23_DB_BC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4IPR23_DB_BC, extra_callback_info1) {
+							1 .. 2: return ITEM_4IPR23_DB_BC;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Langenschwalbacher" Coach - 2nd/3rd class (ID 11114, variant_group 7313)
+item (FEAT_TRAINS, ITEM_4IPR23_DB_BC, 11114)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4IPR23_DB_BC);
+						variant_group:					7313;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					16;
+						vehicle_life: 					38;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					5;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						23 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					15;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_4IPR23_DB_BC_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_4iPR23;
+			articulated_part				: switch_articulated_ITEM_4IPR23_DB_BC;
+			purchase						: spriteset_spriteset_4iPR23_DB_BC_purchase;
+			cost_factor						: 192;
+			running_cost_factor				: switch_running_cost_4IPR23;
+			}
+		}
