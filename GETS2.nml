@@ -111881,7 +111881,7 @@ item (FEAT_TRAINS , ITEM_DOBUE_DVT_LOCO, 5000)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							90 km/h;
+						speed: (wagon_speed_limits ? 90 : 999) km/h;
 						refit_cost: 					0;
 						misc_flags:						bitmask(TRAIN_FLAG_MU);
 						track_type: 					RAIL;	
@@ -111930,7 +111930,7 @@ item (FEAT_TRAINS , ITEM_DOBUE_DVT_LOCO_RED, 5001)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							90 km/h;
+						speed: (wagon_speed_limits ? 90 : 999) km/h;
 						refit_cost: 					0;
 						misc_flags:						bitmask(TRAIN_FLAG_MU);
 						track_type: 					RAIL;	
@@ -111955,6 +111955,13 @@ item (FEAT_TRAINS , ITEM_DOBUE_DVT_LOCO_RED, 5001)
 			running_cost_factor			: switch_running_cost_Dobue_DVT_LOCO;							
 			}
 	}
+
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5000, 5000);
+    disable_item(FEAT_TRAINS, 5001, 5001);
+}
 # 1 "GETS2.pnml" 2
 # 1 "src/PASSENGER/YL_DVT_LOCO.pnml" 1
 //######################################
@@ -112101,7 +112108,7 @@ item (FEAT_TRAINS , ITEM_YL_DVT_LOCO_BUILD, 5005)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: (wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -112168,7 +112175,7 @@ item (FEAT_TRAINS , ITEM_YL_DVT_LOCO_CURRENT, 5006)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: (wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -112230,7 +112237,7 @@ item (FEAT_TRAINS , ITEM_YL_DVT_LOCO_GRUEN, 5007)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: (wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -112291,7 +112298,7 @@ item (FEAT_TRAINS , ITEM_YL_DVT_LOCO_OZEANBLAU, 5008)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: (wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -112317,6 +112324,15 @@ item (FEAT_TRAINS , ITEM_YL_DVT_LOCO_OZEANBLAU, 5008)
 			running_cost_factor			: switch_running_cost_YL_DVT_LOCO;							
 			}
 	}
+
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5005, 5005);
+    disable_item(FEAT_TRAINS, 5006, 5006);
+    disable_item(FEAT_TRAINS, 5007, 5007);
+    disable_item(FEAT_TRAINS, 5008, 5008);
+}
 # 1 "GETS2.pnml" 2
 # 1 "src/PASSENGER/HASENKASTEN_LOCO.pnml" 1
 //######################################
@@ -112493,7 +112509,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_LOCO_BUILD, 5010)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -112560,7 +112576,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_LOCO_CURRENT, 5011)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -112622,7 +112638,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_LOCO_SCHWARZ, 5012)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -112684,7 +112700,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_LOCO_OZEANBLAU, 5013)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -112763,7 +112779,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_SCHWARZ_GANGWAY, 11000)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -112834,7 +112850,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_SCHWARZ_NO_GANGWAY, 11001)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -112905,7 +112921,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_OZEANBLAU_GANGWAY, 11002)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -112976,7 +112992,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY, 11003)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -113003,6 +113019,18 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY, 11003)
 			running_cost_factor			: switch_running_cost_Hasenkasten_LOCO;							
 			}
 	}
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5010, 5010);
+    disable_item(FEAT_TRAINS, 5011, 5011);
+    disable_item(FEAT_TRAINS, 5012, 5012);
+    disable_item(FEAT_TRAINS, 5013, 5013);
+    disable_item(FEAT_TRAINS, 11000, 11000);
+    disable_item(FEAT_TRAINS, 11001, 11001);
+    disable_item(FEAT_TRAINS, 11002, 11002);
+    disable_item(FEAT_TRAINS, 11003, 11003);
+}
 # 1 "GETS2.pnml" 2
 # 1 "src/PASSENGER/KARLSRUHER_LOCO.pnml" 1
 //##########################################
@@ -113260,7 +113288,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_BUILD, 5015)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -113328,7 +113356,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_CURRENT, 5016)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -113389,7 +113417,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_SCHWARZ, 5017)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -113450,7 +113478,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_BINDE, 5018)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -113511,7 +113539,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_OZEANBLAU, 5019)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -113572,7 +113600,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_MINT, 5020)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -113633,7 +113661,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_VERKEHRSROT, 5021)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -113694,7 +113722,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_KARLSRUHE, 5022)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -113755,7 +113783,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_CITYBAHN, 5023)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -113816,7 +113844,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_NATX, 5024)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -113842,6 +113870,20 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_NATX, 5024)
 			running_cost_factor			: switch_running_cost_Karlsruher_LOCO;							
 			}
 	}
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5015, 5015);
+    disable_item(FEAT_TRAINS, 5016, 5016);
+    disable_item(FEAT_TRAINS, 5017, 5017);
+    disable_item(FEAT_TRAINS, 5018, 5018);
+    disable_item(FEAT_TRAINS, 5019, 5019);
+    disable_item(FEAT_TRAINS, 5020, 5020);
+    disable_item(FEAT_TRAINS, 5021, 5021);
+    disable_item(FEAT_TRAINS, 5022, 5022);
+    disable_item(FEAT_TRAINS, 5023, 5023);
+    disable_item(FEAT_TRAINS, 5024, 5024);
+}
 # 1 "GETS2.pnml" 2
 # 1 "src/PASSENGER/DOSTO_1GEN_DVT_LOCO.pnml" 1
 //##################################################
@@ -113985,7 +114027,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_LOCO_BUILD, 5040)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -114051,7 +114093,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_LOCO_CURRENT, 5041)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -114113,7 +114155,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_LOCO_MINT, 5042)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -114174,7 +114216,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_LOCO_VERKEHRSROT, 5043)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -114200,6 +114242,15 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_LOCO_VERKEHRSROT, 5043)
 			running_cost_factor:			switch_running_cost_Dosto_1GEN_LOCO;							
 			}
 	}	
+
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5040, 5040);
+    disable_item(FEAT_TRAINS, 5041, 5041);
+    disable_item(FEAT_TRAINS, 5042, 5042);
+    disable_item(FEAT_TRAINS, 5043, 5043);
+}
 # 1 "GETS2.pnml" 2
 # 1 "src/PASSENGER/MODUS_DVT_LOCO.pnml" 1
 //######################
@@ -114291,7 +114342,7 @@ item (FEAT_TRAINS , ITEM_MODUS_DVT_LOCO, 5046)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							160 km/h;
+						speed: (wagon_speed_limits ? 160 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -114317,6 +114368,12 @@ item (FEAT_TRAINS , ITEM_MODUS_DVT_LOCO, 5046)
 			running_cost_factor				: switch_running_cost_Modus_DVT_LOCO;					
 			 }
 		}	
+
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5046, 5046);
+}
 # 1 "GETS2.pnml" 2
 # 1 "src/PASSENGER/DOSTO_2GEN_DVT_LOCO.pnml" 1
 //##################################################
@@ -114530,7 +114587,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_2GEN_DVT_LOCO_VERKEHRSROT, 5050)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							160 km/h;
+						speed: (wagon_speed_limits ? 160 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -114591,7 +114648,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_2GEN_DVT_LOCO_METRONOM, 5051)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							160 km/h;
+						speed: (wagon_speed_limits ? 160 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -114652,7 +114709,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_2GEN_DVT_LOCO_FEX, 5052)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							160 km/h;
+						speed: (wagon_speed_limits ? 160 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -114713,7 +114770,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_2GEN_DVT_LOCO_VVO, 5053)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							160 km/h;
+						speed: (wagon_speed_limits ? 160 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -114739,6 +114796,15 @@ item (FEAT_TRAINS , ITEM_DOSTO_2GEN_DVT_LOCO_VVO, 5053)
 			running_cost_factor:			switch_running_cost_Dosto_2GEN_DVT_LOCO;			
 			}
 	}
+
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5050, 5050);
+    disable_item(FEAT_TRAINS, 5051, 5051);
+    disable_item(FEAT_TRAINS, 5052, 5052);
+    disable_item(FEAT_TRAINS, 5053, 5053);
+}
 # 1 "GETS2.pnml" 2
 # 1 "src/PASSENGER/X_WAGEN_DVT_LOCO.pnml" 1
 //##########################
@@ -114954,7 +115020,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_BUILD, 5086)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -115017,7 +115083,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_CURRENT, 5087)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -115081,7 +115147,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_ORANGE, 5088)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -115144,7 +115210,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_JAEGER, 5089)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -115208,7 +115274,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_SBAHN, 5090)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -115272,7 +115338,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_VERKEHRSROT, 5091)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -115336,7 +115402,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_NUERNBERG, 5092)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -115364,6 +115430,17 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_NUERNBERG, 5092)
 			running_cost_factor				: switch_running_cost_X_Wagen_DVT_LOCO;					
 			 }
 		}                             
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5086, 5086);
+    disable_item(FEAT_TRAINS, 5087, 5087);
+    disable_item(FEAT_TRAINS, 5088, 5088);
+    disable_item(FEAT_TRAINS, 5089, 5089);
+    disable_item(FEAT_TRAINS, 5090, 5090);
+    disable_item(FEAT_TRAINS, 5091, 5091);
+    disable_item(FEAT_TRAINS, 5092, 5092);
+}
 # 1 "GETS2.pnml" 2
 # 1 "src/PASSENGER/IC2_DVT_LOCO.pnml" 1
 //###################################
@@ -115448,7 +115525,7 @@ item (FEAT_TRAINS , ITEM_IC2_DVT_LOCO, 5080)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							160 km/h;
+						speed: (wagon_speed_limits ? 160 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -115474,6 +115551,12 @@ item (FEAT_TRAINS , ITEM_IC2_DVT_LOCO, 5080)
 			running_cost_factor:			switch_running_cost_IC2_DVT_LOCO;					
 			 }
 		}		
+
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5080, 5080);
+}
 # 1 "GETS2.pnml" 2
 # 1 "src/PASSENGER/Coach_1878.pnml" 1
 //###################################
@@ -130203,7 +130286,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_BUILD, 5096)
 			{
 			//common properties
 						name: 							string(STR_NAME_BC6S_DVT_LOCO_BUILD);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, (openttd_version >= version_openttd(16, 0) ? 4 : 0));
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1936,01,01);
 						model_life: 					40;
@@ -130224,7 +130307,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_BUILD, 5096)
 						speed: 							120 km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
-						power:  						1 hp;					
+						power:  						(openttd_version >= version_openttd(16, 0) ? 0 : 1) hp;
 						weight: 						71 ton;
 						ai_engine_rank: 				0;
 						engine_class: 					ENGINE_CLASS_DIESEL;
@@ -130261,7 +130344,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_CURRENT, 5097)
 			//common properties
 						name: 							string(STR_NAME_BC6S_DVT_LOCO_CURRENT);
 						variant_group:					5096;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, (openttd_version >= version_openttd(16, 0) ? 4 : 0));
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1936,01,01);
 						model_life: 					40;
@@ -130282,7 +130365,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_CURRENT, 5097)
 						speed: 							120 km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
-						power:  						1 hp;					
+						power:  						(openttd_version >= version_openttd(16, 0) ? 0 : 1) hp;
 						weight: 						71 ton;
 						ai_engine_rank: 				0;
 						engine_class: 					ENGINE_CLASS_DIESEL;
@@ -130318,7 +130401,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_LBE, 5098)
 			//common properties
 						name: 							string(STR_NAME_BC6S_DVT_LOCO_LBE);
 						variant_group:					5096;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, (openttd_version >= version_openttd(16, 0) ? 4 : 0));
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1936,01,01);
 						model_life: 					40;
@@ -130339,7 +130422,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_LBE, 5098)
 						speed: 							120 km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
-						power:  						1 hp;					
+						power:  						(openttd_version >= version_openttd(16, 0) ? 0 : 1) hp;
 						weight: 						71 ton;
 						ai_engine_rank: 				0;
 						engine_class: 					ENGINE_CLASS_DIESEL;
@@ -130375,7 +130458,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_DB, 5099)
 			//common properties
 						name: 							string(STR_NAME_BC6S_DVT_LOCO_DB);
 						variant_group:					5096;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, (openttd_version >= version_openttd(16, 0) ? 4 : 0));
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1936,01,01);
 						model_life: 					30;
@@ -130396,7 +130479,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_DB, 5099)
 						speed: 							120 km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
-						power:  						1 hp;					
+						power:  						(openttd_version >= version_openttd(16, 0) ? 0 : 1) hp;
 						weight: 						71 ton;
 						ai_engine_rank: 				0;
 						engine_class: 					ENGINE_CLASS_DIESEL;
@@ -135632,7 +135715,7 @@ item (FEAT_TRAINS , ITEM_NWAGEN_480_BUILD, 7928)
 			{
 			//common properties
 						name: 							string(STR_NAME_NWAGEN_480_BUILD);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1994,01,01);
 						model_life: 					40;
@@ -135699,7 +135782,7 @@ item (FEAT_TRAINS , ITEM_NWAGEN_480_CURRENT, 7929)
 			//common properties
 						name: 							string(STR_NAME_NWAGEN_480_CURRENT);
 						variant_group:					7928;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1994,01,01);
 						model_life: 					40;
@@ -135762,7 +135845,7 @@ item (FEAT_TRAINS , ITEM_NWAGEN_480_1_VERKEHRSROT, 7930)
 			//common properties
 						name: 							string(STR_NAME_NWAGEN_480_1_VERKEHRSROT);
 						variant_group:					7928;
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1998,01,01);
 						model_life: 					40;
@@ -135824,7 +135907,7 @@ item (FEAT_TRAINS , ITEM_NWAGEN_480_2_MINT, 7931)
 			//common properties
 						name: 							string(STR_NAME_NWAGEN_480_2_MINT);
 						variant_group:					7928;
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1994,01,01);
 						model_life: 					40;
@@ -135887,7 +135970,7 @@ item (FEAT_TRAINS , ITEM_NWAGEN_480_2_VERKEHRSROT, 7932)
 			//common properties
 						name: 							string(STR_NAME_NWAGEN_480_2_VERKEHRSROT);
 						variant_group:					7928;
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2000,01,01);
 						model_life: 					40;
@@ -135949,7 +136032,7 @@ item (FEAT_TRAINS , ITEM_NWAGEN_480_3_VERKEHRSROT, 7933)
 			//common properties
 						name: 							string(STR_NAME_NWAGEN_480_3_VERKEHRSROT);
 						variant_group:					7928;
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1999,01,01);
 						model_life: 					40;
@@ -156446,7 +156529,7 @@ item (FEAT_TRAINS , ITEM_IC2_DVT, 7980)
 			{
 			//common properties
 						name: 							string(STR_NAME_IC2_DVT);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2015,01,01);
 						model_life: 					VEHICLE_NEVER_EXPIRES;
@@ -157076,7 +157159,7 @@ item (FEAT_TRAINS , ITEM_DOBUE_DVT, 7900)
 			{
 			//common properties
 						name: 							string(STR_NAME_DOBUE_DVT);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1951,01,01);
 						model_life: 					30;
@@ -157122,7 +157205,7 @@ item (FEAT_TRAINS , ITEM_DOBUE_DVT_RED, 7901)
 			//common properties
 						name: 							string(STR_NAME_DOBUE_DVT_RED);
 						variant_group:					7900;
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1951,01,01);
 						model_life: 					30;
@@ -157290,7 +157373,7 @@ item (FEAT_TRAINS , ITEM_YL_DVT_BUILD, 7905)
 			{
 			//common properties
 						name: 							string(STR_NAME_YL_DVT_BUILD);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1951,01,01);
 						model_life: 					40;
@@ -157355,7 +157438,7 @@ item (FEAT_TRAINS , ITEM_YL_DVT_CURRENT, 7906)
 			//common properties
 						name: 							string(STR_NAME_YL_DVT_CURRENT);
 						variant_group:					7905;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);	
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1951,01,01);
 						model_life: 					40;
@@ -157415,7 +157498,7 @@ item (FEAT_TRAINS , ITEM_YL_DVT_GRUEN, 7907)
 			//common properties
 						name: 							string(STR_NAME_YL_DVT_GRUEN);
 						variant_group:					7905;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);	
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1951,01,01);
 						model_life: 					40;
@@ -157475,7 +157558,7 @@ item (FEAT_TRAINS , ITEM_YL_DVT_OZEANBLAU, 7908)
 			//common properties
 						name: 							string(STR_NAME_YL_DVT_OZEANBLAU);
 						variant_group:					7905;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);	
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1975,01,01);
 						model_life: 					15;
@@ -157675,7 +157758,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_BUILD, 7910)
 			{
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_BUILD);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1961,01,01);
 						model_life: 					30;
@@ -157739,7 +157822,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_CURRENT, 7911)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_CURRENT);
 						variant_group:					7910;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1961,01,01);
 						model_life: 					30;
@@ -157798,7 +157881,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_SCHWARZ, 7912)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_SCHWARZ);
 						variant_group:					7910;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1961,01,01);
 						model_life: 					30;
@@ -157857,7 +157940,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_OZEANBLAU, 7913)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_OZEANBLAU);
 						variant_group:					7910;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1975,01,01);
 						model_life: 					16;
@@ -157933,7 +158016,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_SCHWARZ_GANGWAY, 11278)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_SCHWARZ_GANGWAY);
 						variant_group:					7912;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1961,01,01);
 						model_life: 					30;
@@ -158001,7 +158084,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_SCHWARZ_NO_GANGWAY, 11279)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_SCHWARZ_NO_GANGWAY);
 						variant_group:					7912;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1961,01,01);
 						model_life: 					30;
@@ -158069,7 +158152,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_OZEANBLAU_GANGWAY, 11280)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_OZEANBLAU_GANGWAY);
 						variant_group:					7913;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1975,01,01);
 						model_life: 					16;
@@ -158137,7 +158220,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_OZEANBLAU_NO_GANGWAY, 11281)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_OZEANBLAU_NO_GANGWAY);
 						variant_group:					7913;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1975,01,01);
 						model_life: 					16;
@@ -158418,7 +158501,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_BUILD, 7915)
 			{
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_BUILD);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1972,01,01);
 						model_life: 					40;
@@ -158481,7 +158564,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_CURRENT, 7916)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_CURRENT);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1972,01,01);
 						model_life: 					40;
@@ -158537,7 +158620,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_SCHWARZ, 7917)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_SCHWARZ);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1972,01,01);
 						model_life: 					40;
@@ -158593,7 +158676,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_BINDE, 7918)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_BINDE);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1972,01,01);
 						model_life: 					40;
@@ -158649,7 +158732,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_OZEANBLAU, 7919)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_OZEANBLAU);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1975,01,01);
 						model_life: 					37;
@@ -158705,7 +158788,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_MINT, 7920)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_MINT);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1988,01,01);
 						model_life: 					24;
@@ -158761,7 +158844,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_VERKEHRSROT, 7921)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_VERKEHRSROT);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1996,01,01);
 						model_life: 					16;
@@ -158817,7 +158900,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_KARLSRUHE, 7922)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_KARLSRUHE);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1977,01,01);
 						model_life: 					34;
@@ -158873,7 +158956,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_CITYBAHN, 7923)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_CITYBAHN);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1984,01,01);
 						model_life: 					28;
@@ -158929,7 +159012,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_NATX, 7924)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_NATX);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2000,01,01);
 						model_life: 					12;
@@ -159090,7 +159173,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_BUILD, 7940)
 			{
 			//common properties
 						name: 							string(STR_NAME_DOSTO_1GEN_DVT_BUILD);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1993,01,01);
 						model_life: 					40;
@@ -159154,7 +159237,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_CURRENT, 7941)
 			//common properties
 						name: 							string(STR_NAME_DOSTO_1GEN_DVT_CURRENT);
 						variant_group:					7940;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1993,01,01);
 						model_life: 					40;
@@ -159213,7 +159296,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_MINT, 7942)
 			//common properties
 						name: 							string(STR_NAME_DOSTO_1GEN_DVT_MINT);
 						variant_group:					7940;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1993,01,01);
 						model_life: 					40;
@@ -159272,7 +159355,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_VERKEHRSROT, 7943)
 			//common properties
 						name: 							string(STR_NAME_DOSTO_1GEN_DVT_VERKEHRSROT);
 						variant_group:					7940;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1996,01,01);
 						model_life: 					38;
@@ -159388,7 +159471,7 @@ item (FEAT_TRAINS , ITEM_MODUS_DVT, 7946)
 			{
 			//common properties
 						name: 							string(STR_NAME_MODUS_DVT);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1998,01,01);
 						model_life: 					60;
@@ -159625,7 +159708,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_2GEN_DVT_VERKEHRSROT, 7950)
 			{
 			//common properties
 						name: 							string(STR_NAME_DOSTO_2GEN_DVT_VERKEHRSROT);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2000,01,01);
 						model_life: 					VEHICLE_NEVER_EXPIRES;
@@ -159685,7 +159768,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_2GEN_DVT_METRONOM, 7951)
 			//common properties
 						name: 							string(STR_NAME_DOSTO_2GEN_DVT_METRONOM);
 						variant_group:					7950;
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2003,01,01);
 						model_life: 					VEHICLE_NEVER_EXPIRES;
@@ -159745,7 +159828,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_2GEN_DVT_FEX, 7952)
 			//common properties
 						name: 							string(STR_NAME_DOSTO_2GEN_DVT_FEX);
 						variant_group:					7950;
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2022,01,01);
 						model_life: 					VEHICLE_NEVER_EXPIRES;
@@ -159805,7 +159888,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_2GEN_DVT_VVO, 7953)
 			//common properties
 						name: 							string(STR_NAME_DOSTO_2GEN_DVT_VVO);
 						variant_group:					7950;
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2000,01,01);
 						model_life: 					VEHICLE_NEVER_EXPIRES;
@@ -160044,7 +160127,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVTUILD, 7990)
 			{
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_BUILD);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1979,01,01);
 						model_life: 					40;
@@ -160103,7 +160186,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_CURRENT, 7991)
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_CURRENT);
 						variant_group:					7990;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1979,01,01);
 						model_life: 					40;
@@ -160163,7 +160246,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_ORANGE, 7992)
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_ORANGE);
 						variant_group:					7990;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1979,01,01);
 						model_life: 					40;
@@ -160222,7 +160305,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_JAEGER, 7993)
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_JAEGER);
 						variant_group:					7990;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1979,01,01);
 						model_life: 					40;
@@ -160282,7 +160365,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_SBAHN, 7994)
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_SBAHN);
 						variant_group:					7990;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1987,01,01);
 						model_life: 					40;
@@ -160342,7 +160425,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_VERKEHRSROT, 7995)
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_VERKEHRSROT);
 						variant_group:					7990;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1996,01,01);
 						model_life: 					40;
@@ -160402,7 +160485,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_NUERNBERG, 7996)
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_NUERNBERG);
 						variant_group:					7990;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2001,01,01);
 						model_life: 					40;

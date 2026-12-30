@@ -204,7 +204,7 @@ item (FEAT_TRAINS , ITEM_IC2_DVT, 7980)
 			{
 			//common properties
 						name: 							string(STR_NAME_IC2_DVT);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2015,01,01);
 						model_life: 					VEHICLE_NEVER_EXPIRES;

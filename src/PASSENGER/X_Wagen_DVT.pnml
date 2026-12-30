@@ -194,7 +194,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVTUILD, 7990)
 			{
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_BUILD);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1979,01,01);
 						model_life: 					40;
@@ -253,7 +253,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_CURRENT, 7991)
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_CURRENT);
 						variant_group:					7990;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1979,01,01);
 						model_life: 					40;
@@ -313,7 +313,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_ORANGE, 7992)
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_ORANGE);
 						variant_group:					7990;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1979,01,01);
 						model_life: 					40;
@@ -372,7 +372,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_JAEGER, 7993)
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_JAEGER);
 						variant_group:					7990;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1979,01,01);
 						model_life: 					40;
@@ -432,7 +432,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_SBAHN, 7994)
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_SBAHN);
 						variant_group:					7990;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1987,01,01);
 						model_life: 					40;
@@ -492,7 +492,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_VERKEHRSROT, 7995)
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_VERKEHRSROT);
 						variant_group:					7990;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1996,01,01);
 						model_life: 					40;
@@ -552,7 +552,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_NUERNBERG, 7996)
 			//common properties
 						name: 							string(STR_NAME_X_WAGEN_DVT_NUERNBERG);
 						variant_group:					7990;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2001,01,01);
 						model_life: 					40;

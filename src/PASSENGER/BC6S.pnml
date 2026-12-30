@@ -433,7 +433,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_BUILD, 5096)
 			{
 			//common properties
 						name: 							string(STR_NAME_BC6S_DVT_LOCO_BUILD);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, (openttd_version >= version_openttd(16, 0) ? 4 : 0));
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1936,01,01);
 						model_life: 					40;
@@ -454,7 +454,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_BUILD, 5096)
 						speed: 							120 km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
-						power:  						1 hp;					
+						power:  						(openttd_version >= version_openttd(16, 0) ? 0 : 1) hp;
 						weight: 						71 ton;
 						ai_engine_rank: 				0;
 						engine_class: 					ENGINE_CLASS_DIESEL;
@@ -491,7 +491,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_CURRENT, 5097)
 			//common properties
 						name: 							string(STR_NAME_BC6S_DVT_LOCO_CURRENT);
 						variant_group:					5096;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, (openttd_version >= version_openttd(16, 0) ? 4 : 0));
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1936,01,01);
 						model_life: 					40;
@@ -512,7 +512,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_CURRENT, 5097)
 						speed: 							120 km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
-						power:  						1 hp;					
+						power:  						(openttd_version >= version_openttd(16, 0) ? 0 : 1) hp;
 						weight: 						71 ton;
 						ai_engine_rank: 				0;
 						engine_class: 					ENGINE_CLASS_DIESEL;
@@ -548,7 +548,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_LBE, 5098)
 			//common properties
 						name: 							string(STR_NAME_BC6S_DVT_LOCO_LBE);
 						variant_group:					5096;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, (openttd_version >= version_openttd(16, 0) ? 4 : 0));
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1936,01,01);
 						model_life: 					40;
@@ -569,7 +569,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_LBE, 5098)
 						speed: 							120 km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
-						power:  						1 hp;					
+						power:  						(openttd_version >= version_openttd(16, 0) ? 0 : 1) hp;
 						weight: 						71 ton;
 						ai_engine_rank: 				0;
 						engine_class: 					ENGINE_CLASS_DIESEL;
@@ -605,7 +605,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_DB, 5099)
 			//common properties
 						name: 							string(STR_NAME_BC6S_DVT_LOCO_DB);
 						variant_group:					5096;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, (openttd_version >= version_openttd(16, 0) ? 4 : 0));
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1936,01,01);
 						model_life: 					30;
@@ -626,7 +626,7 @@ item (FEAT_TRAINS , ITEM_BC6S_DVT_LOCO_DB, 5099)
 						speed: 							120 km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
-						power:  						1 hp;					
+						power:  						(openttd_version >= version_openttd(16, 0) ? 0 : 1) hp;
 						weight: 						71 ton;
 						ai_engine_rank: 				0;
 						engine_class: 					ENGINE_CLASS_DIESEL;

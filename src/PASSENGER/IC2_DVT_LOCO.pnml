@@ -80,7 +80,7 @@ item (FEAT_TRAINS , ITEM_IC2_DVT_LOCO, 5080)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							160 km/h;
+						speed: (wagon_speed_limits ? 160 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -106,3 +106,9 @@ item (FEAT_TRAINS , ITEM_IC2_DVT_LOCO, 5080)
 			running_cost_factor:			switch_running_cost_IC2_DVT_LOCO;					
 			 }
 		}		
+
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5080, 5080);
+}

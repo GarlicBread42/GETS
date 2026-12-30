@@ -155,7 +155,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_BUILD, 7910)
 			{
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_BUILD);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1961,01,01);
 						model_life: 					30;
@@ -219,7 +219,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_CURRENT, 7911)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_CURRENT);
 						variant_group:					7910;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1961,01,01);
 						model_life: 					30;
@@ -278,7 +278,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_SCHWARZ, 7912)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_SCHWARZ);
 						variant_group:					7910;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1961,01,01);
 						model_life: 					30;
@@ -337,7 +337,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_OZEANBLAU, 7913)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_OZEANBLAU);
 						variant_group:					7910;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1975,01,01);
 						model_life: 					16;
@@ -413,7 +413,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_SCHWARZ_GANGWAY, 11278)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_SCHWARZ_GANGWAY);
 						variant_group:					7912;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1961,01,01);
 						model_life: 					30;
@@ -481,7 +481,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_SCHWARZ_NO_GANGWAY, 11279)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_SCHWARZ_NO_GANGWAY);
 						variant_group:					7912;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1961,01,01);
 						model_life: 					30;
@@ -549,7 +549,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_OZEANBLAU_GANGWAY, 11280)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_OZEANBLAU_GANGWAY);
 						variant_group:					7913;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1975,01,01);
 						model_life: 					16;
@@ -617,7 +617,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_OZEANBLAU_NO_GANGWAY, 11281)
 			//common properties
 						name: 							string(STR_NAME_HASENKASTEN_OZEANBLAU_NO_GANGWAY);
 						variant_group:					7913;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1975,01,01);
 						model_life: 					16;

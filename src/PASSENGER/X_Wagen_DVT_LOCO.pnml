@@ -211,7 +211,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_BUILD, 5086)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -238,7 +238,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_BUILD, 5086)
 			cost_factor						: 470;
 			running_cost_factor				: switch_running_cost_X_Wagen_DVT_LOCO;					
 			 }
-		}                        
+		}
 
    switch(FEAT_TRAINS, SELF, switch_X_Wagen_DVT_LOCO_graphics_current, position_in_articulated_veh  % 3) {
         0:     spriteset_empty;
@@ -274,7 +274,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_CURRENT, 5087)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -301,7 +301,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_CURRENT, 5087)
 			cost_factor						: 470;
 			running_cost_factor				: switch_running_cost_X_Wagen_DVT_LOCO;					
 			 }
-		} 
+		}
 
 
     switch(FEAT_TRAINS, SELF, switch_X_Wagen_DVT_LOCO_graphics_orange, position_in_articulated_veh  % 3) {
@@ -338,7 +338,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_ORANGE, 5088)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -365,7 +365,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_ORANGE, 5088)
 			cost_factor						: 470;
 			running_cost_factor				: switch_running_cost_X_Wagen_DVT_LOCO;					
 			 }
-		}                                        
+		}
 
    switch(FEAT_TRAINS, SELF, switch_X_Wagen_DVT_LOCO_graphics_jaeger, position_in_articulated_veh  % 3) {
         0:     spriteset_empty;
@@ -401,7 +401,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_JAEGER, 5089)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -428,7 +428,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_JAEGER, 5089)
 			cost_factor						: 470;
 			running_cost_factor				: switch_running_cost_X_Wagen_DVT_LOCO;					
 			 }
-		} 
+		}
 
 
     switch(FEAT_TRAINS, SELF, switch_X_Wagen_DVT_LOCO_graphics_sbahn, position_in_articulated_veh  % 3) {
@@ -465,7 +465,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_SBAHN, 5090)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -529,7 +529,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_VERKEHRSROT, 5091)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -556,7 +556,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_VERKEHRSROT, 5091)
 			cost_factor						: 470;
 			running_cost_factor				: switch_running_cost_X_Wagen_DVT_LOCO;					
 			 }
-		}                
+		}
 
 
     switch(FEAT_TRAINS, SELF, switch_X_Wagen_DVT_LOCO_graphics_Nuernberg, position_in_articulated_veh  % 3) {
@@ -593,7 +593,7 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_NUERNBERG, 5092)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;
                         power:  						1 hp;						
@@ -620,4 +620,15 @@ item (FEAT_TRAINS , ITEM_X_WAGEN_DVT_LOCO_NUERNBERG, 5092)
 			cost_factor						: 470;
 			running_cost_factor				: switch_running_cost_X_Wagen_DVT_LOCO;					
 			 }
-		}                             
+		}
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5086, 5086);
+    disable_item(FEAT_TRAINS, 5087, 5087);
+    disable_item(FEAT_TRAINS, 5088, 5088);
+    disable_item(FEAT_TRAINS, 5089, 5089);
+    disable_item(FEAT_TRAINS, 5090, 5090);
+    disable_item(FEAT_TRAINS, 5091, 5091);
+    disable_item(FEAT_TRAINS, 5092, 5092);
+}

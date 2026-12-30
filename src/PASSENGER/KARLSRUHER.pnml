@@ -236,7 +236,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_BUILD, 7915)
 			{
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_BUILD);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1972,01,01);
 						model_life: 					40;
@@ -299,7 +299,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_CURRENT, 7916)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_CURRENT);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1972,01,01);
 						model_life: 					40;
@@ -355,7 +355,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_SCHWARZ, 7917)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_SCHWARZ);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1972,01,01);
 						model_life: 					40;
@@ -411,7 +411,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_BINDE, 7918)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_BINDE);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1972,01,01);
 						model_life: 					40;
@@ -467,7 +467,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_OZEANBLAU, 7919)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_OZEANBLAU);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1975,01,01);
 						model_life: 					37;
@@ -523,7 +523,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_MINT, 7920)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_MINT);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1988,01,01);
 						model_life: 					24;
@@ -579,7 +579,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_VERKEHRSROT, 7921)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_VERKEHRSROT);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1996,01,01);
 						model_life: 					16;
@@ -635,7 +635,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_KARLSRUHE, 7922)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_KARLSRUHE);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1977,01,01);
 						model_life: 					34;
@@ -691,7 +691,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_CITYBAHN, 7923)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_CITYBAHN);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1984,01,01);
 						model_life: 					28;
@@ -747,7 +747,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_NATX, 7924)
 			//common properties
 						name: 							string(STR_NAME_KARLSRUHER_NATX);
 						variant_group:					7915;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2000,01,01);
 						model_life: 					12;

@@ -172,7 +172,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_LOCO_BUILD, 5010)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -239,7 +239,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_LOCO_CURRENT, 5011)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -301,7 +301,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_LOCO_SCHWARZ, 5012)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -363,7 +363,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_LOCO_OZEANBLAU, 5013)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -442,7 +442,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_SCHWARZ_GANGWAY, 11000)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -513,7 +513,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_SCHWARZ_NO_GANGWAY, 11001)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -584,7 +584,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_OZEANBLAU_GANGWAY, 11002)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -655,7 +655,7 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY, 11003)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -682,3 +682,15 @@ item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY, 11003)
 			running_cost_factor			: switch_running_cost_Hasenkasten_LOCO;							
 			}
 	}
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5010, 5010);
+    disable_item(FEAT_TRAINS, 5011, 5011);
+    disable_item(FEAT_TRAINS, 5012, 5012);
+    disable_item(FEAT_TRAINS, 5013, 5013);
+    disable_item(FEAT_TRAINS, 11000, 11000);
+    disable_item(FEAT_TRAINS, 11001, 11001);
+    disable_item(FEAT_TRAINS, 11002, 11002);
+    disable_item(FEAT_TRAINS, 11003, 11003);
+}
