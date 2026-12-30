@@ -174,3 +174,279 @@ item (FEAT_TRAINS , ITEM_RHEINGOLD_28, 7605)
 			 }
 		}	
 		
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11199-11202) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (Rheingold_1928_A)
+spriteset (spriteset_spriteset_Rheingold_1928_A_purchase, "gfx/Rheingold_1928/Rheingold_1928_A_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Rheingold_1928_A_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Rheingold_1928/Rheingold_1928_A_1x_32bpp.png", "gfx/Rheingold_1928/Rheingold_1928_A_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_RHEINGOLD_28_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_RHEINGOLD_28_A_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Rheingold_1928_A;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_RHEINGOLD_28_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_RHEINGOLD_28_A, extra_callback_info1) {
+							1 .. 2: return ITEM_RHEINGOLD_28_A;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Rheingold" Express Coach - 1st class (ID 11199, variant_group 7605)
+item (FEAT_TRAINS, ITEM_RHEINGOLD_28_A, 11199)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_RHEINGOLD_28_A);
+						variant_group:					7605;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1928,01,01);
+						model_life: 					11;
+						vehicle_life: 					20;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						51 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					11;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_RHEINGOLD_28_A_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Rheingold_1928; 
+			articulated_part				: switch_articulated_ITEM_RHEINGOLD_28_A;
+			purchase						: spriteset_spriteset_Rheingold_1928_A_purchase;
+			cost_factor						: 220;
+			running_cost_factor				: switch_running_cost_Rheingold_1928;
+			 }
+		}
+
+// Purchase sprite (Rheingold_1928_AK)
+spriteset (spriteset_spriteset_Rheingold_1928_AK_purchase, "gfx/Rheingold_1928/Rheingold_1928_AK_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Rheingold_1928_AK_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Rheingold_1928/Rheingold_1928_AK_1x_32bpp.png", "gfx/Rheingold_1928/Rheingold_1928_AK_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_RHEINGOLD_28_AK
+switch(FEAT_TRAINS, SELF, switch_ITEM_RHEINGOLD_28_AK_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Rheingold_1928_AK;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_RHEINGOLD_28_AK
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_RHEINGOLD_28_AK, extra_callback_info1) {
+							1 .. 2: return ITEM_RHEINGOLD_28_AK;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Rheingold" Express Coach - 1st class w/ kitchen (ID 11200, variant_group 7605)
+item (FEAT_TRAINS, ITEM_RHEINGOLD_28_AK, 11200)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_RHEINGOLD_28_AK);
+						variant_group:					7605;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1928,01,01);
+						model_life: 					11;
+						vehicle_life: 					20;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						51 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					11;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_RHEINGOLD_28_AK_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Rheingold_1928; 
+			articulated_part				: switch_articulated_ITEM_RHEINGOLD_28_AK;
+			purchase						: spriteset_spriteset_Rheingold_1928_AK_purchase;
+			cost_factor						: 220;
+			running_cost_factor				: switch_running_cost_Rheingold_1928;
+			 }
+		}
+
+// Purchase sprite (Rheingold_1928_B)
+spriteset (spriteset_spriteset_Rheingold_1928_B_purchase, "gfx/Rheingold_1928/Rheingold_1928_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Rheingold_1928_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Rheingold_1928/Rheingold_1928_B_1x_32bpp.png", "gfx/Rheingold_1928/Rheingold_1928_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_RHEINGOLD_28_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_RHEINGOLD_28_B_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Rheingold_1928_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_RHEINGOLD_28_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_RHEINGOLD_28_B, extra_callback_info1) {
+							1 .. 2: return ITEM_RHEINGOLD_28_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Rheingold" Express Coach - 2nd class (ID 11201, variant_group 7605)
+item (FEAT_TRAINS, ITEM_RHEINGOLD_28_B, 11201)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_RHEINGOLD_28_B);
+						variant_group:					7605;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1928,01,01);
+						model_life: 					11;
+						vehicle_life: 					20;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						51 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					11;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_RHEINGOLD_28_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Rheingold_1928; 
+			articulated_part				: switch_articulated_ITEM_RHEINGOLD_28_B;
+			purchase						: spriteset_spriteset_Rheingold_1928_B_purchase;
+			cost_factor						: 220;
+			running_cost_factor				: switch_running_cost_Rheingold_1928;
+			 }
+		}
+
+// Purchase sprite (Rheingold_1928_BK)
+spriteset (spriteset_spriteset_Rheingold_1928_BK_purchase, "gfx/Rheingold_1928/Rheingold_1928_BK_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Rheingold_1928_BK_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Rheingold_1928/Rheingold_1928_BK_1x_32bpp.png", "gfx/Rheingold_1928/Rheingold_1928_BK_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_RHEINGOLD_28_BK
+switch(FEAT_TRAINS, SELF, switch_ITEM_RHEINGOLD_28_BK_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Rheingold_1928_BK;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_RHEINGOLD_28_BK
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_RHEINGOLD_28_BK, extra_callback_info1) {
+							1 .. 2: return ITEM_RHEINGOLD_28_BK;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Rheingold" Express Coach - 2nd class w/ kitchen (ID 11202, variant_group 7605)
+item (FEAT_TRAINS, ITEM_RHEINGOLD_28_BK, 11202)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_RHEINGOLD_28_BK);
+						variant_group:					7605;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1928,01,01);
+						model_life: 					11;
+						vehicle_life: 					20;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						51 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					11;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_RHEINGOLD_28_BK_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Rheingold_1928; 
+			articulated_part				: switch_articulated_ITEM_RHEINGOLD_28_BK;
+			purchase						: spriteset_spriteset_Rheingold_1928_BK_purchase;
+			cost_factor						: 220;
+			running_cost_factor				: switch_running_cost_Rheingold_1928;
+			 }
+		}

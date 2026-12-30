@@ -204,7 +204,7 @@ item (FEAT_TRAINS , ITEM_IC2_DVT, 7980)
 			{
 			//common properties
 						name: 							string(STR_NAME_IC2_DVT);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2015,01,01);
 						model_life: 					VEHICLE_NEVER_EXPIRES;
@@ -245,3 +245,147 @@ item (FEAT_TRAINS , ITEM_IC2_DVT, 7980)
 			running_cost_factor:			switch_running_cost_IC2;					
 			 }
 		}		
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11276-11277) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (ITEM_IC2_A)
+spriteset (spriteset_ITEM_IC2_A_purchase, "gfx\IC2\IC2_A_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_IC2_A_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\IC2\IC2_A_1x_32bpp.png", "gfx\IC2\IC2_A_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_IC2_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_IC2_A_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_IC2_A;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_IC2_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_IC2_A, extra_callback_info1) {
+							1 .. 2: return ITEM_IC2_A;	
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB IC 2 Bi-Level Coach - 1st class (ID 11276, variant_group 7799)
+item (FEAT_TRAINS, ITEM_IC2_A, 11276)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_IC2_A);
+						variant_group:					7799;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2015,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							160 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						56 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					33;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_IC2_A_graphics;
+			additional_text:				string(STR_DESC_EXPRESS);
+			length:							switch_length_IC2;
+			articulated_part:				switch_articulated_ITEM_IC2_A;
+			purchase:						spriteset_ITEM_IC2_A_purchase;
+			cost_factor:					615;
+			running_cost_factor:			switch_running_cost_IC2;					
+			 }
+		}
+
+// Purchase sprite (ITEM_IC2_B)
+spriteset (spriteset_ITEM_IC2_B_purchase, "gfx\IC2\IC2_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_IC2_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\IC2\IC2_B_1x_32bpp.png", "gfx\IC2\IC2_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_IC2_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_IC2_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_IC2_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_IC2_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_IC2_B, extra_callback_info1) {
+							1 .. 2: return ITEM_IC2_B;	
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB IC 2 Bi-Level Coach - 2nd class (ID 11277, variant_group 7799)
+item (FEAT_TRAINS, ITEM_IC2_B, 11277)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_IC2_B);
+						variant_group:					7799;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2015,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					6;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							160 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						56 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					33;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_IC2_B_graphics;
+			additional_text:				string(STR_DESC_EXPRESS);
+			length:							switch_length_IC2;
+			articulated_part:				switch_articulated_ITEM_IC2_B;
+			purchase:						spriteset_ITEM_IC2_B_purchase;
+			cost_factor:					615;
+			running_cost_factor:			switch_running_cost_IC2;					
+			 }
+		}

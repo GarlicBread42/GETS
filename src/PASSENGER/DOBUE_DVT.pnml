@@ -95,7 +95,7 @@ item (FEAT_TRAINS , ITEM_DOBUE_DVT, 7900)
 			{
 			//common properties
 						name: 							string(STR_NAME_DOBUE_DVT);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1951,01,01);
 						model_life: 					30;
@@ -141,7 +141,7 @@ item (FEAT_TRAINS , ITEM_DOBUE_DVT_RED, 7901)
 			//common properties
 						name: 							string(STR_NAME_DOBUE_DVT_RED);
 						variant_group:					7900;
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1951,01,01);
 						model_life: 					30;

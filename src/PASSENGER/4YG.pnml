@@ -243,3 +243,287 @@ item (FEAT_TRAINS , ITEM_4YG_AZB, 7371)
 			running_cost_factor				: switch_running_cost_4YG;						
 			 }
 		}								
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11135-11138) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (4YG_DB_AB)
+spriteset (spriteset_spriteset_4YG_DB_AB_purchase, "gfx/4YG/4YG_DB_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4YG_DB_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/4YG/4YG_DB_AB_1x_32bpp.png", "gfx/4YG/4YG_DB_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4YG_DB_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_4YG_DB_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_4YG_DB_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4YG_DB_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4YG_DB_AB, extra_callback_info1) {
+							1: return ITEM_4YG_DB_AB;
+							2: return ITEM_4YG_DB_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 4yg "Umbauwagen" Coach - 1st/2nd class (ID 11135, variant_group 7370)
+item (FEAT_TRAINS, ITEM_4YG_DB_AB, 11135)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4YG_DB_AB);
+						variant_group:					7370;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1955,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						misc_flags:						bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_4YG_DB_AB_graphics;
+			additional_text:				string(STR_DESC_PASS);
+			length:							switch_length_4yg_DB;
+			articulated_part:				switch_articulated_ITEM_4YG_DB_AB;
+			purchase:						spriteset_spriteset_4YG_DB_AB_purchase;
+			cost_factor						: 355;
+			running_cost_factor				: switch_running_cost_4YG;						
+			 }
+		}
+
+// Purchase sprite (4YG_DB_B)
+spriteset (spriteset_spriteset_4YG_DB_B_purchase, "gfx/4YG/4YG_DB_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4YG_DB_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/4YG/4YG_DB_B_1x_32bpp.png", "gfx/4YG/4YG_DB_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4YG_DB_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_4YG_DB_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_4YG_DB_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4YG_DB_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4YG_DB_B, extra_callback_info1) {
+							1: return ITEM_4YG_DB_B;
+							2: return ITEM_4YG_DB_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 4yg "Umbauwagen" Coach - 2nd class (ID 11136, variant_group 7370)
+item (FEAT_TRAINS, ITEM_4YG_DB_B, 11136)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4YG_DB_B);
+						variant_group:					7370;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1955,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						misc_flags:						bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_4YG_DB_B_graphics;
+			additional_text:				string(STR_DESC_PASS);
+			length:							switch_length_4yg_DB;
+			articulated_part:				switch_articulated_ITEM_4YG_DB_B;
+			purchase:						spriteset_spriteset_4YG_DB_B_purchase;
+			cost_factor						: 355;
+			running_cost_factor				: switch_running_cost_4YG;						
+			 }
+		}
+
+// Purchase sprite (4YG_AZB_AB)
+spriteset (spriteset_spriteset_4YG_AZB_AB_purchase, "gfx/4YG/4YG_AZB_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4YG_AZB_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/4YG/4YG_AZB_AB_1x_32bpp.png", "gfx/4YG/4YG_AZB_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4YG_AZB_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_4YG_AZB_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_4YG_AZB_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4YG_AZB_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4YG_AZB_AB, extra_callback_info1) {
+							1: return ITEM_4YG_AZB_AB;
+							2: return ITEM_4YG_AZB_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// 4yg "Umbauwagen" Coach "Allgäu-Zollern Bahn" livery - 1st/2nd class (ID 11137, variant_group 7371)
+item (FEAT_TRAINS, ITEM_4YG_AZB_AB, 11137)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4YG_AZB_AB);
+						variant_group:					7371;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);								
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1983,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						misc_flags:						bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_4YG_AZB_AB_graphics;
+			additional_text:				string(STR_DESC_PASS);
+			length:							switch_length_4yg_DB;
+			articulated_part:				switch_articulated_ITEM_4YG_AZB_AB;
+			purchase:						spriteset_spriteset_4YG_AZB_AB_purchase;
+			cost_factor						: 355;
+			running_cost_factor				: switch_running_cost_4YG;						
+			 }
+		}
+
+// Purchase sprite (4YG_AZB_B)
+spriteset (spriteset_spriteset_4YG_AZB_B_purchase, "gfx/4YG/4YG_AZB_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4YG_AZB_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/4YG/4YG_AZB_B_1x_32bpp.png", "gfx/4YG/4YG_AZB_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4YG_AZB_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_4YG_AZB_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_4YG_AZB_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4YG_AZB_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4YG_AZB_B, extra_callback_info1) {
+							1: return ITEM_4YG_AZB_B;
+							2: return ITEM_4YG_AZB_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// 4yg "Umbauwagen" Coach "Allgäu-Zollern Bahn" livery - 2nd class (ID 11138, variant_group 7371)
+item (FEAT_TRAINS, ITEM_4YG_AZB_B, 11138)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4YG_AZB_B);
+						variant_group:					7371;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);								
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1983,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						misc_flags:						bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_4YG_AZB_B_graphics;
+			additional_text:				string(STR_DESC_PASS);
+			length:							switch_length_4yg_DB;
+			articulated_part:				switch_articulated_ITEM_4YG_AZB_B;
+			purchase:						spriteset_spriteset_4YG_AZB_B_purchase;
+			cost_factor						: 355;
+			running_cost_factor				: switch_running_cost_4YG;						
+			 }
+		}

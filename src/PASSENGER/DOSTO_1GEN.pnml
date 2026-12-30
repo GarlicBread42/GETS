@@ -918,3 +918,419 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_IDEENZUG, 7403)
 			running_cost_factor:			switch_running_cost_Dosto_1GEN;					
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11161-11166) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (DOSTO_1GEN_B_MINT)
+spriteset (spriteset_spriteset_DOSTO_1GEN_B_MINT_purchase, "gfx\DOSTO_1GEN\Dosto_DBz_mint_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_DOSTO_1GEN_B_MINT_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\DOSTO_1GEN\Dosto_DBz_mint_1x_32bpp.png", "gfx\DOSTO_1GEN\Dosto_DBz_mint_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_DOSTO_1GEN_MINT_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_DOSTO_1GEN_MINT_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_DOSTO_1GEN_Mint_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_DOSTO_1GEN_MINT_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_DOSTO_1GEN_MINT_B, extra_callback_info1) {
+							1 .. 2: return ITEM_DOSTO_1GEN_MINT_B;	
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 1st Gen Bi-Level Coach mint livery - 2nd class (ID 11161, variant_group 7397)
+item (FEAT_TRAINS, ITEM_DOSTO_1GEN_MINT_B, 11161)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOSTO_1GEN_MINT_B);
+						variant_group:					7397;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1993,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						56 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_DOSTO_1GEN_MINT_B_graphics;
+			additional_text:				string(STR_DESC_PASS);
+			length:							switch_length_DOSTO_1GEN;
+			articulated_part:				switch_articulated_ITEM_DOSTO_1GEN_MINT_B;
+			purchase:						spriteset_spriteset_DOSTO_1GEN_B_MINT_purchase;
+			cost_factor:					615;
+			running_cost_factor:			switch_running_cost_Dosto_1GEN;					
+			 }
+		}
+
+// Purchase sprite (DOSTO_1GEN_AB_MINT)
+spriteset (spriteset_spriteset_DOSTO_1GEN_AB_MINT_purchase, "gfx\DOSTO_1GEN\Dosto_DABz_mint_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_DOSTO_1GEN_AB_MINT_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\DOSTO_1GEN\Dosto_DABz_mint_1x_32bpp.png", "gfx\DOSTO_1GEN\Dosto_DABz_mint_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_DOSTO_1GEN_MINT_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_DOSTO_1GEN_MINT_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_DOSTO_1GEN_Mint_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_DOSTO_1GEN_MINT_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_DOSTO_1GEN_MINT_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_DOSTO_1GEN_MINT_AB;	
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 1st Gen Bi-Level Coach mint livery - 1st/2nd class (ID 11162, variant_group 7397)
+item (FEAT_TRAINS, ITEM_DOSTO_1GEN_MINT_AB, 11162)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOSTO_1GEN_MINT_AB);
+						variant_group:					7397;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1993,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						56 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_DOSTO_1GEN_MINT_AB_graphics;
+			additional_text:				string(STR_DESC_PASS);
+			length:							switch_length_DOSTO_1GEN;
+			articulated_part:				switch_articulated_ITEM_DOSTO_1GEN_MINT_AB;
+			purchase:						spriteset_spriteset_DOSTO_1GEN_AB_MINT_purchase;
+			cost_factor:					615;
+			running_cost_factor:			switch_running_cost_Dosto_1GEN;					
+			 }
+		}
+
+// Purchase sprite (DOSTO_1GEN_B_VERKEHRSROT)
+spriteset (spriteset_spriteset_DOSTO_1GEN_B_VERKEHRSROT_purchase, "gfx\DOSTO_1GEN\Dosto_DBz_verkehrsrot_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_DOSTO_1GEN_B_VERKEHRSROT_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\DOSTO_1GEN\Dosto_DBz_verkehrsrot_1x_32bpp.png", "gfx\DOSTO_1GEN\Dosto_DBz_verkehrsrot_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_DOSTO_1GEN_VERKEHRSROT_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_DOSTO_1GEN_VERKEHRSROT_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_DOSTO_1GEN_Verkehrsrot_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_DOSTO_1GEN_VERKEHRSROT_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_DOSTO_1GEN_VERKEHRSROT_B, extra_callback_info1) {
+							1 .. 2: return ITEM_DOSTO_1GEN_VERKEHRSROT_B;	
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 1st Gen Bi-Level Coach traffic red livery - 2nd class (ID 11163, variant_group 7398)
+item (FEAT_TRAINS, ITEM_DOSTO_1GEN_VERKEHRSROT_B, 11163)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOSTO_1GEN_VERKEHRSROT_B);
+						variant_group:					7398;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					37;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						56 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_DOSTO_1GEN_VERKEHRSROT_B_graphics;
+			additional_text:				string(STR_DESC_PASS);
+			length:							switch_length_DOSTO_1GEN;
+			articulated_part:				switch_articulated_ITEM_DOSTO_1GEN_VERKEHRSROT_B;
+			purchase:						spriteset_spriteset_DOSTO_1GEN_B_VERKEHRSROT_purchase;
+			cost_factor:					615;
+			running_cost_factor:			switch_running_cost_Dosto_1GEN;					
+			 }
+		}
+
+// Purchase sprite (DOSTO_1GEN_AB_VERKEHRSROT)
+spriteset (spriteset_spriteset_DOSTO_1GEN_AB_VERKEHRSROT_purchase, "gfx\DOSTO_1GEN\Dosto_DABz_verkehrsrot_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_DOSTO_1GEN_AB_VERKEHRSROT_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\DOSTO_1GEN\Dosto_DABz_verkehrsrot_1x_32bpp.png", "gfx\DOSTO_1GEN\Dosto_DABz_verkehrsrot_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_DOSTO_1GEN_VERKEHRSROT_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_DOSTO_1GEN_VERKEHRSROT_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_DOSTO_1GEN_Verkehrsrot_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_DOSTO_1GEN_VERKEHRSROT_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_DOSTO_1GEN_VERKEHRSROT_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_DOSTO_1GEN_VERKEHRSROT_AB;	
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 1st Gen Bi-Level Coach traffic red livery - 1st/2nd class (ID 11164, variant_group 7398)
+item (FEAT_TRAINS, ITEM_DOSTO_1GEN_VERKEHRSROT_AB, 11164)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOSTO_1GEN_VERKEHRSROT_AB);
+						variant_group:					7398;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					37;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						56 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_DOSTO_1GEN_VERKEHRSROT_AB_graphics;
+			additional_text:				string(STR_DESC_PASS);
+			length:							switch_length_DOSTO_1GEN;
+			articulated_part:				switch_articulated_ITEM_DOSTO_1GEN_VERKEHRSROT_AB;
+			purchase:						spriteset_spriteset_DOSTO_1GEN_AB_VERKEHRSROT_purchase;
+			cost_factor:					615;
+			running_cost_factor:			switch_running_cost_Dosto_1GEN;					
+			 }
+		}
+
+// Purchase sprite (DOSTO_1GEN_B_FEX)
+spriteset (spriteset_spriteset_DOSTO_1GEN_B_FEX_purchase, "gfx\DOSTO_1GEN\Dosto_DBz_FEX_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_DOSTO_1GEN_B_FEX_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\DOSTO_1GEN\Dosto_DBz_FEX_1x_32bpp.png", "gfx\DOSTO_1GEN\Dosto_DBz_FEX_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_DOSTO_1GEN_FEX_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_DOSTO_1GEN_FEX_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_DOSTO_1GEN_FEX_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_DOSTO_1GEN_FEX_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_DOSTO_1GEN_FEX_B, extra_callback_info1) {
+							1 .. 2: return ITEM_DOSTO_1GEN_FEX_B;	
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 1st Gen Bi-Level Coach "Flughafen Express" livery - 2nd class (ID 11165, variant_group 7399)
+item (FEAT_TRAINS, ITEM_DOSTO_1GEN_FEX_B, 11165)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOSTO_1GEN_FEX_B);
+						variant_group:					7399;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2022,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						56 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_DOSTO_1GEN_FEX_B_graphics;
+			additional_text:				string(STR_DESC_PASS);
+			length:							switch_length_DOSTO_1GEN;
+			articulated_part:				switch_articulated_ITEM_DOSTO_1GEN_FEX_B;
+			purchase:						spriteset_spriteset_DOSTO_1GEN_B_FEX_purchase;
+			cost_factor:					615;
+			running_cost_factor:			switch_running_cost_Dosto_1GEN;					
+			 }
+		}
+
+// Purchase sprite (DOSTO_1GEN_AB_FEX)
+spriteset (spriteset_spriteset_DOSTO_1GEN_AB_FEX_purchase, "gfx\DOSTO_1GEN\Dosto_DABz_FEX_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_DOSTO_1GEN_AB_FEX_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\DOSTO_1GEN\Dosto_DABz_FEX_1x_32bpp.png", "gfx\DOSTO_1GEN\Dosto_DABz_FEX_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_DOSTO_1GEN_FEX_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_DOSTO_1GEN_FEX_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_DOSTO_1GEN_FEX_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_DOSTO_1GEN_FEX_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_DOSTO_1GEN_FEX_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_DOSTO_1GEN_FEX_AB;	
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 1st Gen Bi-Level Coach "Flughafen Express" livery - 1st/2nd class (ID 11166, variant_group 7399)
+item (FEAT_TRAINS, ITEM_DOSTO_1GEN_FEX_AB, 11166)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOSTO_1GEN_FEX_AB);
+						variant_group:					7399;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2022,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						56 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					46;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_DOSTO_1GEN_FEX_AB_graphics;
+			additional_text:				string(STR_DESC_PASS);
+			length:							switch_length_DOSTO_1GEN;
+			articulated_part:				switch_articulated_ITEM_DOSTO_1GEN_FEX_AB;
+			purchase:						spriteset_spriteset_DOSTO_1GEN_AB_FEX_purchase;
+			cost_factor:					615;
+			running_cost_factor:			switch_running_cost_Dosto_1GEN;					
+			 }
+		}

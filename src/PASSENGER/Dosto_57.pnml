@@ -374,3 +374,149 @@ item (FEAT_TRAINS , ITEM_DOSTO_57_GRUEN, 7363)
 				
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11127-11128) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (Dosto_57_gruen_B)
+spriteset (spriteset_spriteset_Dosto_57_gruen_B_purchase, "gfx\DOSTO_57/Dosto_57_gruen_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Dosto_57_gruen_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\DOSTO_57/Dosto_57_gruen_B_1x_32bpp.png", "gfx\DOSTO_57/Dosto_57_gruen_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_DOSTO_57_GRUEN_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_DOSTO_57_GRUEN_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Dosto_57_gruen_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_DOSTO_57_GRUEN_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_DOSTO_57_GRUEN_B, extra_callback_info1) {
+							1 .. 2: return ITEM_DOSTO_57_GRUEN_B;					
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 1950's Bi-Level Coach Green livery - 2nd class (ID 11127, variant_group 7363)
+item (FEAT_TRAINS, ITEM_DOSTO_57_GRUEN_B, 11127)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOSTO_57_GRUEN_B);
+						variant_group:					7363;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1957,01,01);
+						model_life: 					19;
+						vehicle_life: 					20;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					12;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						60 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					40;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_DOSTO_57_GRUEN_B_graphics;
+			additional_text:				string(STR_DESC_PASS);
+			length:							switch_length_Dosto_57;
+			articulated_part:				switch_articulated_ITEM_DOSTO_57_GRUEN_B;
+			purchase:						spriteset_spriteset_Dosto_57_gruen_B_purchase;
+			cost_factor						: 590;
+			running_cost_factor				: switch_running_cost_Dosto_57;
+				
+			 }
+		}
+
+// Purchase sprite (Dosto_57_gruen_A)
+spriteset (spriteset_spriteset_Dosto_57_gruen_A_purchase, "gfx\DOSTO_57/Dosto_57_gruen_A_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Dosto_57_gruen_A_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\DOSTO_57/Dosto_57_gruen_A_1x_32bpp.png", "gfx\DOSTO_57/Dosto_57_gruen_A_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_DOSTO_57_GRUEN_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_DOSTO_57_GRUEN_A_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Dosto_57_gruen_A;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_DOSTO_57_GRUEN_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_DOSTO_57_GRUEN_A, extra_callback_info1) {
+							1 .. 2: return ITEM_DOSTO_57_GRUEN_A;					
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 1950's Bi-Level Coach Green livery - 1st class (ID 11128, variant_group 7363)
+item (FEAT_TRAINS, ITEM_DOSTO_57_GRUEN_A, 11128)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_DOSTO_57_GRUEN_A);
+						variant_group:					7363;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1957,01,01);
+						model_life: 					19;
+						vehicle_life: 					20;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					12;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						60 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					40;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default:						switch_ITEM_DOSTO_57_GRUEN_A_graphics;
+			additional_text:				string(STR_DESC_PASS);
+			length:							switch_length_Dosto_57;
+			articulated_part:				switch_articulated_ITEM_DOSTO_57_GRUEN_A;
+			purchase:						spriteset_spriteset_Dosto_57_gruen_A_purchase;
+			cost_factor						: 590;
+			running_cost_factor				: switch_running_cost_Dosto_57;
+				
+			 }
+		}

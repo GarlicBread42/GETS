@@ -911,3 +911,701 @@ item (FEAT_TRAINS , ITEM_GRUPPE_28_DB_F_KEKS, 7613)
 			cargo_age_period				: switch_cargo_aging_Gruppe_28;					
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11203-11212) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (Gruppe_28_DRG_AB)
+spriteset (spriteset_spriteset_Gruppe_28_DRG_AB_purchase, "gfx/Gruppe_28/Gruppe_28_DRG_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Gruppe_28_DRG_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Gruppe_28/Gruppe_28_DRG_AB_1x_32bpp.png", "gfx/Gruppe_28/Gruppe_28_DRG_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_GRUPPE_28_DRG_28_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_GRUPPE_28_DRG_28_AB_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Gruppe_28_DRG_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_GRUPPE_28_DRG_28_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_GRUPPE_28_DRG_28_AB, extra_callback_info1) {
+								1 .. 2: return ITEM_GRUPPE_28_DRG_28_AB;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Bauart 1928" Express Coaches - 1st/2nd class (ID 11203, variant_group 7609)
+item (FEAT_TRAINS, ITEM_GRUPPE_28_DRG_28_AB, 11203)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_GRUPPE_28_DRG_28_AB);
+						variant_group:					7609;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1930,01,01);
+						model_life: 					50;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_GRUPPE_28_DRG_28_AB_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Gruppe_28; 
+			articulated_part				: switch_articulated_ITEM_GRUPPE_28_DRG_28_AB;
+			purchase						: spriteset_spriteset_Gruppe_28_DRG_AB_purchase;
+			cost_factor						: 485;
+			running_cost_factor				: switch_running_cost_Gruppe_28;
+			purchase_running_cost_factor	: 2400;
+			cargo_age_period				: switch_cargo_aging_Gruppe_28;				
+			 }
+		}
+
+// Purchase sprite (Gruppe_28_DRG_C)
+spriteset (spriteset_spriteset_Gruppe_28_DRG_C_purchase, "gfx/Gruppe_28/Gruppe_28_DRG_C_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Gruppe_28_DRG_C_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Gruppe_28/Gruppe_28_DRG_C_1x_32bpp.png", "gfx/Gruppe_28/Gruppe_28_DRG_C_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_GRUPPE_28_DRG_28_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_GRUPPE_28_DRG_28_C_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Gruppe_28_DRG_C1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_GRUPPE_28_DRG_28_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_GRUPPE_28_DRG_28_C, extra_callback_info1) {
+								1 .. 2: return ITEM_GRUPPE_28_DRG_28_C;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Bauart 1928" Express Coaches - 3rd class (ID 11204, variant_group 7609)
+item (FEAT_TRAINS, ITEM_GRUPPE_28_DRG_28_C, 11204)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_GRUPPE_28_DRG_28_C);
+						variant_group:					7609;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1930,01,01);
+						model_life: 					50;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_GRUPPE_28_DRG_28_C_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Gruppe_28; 
+			articulated_part				: switch_articulated_ITEM_GRUPPE_28_DRG_28_C;
+			purchase						: spriteset_spriteset_Gruppe_28_DRG_C_purchase;
+			cost_factor						: 485;
+			running_cost_factor				: switch_running_cost_Gruppe_28;
+			purchase_running_cost_factor	: 2400;
+			cargo_age_period				: switch_cargo_aging_Gruppe_28;				
+			 }
+		}
+
+// Purchase sprite (Gruppe_30_DRG_B)
+spriteset (spriteset_spriteset_Gruppe_30_DRG_B_purchase, "gfx/Gruppe_28/Gruppe_30_DRG_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Gruppe_30_DRG_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Gruppe_28/Gruppe_30_DRG_B_1x_32bpp.png", "gfx/Gruppe_28/Gruppe_30_DRG_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_GRUPPE_28_DRG_30_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_GRUPPE_28_DRG_30_B_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Gruppe_28_DRG_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_GRUPPE_28_DRG_30_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_GRUPPE_28_DRG_30_B, extra_callback_info1) {
+								1 .. 2: return ITEM_GRUPPE_28_DRG_30_B;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Bauart 1930" Express Coaches - 2nd class (ID 11205, variant_group 7610)
+item (FEAT_TRAINS, ITEM_GRUPPE_28_DRG_30_B, 11205)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_GRUPPE_28_DRG_30_B);
+						variant_group:					7610;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1930,01,01);
+						model_life: 					50;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_GRUPPE_28_DRG_30_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Gruppe_28; 
+			articulated_part				: switch_articulated_ITEM_GRUPPE_28_DRG_30_B;
+			purchase						: spriteset_spriteset_Gruppe_30_DRG_B_purchase;
+			cost_factor						: 485;
+			running_cost_factor				: switch_running_cost_Gruppe_28;
+			purchase_running_cost_factor	: 2400;
+			cargo_age_period				: switch_cargo_aging_Gruppe_28;				
+			 }
+		}
+
+// Purchase sprite (Gruppe_30_DRG_BC)
+spriteset (spriteset_spriteset_Gruppe_30_DRG_BC_purchase, "gfx/Gruppe_28/Gruppe_30_DRG_BC_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Gruppe_30_DRG_BC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Gruppe_28/Gruppe_30_DRG_BC_1x_32bpp.png", "gfx/Gruppe_28/Gruppe_30_DRG_BC_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_GRUPPE_28_DRG_30_BC
+switch(FEAT_TRAINS, SELF, switch_ITEM_GRUPPE_28_DRG_30_BC_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Gruppe_28_DRG_BC;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_GRUPPE_28_DRG_30_BC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_GRUPPE_28_DRG_30_BC, extra_callback_info1) {
+								1 .. 2: return ITEM_GRUPPE_28_DRG_30_BC;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Bauart 1930" Express Coaches - 2nd/3rd class (ID 11206, variant_group 7610)
+item (FEAT_TRAINS, ITEM_GRUPPE_28_DRG_30_BC, 11206)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_GRUPPE_28_DRG_30_BC);
+						variant_group:					7610;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1930,01,01);
+						model_life: 					50;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_GRUPPE_28_DRG_30_BC_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Gruppe_28; 
+			articulated_part				: switch_articulated_ITEM_GRUPPE_28_DRG_30_BC;
+			purchase						: spriteset_spriteset_Gruppe_30_DRG_BC_purchase;
+			cost_factor						: 485;
+			running_cost_factor				: switch_running_cost_Gruppe_28;
+			purchase_running_cost_factor	: 2400;
+			cargo_age_period				: switch_cargo_aging_Gruppe_28;				
+			 }
+		}
+
+// Purchase sprite (Gruppe_30_DRG_C)
+spriteset (spriteset_spriteset_Gruppe_30_DRG_C_purchase, "gfx/Gruppe_28/Gruppe_30_DRG_C_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Gruppe_30_DRG_C_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Gruppe_28/Gruppe_30_DRG_C_1x_32bpp.png", "gfx/Gruppe_28/Gruppe_30_DRG_C_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_GRUPPE_28_DRG_30_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_GRUPPE_28_DRG_30_C_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Gruppe_28_DRG_C2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_GRUPPE_28_DRG_30_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_GRUPPE_28_DRG_30_C, extra_callback_info1) {
+								1 .. 2: return ITEM_GRUPPE_28_DRG_30_C;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Bauart 1930" Express Coaches - 3rd class (ID 11207, variant_group 7610)
+item (FEAT_TRAINS, ITEM_GRUPPE_28_DRG_30_C, 11207)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_GRUPPE_28_DRG_30_C);
+						variant_group:					7610;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1930,01,01);
+						model_life: 					50;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_GRUPPE_28_DRG_30_C_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Gruppe_28; 
+			articulated_part				: switch_articulated_ITEM_GRUPPE_28_DRG_30_C;
+			purchase						: spriteset_spriteset_Gruppe_30_DRG_C_purchase;
+			cost_factor						: 485;
+			running_cost_factor				: switch_running_cost_Gruppe_28;
+			purchase_running_cost_factor	: 2400;
+			cargo_age_period				: switch_cargo_aging_Gruppe_28;				
+			 }
+		}
+
+// Purchase sprite (Gruppe_28_DB_AB)
+spriteset (spriteset_spriteset_Gruppe_28_DB_AB_purchase, "gfx/Gruppe_28/Gruppe_28_DB_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Gruppe_28_DB_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Gruppe_28/Gruppe_28_DB_AB_1x_32bpp.png", "gfx/Gruppe_28/Gruppe_28_DB_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_GRUPPE_28_DB_28_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_GRUPPE_28_DB_28_AB_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Gruppe_28_DB_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_GRUPPE_28_DB_28_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_GRUPPE_28_DB_28_AB, extra_callback_info1) {
+								1 .. 2: return ITEM_GRUPPE_28_DB_28_AB;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Bauart 1928" Express Coaches - 1st/2nd class (ID 11208, variant_group 7611)
+item (FEAT_TRAINS, ITEM_GRUPPE_28_DB_28_AB, 11208)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_GRUPPE_28_DB_28_AB);
+						variant_group:					7611;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					36;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_GRUPPE_28_DB_28_AB_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Gruppe_28; 
+			articulated_part				: switch_articulated_ITEM_GRUPPE_28_DB_28_AB;
+			purchase						: spriteset_spriteset_Gruppe_28_DB_AB_purchase;
+			cost_factor						: 485;
+			running_cost_factor				: switch_running_cost_Gruppe_28;
+			purchase_running_cost_factor	: 2400;
+			cargo_age_period				: switch_cargo_aging_Gruppe_28;					
+			 }
+		}
+
+// Purchase sprite (Gruppe_28_DB_C)
+spriteset (spriteset_spriteset_Gruppe_28_DB_C_purchase, "gfx/Gruppe_28/Gruppe_28_DB_C_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Gruppe_28_DB_C_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Gruppe_28/Gruppe_28_DB_C_1x_32bpp.png", "gfx/Gruppe_28/Gruppe_28_DB_C_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_GRUPPE_28_DB_28_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_GRUPPE_28_DB_28_C_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Gruppe_28_DB_C1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_GRUPPE_28_DB_28_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_GRUPPE_28_DB_28_C, extra_callback_info1) {
+								1 .. 2: return ITEM_GRUPPE_28_DB_28_C;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Bauart 1928" Express Coaches - 3rd class (ID 11209, variant_group 7611)
+item (FEAT_TRAINS, ITEM_GRUPPE_28_DB_28_C, 11209)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_GRUPPE_28_DB_28_C);
+						variant_group:					7611;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					36;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_GRUPPE_28_DB_28_C_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Gruppe_28; 
+			articulated_part				: switch_articulated_ITEM_GRUPPE_28_DB_28_C;
+			purchase						: spriteset_spriteset_Gruppe_28_DB_C_purchase;
+			cost_factor						: 485;
+			running_cost_factor				: switch_running_cost_Gruppe_28;
+			purchase_running_cost_factor	: 2400;
+			cargo_age_period				: switch_cargo_aging_Gruppe_28;					
+			 }
+		}
+
+// Purchase sprite (Gruppe_30_DB_B)
+spriteset (spriteset_spriteset_Gruppe_30_DB_B_purchase, "gfx/Gruppe_28/Gruppe_30_DB_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Gruppe_30_DB_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Gruppe_28/Gruppe_30_DB_B_1x_32bpp.png", "gfx/Gruppe_28/Gruppe_30_DB_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_GRUPPE_28_DB_30_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_GRUPPE_28_DB_30_B_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Gruppe_28_DB_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_GRUPPE_28_DB_30_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_GRUPPE_28_DB_30_B, extra_callback_info1) {
+								1 .. 2: return ITEM_GRUPPE_28_DB_30_B;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Bauart 1930" Express Coaches - 2nd class (ID 11210, variant_group 7612)
+item (FEAT_TRAINS, ITEM_GRUPPE_28_DB_30_B, 11210)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_GRUPPE_28_DB_30_B);
+						variant_group:					7612;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					36;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_GRUPPE_28_DB_30_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Gruppe_28; 
+			articulated_part				: switch_articulated_ITEM_GRUPPE_28_DB_30_B;
+			purchase						: spriteset_spriteset_Gruppe_30_DB_B_purchase;
+			cost_factor						: 485;
+			running_cost_factor				: switch_running_cost_Gruppe_28;
+			purchase_running_cost_factor	: 2400;
+			cargo_age_period				: switch_cargo_aging_Gruppe_28;					
+			 }
+		}
+
+// Purchase sprite (Gruppe_30_DB_BC)
+spriteset (spriteset_spriteset_Gruppe_30_DB_BC_purchase, "gfx/Gruppe_28/Gruppe_30_DB_BC_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Gruppe_30_DB_BC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Gruppe_28/Gruppe_30_DB_BC_1x_32bpp.png", "gfx/Gruppe_28/Gruppe_30_DB_BC_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_GRUPPE_28_DB_30_BC
+switch(FEAT_TRAINS, SELF, switch_ITEM_GRUPPE_28_DB_30_BC_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Gruppe_28_DB_BC;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_GRUPPE_28_DB_30_BC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_GRUPPE_28_DB_30_BC, extra_callback_info1) {
+								1 .. 2: return ITEM_GRUPPE_28_DB_30_BC;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Bauart 1930" Express Coaches - 2nd/3rd class (ID 11211, variant_group 7612)
+item (FEAT_TRAINS, ITEM_GRUPPE_28_DB_30_BC, 11211)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_GRUPPE_28_DB_30_BC);
+						variant_group:					7612;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					36;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_GRUPPE_28_DB_30_BC_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Gruppe_28; 
+			articulated_part				: switch_articulated_ITEM_GRUPPE_28_DB_30_BC;
+			purchase						: spriteset_spriteset_Gruppe_30_DB_BC_purchase;
+			cost_factor						: 485;
+			running_cost_factor				: switch_running_cost_Gruppe_28;
+			purchase_running_cost_factor	: 2400;
+			cargo_age_period				: switch_cargo_aging_Gruppe_28;					
+			 }
+		}
+
+// Purchase sprite (Gruppe_30_DB_C)
+spriteset (spriteset_spriteset_Gruppe_30_DB_C_purchase, "gfx/Gruppe_28/Gruppe_30_DB_C_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Gruppe_30_DB_C_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Gruppe_28/Gruppe_30_DB_C_1x_32bpp.png", "gfx/Gruppe_28/Gruppe_30_DB_C_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_GRUPPE_28_DB_30_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_GRUPPE_28_DB_30_C_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Gruppe_28_DB_C2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_GRUPPE_28_DB_30_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_GRUPPE_28_DB_30_C, extra_callback_info1) {
+								1 .. 2: return ITEM_GRUPPE_28_DB_30_C;												
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Bauart 1930" Express Coaches - 3rd class (ID 11212, variant_group 7612)
+item (FEAT_TRAINS, ITEM_GRUPPE_28_DB_30_C, 11212)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_GRUPPE_28_DB_30_C);
+						variant_group:					7612;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					36;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_GRUPPE_28_DB_30_C_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Gruppe_28; 
+			articulated_part				: switch_articulated_ITEM_GRUPPE_28_DB_30_C;
+			purchase						: spriteset_spriteset_Gruppe_30_DB_C_purchase;
+			cost_factor						: 485;
+			running_cost_factor				: switch_running_cost_Gruppe_28;
+			purchase_running_cost_factor	: 2400;
+			cargo_age_period				: switch_cargo_aging_Gruppe_28;					
+			 }
+		}

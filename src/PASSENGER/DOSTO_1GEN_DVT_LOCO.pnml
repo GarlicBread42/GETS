@@ -139,7 +139,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_LOCO_BUILD, 5040)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -205,7 +205,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_LOCO_CURRENT, 5041)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -267,7 +267,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_LOCO_MINT, 5042)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -328,7 +328,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_LOCO_VERKEHRSROT, 5043)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: (wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -354,3 +354,12 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_LOCO_VERKEHRSROT, 5043)
 			running_cost_factor:			switch_running_cost_Dosto_1GEN_LOCO;							
 			}
 	}	
+
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5040, 5040);
+    disable_item(FEAT_TRAINS, 5041, 5041);
+    disable_item(FEAT_TRAINS, 5042, 5042);
+    disable_item(FEAT_TRAINS, 5043, 5043);
+}

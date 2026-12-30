@@ -119,7 +119,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_BUILD, 7940)
 			{
 			//common properties
 						name: 							string(STR_NAME_DOSTO_1GEN_DVT_BUILD);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1993,01,01);
 						model_life: 					40;
@@ -183,7 +183,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_CURRENT, 7941)
 			//common properties
 						name: 							string(STR_NAME_DOSTO_1GEN_DVT_CURRENT);
 						variant_group:					7940;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1993,01,01);
 						model_life: 					40;
@@ -242,7 +242,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_MINT, 7942)
 			//common properties
 						name: 							string(STR_NAME_DOSTO_1GEN_DVT_MINT);
 						variant_group:					7940;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1993,01,01);
 						model_life: 					40;
@@ -301,7 +301,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_1GEN_DVT_VERKEHRSROT, 7943)
 			//common properties
 						name: 							string(STR_NAME_DOSTO_1GEN_DVT_VERKEHRSROT);
 						variant_group:					7940;
-						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1996,01,01);
 						model_life: 					38;

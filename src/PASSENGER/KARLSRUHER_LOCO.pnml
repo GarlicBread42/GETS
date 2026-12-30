@@ -253,7 +253,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_BUILD, 5015)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -321,7 +321,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_CURRENT, 5016)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -382,7 +382,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_SCHWARZ, 5017)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -443,7 +443,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_BINDE, 5018)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -504,7 +504,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_OZEANBLAU, 5019)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -565,7 +565,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_MINT, 5020)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -626,7 +626,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_VERKEHRSROT, 5021)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -687,7 +687,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_KARLSRUHE, 5022)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -748,7 +748,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_CITYBAHN, 5023)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -809,7 +809,7 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_NATX, 5024)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							140 km/h;
+						speed: 							(wagon_speed_limits ? 140 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -835,3 +835,17 @@ item (FEAT_TRAINS , ITEM_KARLSRUHER_LOCO_NATX, 5024)
 			running_cost_factor			: switch_running_cost_Karlsruher_LOCO;							
 			}
 	}
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5015, 5015);
+    disable_item(FEAT_TRAINS, 5016, 5016);
+    disable_item(FEAT_TRAINS, 5017, 5017);
+    disable_item(FEAT_TRAINS, 5018, 5018);
+    disable_item(FEAT_TRAINS, 5019, 5019);
+    disable_item(FEAT_TRAINS, 5020, 5020);
+    disable_item(FEAT_TRAINS, 5021, 5021);
+    disable_item(FEAT_TRAINS, 5022, 5022);
+    disable_item(FEAT_TRAINS, 5023, 5023);
+    disable_item(FEAT_TRAINS, 5024, 5024);
+}

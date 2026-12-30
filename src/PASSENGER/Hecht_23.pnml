@@ -495,3 +495,632 @@ item (FEAT_TRAINS , ITEM_HECHT_23_DB, 7603)
 			cargo_age_period				: switch_cargo_aging_Hecht_23;						
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11190-11198) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (Hecht_23_C1_DRG)
+spriteset (spriteset_spriteset_Hecht_23_C1_DRG_purchase, "gfx/Hecht_23/Hecht_23_C1_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Hecht_23_C1_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Hecht_23/Hecht_23_C1_DRG_1x_32bpp.png", "gfx/Hecht_23/Hecht_23_C1_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_HECHT_23_DRG_C1
+switch(FEAT_TRAINS, SELF, switch_ITEM_HECHT_23_DRG_C1_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Hecht_23_C1_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_HECHT_23_DRG_C1
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_HECHT_23_DRG_C1, extra_callback_info1) {
+						1 ..2 : return ITEM_HECHT_23_DRG_C1;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Hechtwagen" Express Coach - 3rd class (var. 1) (ID 11190, variant_group 7602)
+item (FEAT_TRAINS, ITEM_HECHT_23_DRG_C1, 11190)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_HECHT_23_DRG_C1);
+						variant_group:					7602;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1923,01,01);
+						model_life: 					47;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						41 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_HECHT_23_DRG_C1_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Hecht_23;
+			articulated_part				: switch_articulated_ITEM_HECHT_23_DRG_C1;
+			purchase						: spriteset_spriteset_Hecht_23_C1_DRG_purchase;
+			cost_factor						: 660;
+			running_cost_factor				: switch_running_cost_Hecht_23;	
+			purchase_running_cost_factor	: 1925;
+			cargo_age_period				: switch_cargo_aging_Hecht_23;						
+			 }
+		}
+
+// Purchase sprite (Hecht_23_C2_DRG)
+spriteset (spriteset_spriteset_Hecht_23_C2_DRG_purchase, "gfx/Hecht_23/Hecht_23_C2_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Hecht_23_C2_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Hecht_23/Hecht_23_C2_DRG_1x_32bpp.png", "gfx/Hecht_23/Hecht_23_C2_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_HECHT_23_DRG_C2
+switch(FEAT_TRAINS, SELF, switch_ITEM_HECHT_23_DRG_C2_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Hecht_23_C2_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_HECHT_23_DRG_C2
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_HECHT_23_DRG_C2, extra_callback_info1) {
+						1 ..2 : return ITEM_HECHT_23_DRG_C2;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Hechtwagen" Express Coach - 3rd class (var. 2) (ID 11191, variant_group 7602)
+item (FEAT_TRAINS, ITEM_HECHT_23_DRG_C2, 11191)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_HECHT_23_DRG_C2);
+						variant_group:					7602;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1923,01,01);
+						model_life: 					47;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						41 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_HECHT_23_DRG_C2_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Hecht_23;
+			articulated_part				: switch_articulated_ITEM_HECHT_23_DRG_C2;
+			purchase						: spriteset_spriteset_Hecht_23_C2_DRG_purchase;
+			cost_factor						: 660;
+			running_cost_factor				: switch_running_cost_Hecht_23;	
+			purchase_running_cost_factor	: 1925;
+			cargo_age_period				: switch_cargo_aging_Hecht_23;						
+			 }
+		}
+
+// Purchase sprite (Hecht_23_B_DRG)
+spriteset (spriteset_spriteset_Hecht_23_B_DRG_purchase, "gfx/Hecht_23/Hecht_23_B_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Hecht_23_B_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Hecht_23/Hecht_23_B_DRG_1x_32bpp.png", "gfx/Hecht_23/Hecht_23_B_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_HECHT_23_DRG_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_HECHT_23_DRG_B_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Hecht_23_B_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_HECHT_23_DRG_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_HECHT_23_DRG_B, extra_callback_info1) {
+						1 ..2 : return ITEM_HECHT_23_DRG_B;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Hechtwagen" Express Coach - 2nd class (ID 11192, variant_group 7602)
+item (FEAT_TRAINS, ITEM_HECHT_23_DRG_B, 11192)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_HECHT_23_DRG_B);
+						variant_group:					7602;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1923,01,01);
+						model_life: 					47;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						41 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_HECHT_23_DRG_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Hecht_23;
+			articulated_part				: switch_articulated_ITEM_HECHT_23_DRG_B;
+			purchase						: spriteset_spriteset_Hecht_23_B_DRG_purchase;
+			cost_factor						: 660;
+			running_cost_factor				: switch_running_cost_Hecht_23;	
+			purchase_running_cost_factor	: 1925;
+			cargo_age_period				: switch_cargo_aging_Hecht_23;						
+			 }
+		}
+
+// Purchase sprite (Hecht_23_AB_DRG)
+spriteset (spriteset_spriteset_Hecht_23_AB_DRG_purchase, "gfx/Hecht_23/Hecht_23_AB_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Hecht_23_AB_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Hecht_23/Hecht_23_AB_DRG_1x_32bpp.png", "gfx/Hecht_23/Hecht_23_AB_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_HECHT_23_DRG_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_HECHT_23_DRG_AB_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Hecht_23_AB_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_HECHT_23_DRG_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_HECHT_23_DRG_AB, extra_callback_info1) {
+						1 ..2 : return ITEM_HECHT_23_DRG_AB;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Hechtwagen" Express Coach - 1st/2nd class (ID 11193, variant_group 7602)
+item (FEAT_TRAINS, ITEM_HECHT_23_DRG_AB, 11193)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_HECHT_23_DRG_AB);
+						variant_group:					7602;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1923,01,01);
+						model_life: 					47;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						41 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_HECHT_23_DRG_AB_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Hecht_23;
+			articulated_part				: switch_articulated_ITEM_HECHT_23_DRG_AB;
+			purchase						: spriteset_spriteset_Hecht_23_AB_DRG_purchase;
+			cost_factor						: 660;
+			running_cost_factor				: switch_running_cost_Hecht_23;	
+			purchase_running_cost_factor	: 1925;
+			cargo_age_period				: switch_cargo_aging_Hecht_23;						
+			 }
+		}
+
+// Purchase sprite (Hecht_23_A_DRG)
+spriteset (spriteset_spriteset_Hecht_23_A_DRG_purchase, "gfx/Hecht_23/Hecht_23_A_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Hecht_23_A_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Hecht_23/Hecht_23_A_DRG_1x_32bpp.png", "gfx/Hecht_23/Hecht_23_A_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_HECHT_23_DRG_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_HECHT_23_DRG_A_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Hecht_23_A_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_HECHT_23_DRG_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_HECHT_23_DRG_A, extra_callback_info1) {
+						1 ..2 : return ITEM_HECHT_23_DRG_A;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Hechtwagen" Express Coach - 1st class (ID 11194, variant_group 7602)
+item (FEAT_TRAINS, ITEM_HECHT_23_DRG_A, 11194)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_HECHT_23_DRG_A);
+						variant_group:					7602;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1923,01,01);
+						model_life: 					47;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						41 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_HECHT_23_DRG_A_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Hecht_23;
+			articulated_part				: switch_articulated_ITEM_HECHT_23_DRG_A;
+			purchase						: spriteset_spriteset_Hecht_23_A_DRG_purchase;
+			cost_factor						: 660;
+			running_cost_factor				: switch_running_cost_Hecht_23;	
+			purchase_running_cost_factor	: 1925;
+			cargo_age_period				: switch_cargo_aging_Hecht_23;						
+			 }
+		}
+
+// Purchase sprite (Hecht_23_C_DB)
+spriteset (spriteset_spriteset_Hecht_23_C_DB_purchase, "gfx/Hecht_23/Hecht_23_C_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Hecht_23_C_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Hecht_23/Hecht_23_C_DB_1x_32bpp.png", "gfx/Hecht_23/Hecht_23_C_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_HECHT_23_DB_B1
+switch(FEAT_TRAINS, SELF, switch_ITEM_HECHT_23_DB_B1_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Hecht_23_C_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_HECHT_23_DB_B1
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_HECHT_23_DB_B1, extra_callback_info1) {
+						1 ..2 : return ITEM_HECHT_23_DB_B1;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Hechtwagen" Express Coach - 2nd class (var. 1) (ID 11195, variant_group 7603)
+item (FEAT_TRAINS, ITEM_HECHT_23_DB_B1, 11195)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_HECHT_23_DB_B1);
+						variant_group:					7603;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					24;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						41 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_HECHT_23_DB_B1_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Hecht_23;
+			articulated_part				: switch_articulated_ITEM_HECHT_23_DB_B1;
+			purchase						: spriteset_spriteset_Hecht_23_C_DB_purchase;
+			cost_factor						: 660;
+			running_cost_factor				: switch_running_cost_Hecht_23;	
+			purchase_running_cost_factor	: 1925;
+			cargo_age_period				: switch_cargo_aging_Hecht_23;						
+			 }
+		}
+
+// Purchase sprite (Hecht_23_B_DB)
+spriteset (spriteset_spriteset_Hecht_23_B_DB_purchase, "gfx/Hecht_23/Hecht_23_B_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Hecht_23_B_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Hecht_23/Hecht_23_B_DB_1x_32bpp.png", "gfx/Hecht_23/Hecht_23_B_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_HECHT_23_DB_B2
+switch(FEAT_TRAINS, SELF, switch_ITEM_HECHT_23_DB_B2_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Hecht_23_B_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_HECHT_23_DB_B2
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_HECHT_23_DB_B2, extra_callback_info1) {
+						1 ..2 : return ITEM_HECHT_23_DB_B2;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Hechtwagen" Express Coach - 2nd class (var. 2) (ID 11196, variant_group 7603)
+item (FEAT_TRAINS, ITEM_HECHT_23_DB_B2, 11196)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_HECHT_23_DB_B2);
+						variant_group:					7603;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					24;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						41 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_HECHT_23_DB_B2_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Hecht_23;
+			articulated_part				: switch_articulated_ITEM_HECHT_23_DB_B2;
+			purchase						: spriteset_spriteset_Hecht_23_B_DB_purchase;
+			cost_factor						: 660;
+			running_cost_factor				: switch_running_cost_Hecht_23;	
+			purchase_running_cost_factor	: 1925;
+			cargo_age_period				: switch_cargo_aging_Hecht_23;						
+			 }
+		}
+
+// Purchase sprite (Hecht_23_AB_DB)
+spriteset (spriteset_spriteset_Hecht_23_AB_DB_purchase, "gfx/Hecht_23/Hecht_23_AB_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Hecht_23_AB_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Hecht_23/Hecht_23_AB_DB_1x_32bpp.png", "gfx/Hecht_23/Hecht_23_AB_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_HECHT_23_DB_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_HECHT_23_DB_AB_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Hecht_23_AB_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_HECHT_23_DB_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_HECHT_23_DB_AB, extra_callback_info1) {
+						1 ..2 : return ITEM_HECHT_23_DB_AB;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Hechtwagen" Express Coach - 1st/2nd class (ID 11197, variant_group 7603)
+item (FEAT_TRAINS, ITEM_HECHT_23_DB_AB, 11197)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_HECHT_23_DB_AB);
+						variant_group:					7603;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					24;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						41 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_HECHT_23_DB_AB_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Hecht_23;
+			articulated_part				: switch_articulated_ITEM_HECHT_23_DB_AB;
+			purchase						: spriteset_spriteset_Hecht_23_AB_DB_purchase;
+			cost_factor						: 660;
+			running_cost_factor				: switch_running_cost_Hecht_23;	
+			purchase_running_cost_factor	: 1925;
+			cargo_age_period				: switch_cargo_aging_Hecht_23;						
+			 }
+		}
+
+// Purchase sprite (Hecht_23_A_DB)
+spriteset (spriteset_spriteset_Hecht_23_A_DB_purchase, "gfx/Hecht_23/Hecht_23_A_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Hecht_23_A_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Hecht_23/Hecht_23_A_DB_1x_32bpp.png", "gfx/Hecht_23/Hecht_23_A_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_HECHT_23_DB_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_HECHT_23_DB_A_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Hecht_23_A_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_HECHT_23_DB_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_HECHT_23_DB_A, extra_callback_info1) {
+						1 ..2 : return ITEM_HECHT_23_DB_A;													
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Hechtwagen" Express Coach - 1st class (ID 11198, variant_group 7603)
+item (FEAT_TRAINS, ITEM_HECHT_23_DB_A, 11198)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_HECHT_23_DB_A);
+						variant_group:					7603;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					24;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						41 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_HECHT_23_DB_A_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Hecht_23;
+			articulated_part				: switch_articulated_ITEM_HECHT_23_DB_A;
+			purchase						: spriteset_spriteset_Hecht_23_A_DB_purchase;
+			cost_factor						: 660;
+			running_cost_factor				: switch_running_cost_Hecht_23;	
+			purchase_running_cost_factor	: 1925;
+			cargo_age_period				: switch_cargo_aging_Hecht_23;						
+			 }
+		}

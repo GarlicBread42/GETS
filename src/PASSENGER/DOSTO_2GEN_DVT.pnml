@@ -192,7 +192,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_2GEN_DVT_VERKEHRSROT, 7950)
 			{
 			//common properties
 						name: 							string(STR_NAME_DOSTO_2GEN_DVT_VERKEHRSROT);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2000,01,01);
 						model_life: 					VEHICLE_NEVER_EXPIRES;
@@ -252,7 +252,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_2GEN_DVT_METRONOM, 7951)
 			//common properties
 						name: 							string(STR_NAME_DOSTO_2GEN_DVT_METRONOM);
 						variant_group:					7950;
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2003,01,01);
 						model_life: 					VEHICLE_NEVER_EXPIRES;
@@ -312,7 +312,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_2GEN_DVT_FEX, 7952)
 			//common properties
 						name: 							string(STR_NAME_DOSTO_2GEN_DVT_FEX);
 						variant_group:					7950;
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2022,01,01);
 						model_life: 					VEHICLE_NEVER_EXPIRES;
@@ -372,7 +372,7 @@ item (FEAT_TRAINS , ITEM_DOSTO_2GEN_DVT_VVO, 7953)
 			//common properties
 						name: 							string(STR_NAME_DOSTO_2GEN_DVT_VVO);
 						variant_group:					7950;
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(2000,01,01);
 						model_life: 					VEHICLE_NEVER_EXPIRES;

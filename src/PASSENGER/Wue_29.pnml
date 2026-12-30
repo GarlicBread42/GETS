@@ -632,3 +632,815 @@ item (FEAT_TRAINS , ITEM_WUE_29_RED, 7324)
 			running_cost_factor				: switch_running_cost_Wue_29;
 			}
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11115-11126) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (ITEM_WUE_29_DRG_BB)
+spriteset (spriteset_ITEM_WUE_29_DRG_BB_purchase, "gfx\Wue_29\Wue_29_DRG_B_front_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_WUE_29_DRG_BB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_29\Wue_29_DRG_B_front_1x_32bpp.png", "gfx\Wue_29\Wue_29_DRG_B_front_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WUE_29_DRG_BB
+switch (FEAT_TRAINS, SELF, switch_ITEM_WUE_29_DRG_BB_graphics, position_in_articulated_veh % 8) {
+	0: switch_loadstack_Wue_29_DRG_B_front;
+	1: switch_loadstack_Wue_29_DRG_B_back;
+}
+
+// Articulated part self-reference for ITEM_WUE_29_DRG_BB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WUE_29_DRG_BB, extra_callback_info1) {
+	1: return ITEM_WUE_29_DRG_BB;
+	return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+// DRG "Stuttgarter Vorortwagen" Coach - 2nd / 2nd class (ID 11115, variant_group 7322)
+item (FEAT_TRAINS, ITEM_WUE_29_DRG_BB, 11115)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_29_DRG_BB);
+						variant_group:					7322;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1929,01,01);
+						model_life: 					34;
+						vehicle_life: 					34;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						44 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					52;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_WUE_29_DRG_BB_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_Wue_29;
+			articulated_part				: switch_articulated_ITEM_WUE_29_DRG_BB;
+			purchase						: spriteset_ITEM_WUE_29_DRG_BB_purchase;
+			cost_factor						: 445;
+			running_cost_factor				: switch_running_cost_Wue_29;
+			}
+		}
+
+// Purchase sprite (ITEM_WUE_29_DRG_BC)
+spriteset (spriteset_ITEM_WUE_29_DRG_BC_purchase, "gfx\Wue_29\Wue_29_DRG_B_front_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_WUE_29_DRG_BC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_29\Wue_29_DRG_B_front_1x_32bpp.png", "gfx\Wue_29\Wue_29_DRG_B_front_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WUE_29_DRG_BC
+switch (FEAT_TRAINS, SELF, switch_ITEM_WUE_29_DRG_BC_graphics, position_in_articulated_veh % 8) {
+	0: switch_loadstack_Wue_29_DRG_B_front;
+	1: switch_loadstack_Wue_29_DRG_C_back;
+}
+
+// Articulated part self-reference for ITEM_WUE_29_DRG_BC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WUE_29_DRG_BC, extra_callback_info1) {
+	1: return ITEM_WUE_29_DRG_BC;
+	return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+// DRG "Stuttgarter Vorortwagen" Coach - 2nd / 3rd class (ID 11116, variant_group 7322)
+item (FEAT_TRAINS, ITEM_WUE_29_DRG_BC, 11116)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_29_DRG_BC);
+						variant_group:					7322;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1929,01,01);
+						model_life: 					34;
+						vehicle_life: 					34;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						44 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					52;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_WUE_29_DRG_BC_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_Wue_29;
+			articulated_part				: switch_articulated_ITEM_WUE_29_DRG_BC;
+			purchase						: spriteset_ITEM_WUE_29_DRG_BC_purchase;
+			cost_factor						: 445;
+			running_cost_factor				: switch_running_cost_Wue_29;
+			}
+		}
+
+// Purchase sprite (ITEM_WUE_29_DRG_CB)
+spriteset (spriteset_ITEM_WUE_29_DRG_CB_purchase, "gfx\Wue_29\Wue_29_DRG_C_front_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_WUE_29_DRG_CB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_29\Wue_29_DRG_C_front_1x_32bpp.png", "gfx\Wue_29\Wue_29_DRG_C_front_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WUE_29_DRG_CB
+switch (FEAT_TRAINS, SELF, switch_ITEM_WUE_29_DRG_CB_graphics, position_in_articulated_veh % 8) {
+	0: switch_loadstack_Wue_29_DRG_C_front;
+	1: switch_loadstack_Wue_29_DRG_B_back;
+}
+
+// Articulated part self-reference for ITEM_WUE_29_DRG_CB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WUE_29_DRG_CB, extra_callback_info1) {
+	1: return ITEM_WUE_29_DRG_CB;
+	return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+// DRG "Stuttgarter Vorortwagen" Coach - 3rd / 2nd class (ID 11117, variant_group 7322)
+item (FEAT_TRAINS, ITEM_WUE_29_DRG_CB, 11117)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_29_DRG_CB);
+						variant_group:					7322;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1929,01,01);
+						model_life: 					34;
+						vehicle_life: 					34;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						44 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					52;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_WUE_29_DRG_CB_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_Wue_29;
+			articulated_part				: switch_articulated_ITEM_WUE_29_DRG_CB;
+			purchase						: spriteset_ITEM_WUE_29_DRG_CB_purchase;
+			cost_factor						: 445;
+			running_cost_factor				: switch_running_cost_Wue_29;
+			}
+		}
+
+// Purchase sprite (ITEM_WUE_29_DRG_CC)
+spriteset (spriteset_ITEM_WUE_29_DRG_CC_purchase, "gfx\Wue_29\Wue_29_DRG_C_front_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_WUE_29_DRG_CC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_29\Wue_29_DRG_C_front_1x_32bpp.png", "gfx\Wue_29\Wue_29_DRG_C_front_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WUE_29_DRG_CC
+switch (FEAT_TRAINS, SELF, switch_ITEM_WUE_29_DRG_CC_graphics, position_in_articulated_veh % 8) {
+	0: switch_loadstack_Wue_29_DRG_C_front;
+	1: switch_loadstack_Wue_29_DRG_C_back;
+}
+
+// Articulated part self-reference for ITEM_WUE_29_DRG_CC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WUE_29_DRG_CC, extra_callback_info1) {
+	1: return ITEM_WUE_29_DRG_CC;
+	return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+// DRG "Stuttgarter Vorortwagen" Coach - 3rd / 3rd class (ID 11118, variant_group 7322)
+item (FEAT_TRAINS, ITEM_WUE_29_DRG_CC, 11118)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_29_DRG_CC);
+						variant_group:					7322;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1929,01,01);
+						model_life: 					34;
+						vehicle_life: 					34;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						44 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					52;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_WUE_29_DRG_CC_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_Wue_29;
+			articulated_part				: switch_articulated_ITEM_WUE_29_DRG_CC;
+			purchase						: spriteset_ITEM_WUE_29_DRG_CC_purchase;
+			cost_factor						: 445;
+			running_cost_factor				: switch_running_cost_Wue_29;
+			}
+		}
+
+// Purchase sprite (ITEM_WUE_29_DB_BB)
+spriteset (spriteset_ITEM_WUE_29_DB_BB_purchase, "gfx\Wue_29\Wue_29_DB_B_front_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_WUE_29_DB_BB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_29\Wue_29_DB_B_front_1x_32bpp.png", "gfx\Wue_29\Wue_29_DB_B_front_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WUE_29_DB_BB
+switch (FEAT_TRAINS, SELF, switch_ITEM_WUE_29_DB_BB_graphics, position_in_articulated_veh % 8) {
+	0: switch_loadstack_Wue_29_DB_B_front;
+	1: switch_loadstack_Wue_29_DB_B_back;
+}
+
+// Articulated part self-reference for ITEM_WUE_29_DB_BB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WUE_29_DB_BB, extra_callback_info1) {
+	1: return ITEM_WUE_29_DB_BB;
+	return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+// DB "Stuttgarter Vorortwagen" Coach - 2nd / 2nd class (ID 11119, variant_group 7323)
+item (FEAT_TRAINS, ITEM_WUE_29_DB_BB, 11119)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_29_DB_BB);
+						variant_group:					7323;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					17;
+						vehicle_life: 					34;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						44 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					52;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_WUE_29_DB_BB_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_Wue_29;
+			articulated_part				: switch_articulated_ITEM_WUE_29_DB_BB;
+			purchase						: spriteset_ITEM_WUE_29_DB_BB_purchase;
+			cost_factor						: 445;
+			running_cost_factor				: switch_running_cost_Wue_29;
+			}
+		}
+
+// Purchase sprite (ITEM_WUE_29_DB_BC)
+spriteset (spriteset_ITEM_WUE_29_DB_BC_purchase, "gfx\Wue_29\Wue_29_DB_B_front_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_WUE_29_DB_BC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_29\Wue_29_DB_B_front_1x_32bpp.png", "gfx\Wue_29\Wue_29_DB_B_front_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WUE_29_DB_BC
+switch (FEAT_TRAINS, SELF, switch_ITEM_WUE_29_DB_BC_graphics, position_in_articulated_veh % 8) {
+	0: switch_loadstack_Wue_29_DB_B_front;
+	1: switch_loadstack_Wue_29_DB_C_back;
+}
+
+// Articulated part self-reference for ITEM_WUE_29_DB_BC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WUE_29_DB_BC, extra_callback_info1) {
+	1: return ITEM_WUE_29_DB_BC;
+	return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+// DB "Stuttgarter Vorortwagen" Coach - 2nd / 3rd class (ID 11120, variant_group 7323)
+item (FEAT_TRAINS, ITEM_WUE_29_DB_BC, 11120)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_29_DB_BC);
+						variant_group:					7323;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					17;
+						vehicle_life: 					34;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						44 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					52;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_WUE_29_DB_BC_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_Wue_29;
+			articulated_part				: switch_articulated_ITEM_WUE_29_DB_BC;
+			purchase						: spriteset_ITEM_WUE_29_DB_BC_purchase;
+			cost_factor						: 445;
+			running_cost_factor				: switch_running_cost_Wue_29;
+			}
+		}
+
+// Purchase sprite (ITEM_WUE_29_DB_CB)
+spriteset (spriteset_ITEM_WUE_29_DB_CB_purchase, "gfx\Wue_29\Wue_29_DB_C_front_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_WUE_29_DB_CB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_29\Wue_29_DB_C_front_1x_32bpp.png", "gfx\Wue_29\Wue_29_DB_C_front_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WUE_29_DB_CB
+switch (FEAT_TRAINS, SELF, switch_ITEM_WUE_29_DB_CB_graphics, position_in_articulated_veh % 8) {
+	0: switch_loadstack_Wue_29_DB_C_front;
+	1: switch_loadstack_Wue_29_DB_B_back;
+}
+
+// Articulated part self-reference for ITEM_WUE_29_DB_CB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WUE_29_DB_CB, extra_callback_info1) {
+	1: return ITEM_WUE_29_DB_CB;
+	return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+// DB "Stuttgarter Vorortwagen" Coach - 3rd / 2nd class (ID 11121, variant_group 7323)
+item (FEAT_TRAINS, ITEM_WUE_29_DB_CB, 11121)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_29_DB_CB);
+						variant_group:					7323;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					17;
+						vehicle_life: 					34;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						44 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					52;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_WUE_29_DB_CB_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_Wue_29;
+			articulated_part				: switch_articulated_ITEM_WUE_29_DB_CB;
+			purchase						: spriteset_ITEM_WUE_29_DB_CB_purchase;
+			cost_factor						: 445;
+			running_cost_factor				: switch_running_cost_Wue_29;
+			}
+		}
+
+// Purchase sprite (ITEM_WUE_29_DB_CC)
+spriteset (spriteset_ITEM_WUE_29_DB_CC_purchase, "gfx\Wue_29\Wue_29_DB_C_front_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_WUE_29_DB_CC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_29\Wue_29_DB_C_front_1x_32bpp.png", "gfx\Wue_29\Wue_29_DB_C_front_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WUE_29_DB_CC
+switch (FEAT_TRAINS, SELF, switch_ITEM_WUE_29_DB_CC_graphics, position_in_articulated_veh % 8) {
+	0: switch_loadstack_Wue_29_DB_C_front;
+	1: switch_loadstack_Wue_29_DB_C_back;
+}
+
+// Articulated part self-reference for ITEM_WUE_29_DB_CC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WUE_29_DB_CC, extra_callback_info1) {
+	1: return ITEM_WUE_29_DB_CC;
+	return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+// DB "Stuttgarter Vorortwagen" Coach - 3rd / 3rd class (ID 11122, variant_group 7323)
+item (FEAT_TRAINS, ITEM_WUE_29_DB_CC, 11122)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_29_DB_CC);
+						variant_group:					7323;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					17;
+						vehicle_life: 					34;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						44 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					52;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_WUE_29_DB_CC_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_Wue_29;
+			articulated_part				: switch_articulated_ITEM_WUE_29_DB_CC;
+			purchase						: spriteset_ITEM_WUE_29_DB_CC_purchase;
+			cost_factor						: 445;
+			running_cost_factor				: switch_running_cost_Wue_29;
+			}
+		}
+
+// Purchase sprite (ITEM_WUE_29_RED_BB)
+spriteset (spriteset_ITEM_WUE_29_RED_BB_purchase, "gfx\Wue_29\Wue_29_Red_B_front_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_WUE_29_RED_BB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_29\Wue_29_Red_B_front_1x_32bpp.png", "gfx\Wue_29\Wue_29_Red_B_front_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WUE_29_RED_BB
+switch (FEAT_TRAINS, SELF, switch_ITEM_WUE_29_RED_BB_graphics, position_in_articulated_veh % 8) {
+	0: switch_loadstack_Wue_29_Red_B_front;
+	1: switch_loadstack_Wue_29_Red_B_back;
+}
+
+// Articulated part self-reference for ITEM_WUE_29_RED_BB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WUE_29_RED_BB, extra_callback_info1) {
+	1: return ITEM_WUE_29_RED_BB;
+	return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+// DB "Stuttgarter Vorortwagen" Coach Red livery - 2nd / 2nd class (ID 11123, variant_group 7324)
+item (FEAT_TRAINS, ITEM_WUE_29_RED_BB, 11123)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_29_RED_BB);
+						variant_group:					7324;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					17;
+						vehicle_life: 					34;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						44 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					52;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_WUE_29_RED_BB_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_Wue_29;
+			articulated_part				: switch_articulated_ITEM_WUE_29_RED_BB;
+			purchase						: spriteset_ITEM_WUE_29_RED_BB_purchase;
+			cost_factor						: 445;
+			running_cost_factor				: switch_running_cost_Wue_29;
+			}
+		}
+
+// Purchase sprite (ITEM_WUE_29_RED_BC)
+spriteset (spriteset_ITEM_WUE_29_RED_BC_purchase, "gfx\Wue_29\Wue_29_Red_B_front_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_WUE_29_RED_BC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_29\Wue_29_Red_B_front_1x_32bpp.png", "gfx\Wue_29\Wue_29_Red_B_front_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WUE_29_RED_BC
+switch (FEAT_TRAINS, SELF, switch_ITEM_WUE_29_RED_BC_graphics, position_in_articulated_veh % 8) {
+	0: switch_loadstack_Wue_29_Red_B_front;
+	1: switch_loadstack_Wue_29_Red_C_back;
+}
+
+// Articulated part self-reference for ITEM_WUE_29_RED_BC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WUE_29_RED_BC, extra_callback_info1) {
+	1: return ITEM_WUE_29_RED_BC;
+	return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+// DB "Stuttgarter Vorortwagen" Coach Red livery - 2nd / 3rd class (ID 11124, variant_group 7324)
+item (FEAT_TRAINS, ITEM_WUE_29_RED_BC, 11124)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_29_RED_BC);
+						variant_group:					7324;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					17;
+						vehicle_life: 					34;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						44 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					52;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_WUE_29_RED_BC_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_Wue_29;
+			articulated_part				: switch_articulated_ITEM_WUE_29_RED_BC;
+			purchase						: spriteset_ITEM_WUE_29_RED_BC_purchase;
+			cost_factor						: 445;
+			running_cost_factor				: switch_running_cost_Wue_29;
+			}
+		}
+
+// Purchase sprite (ITEM_WUE_29_RED_CB)
+spriteset (spriteset_ITEM_WUE_29_RED_CB_purchase, "gfx\Wue_29\Wue_29_Red_C_front_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_WUE_29_RED_CB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_29\Wue_29_Red_C_front_1x_32bpp.png", "gfx\Wue_29\Wue_29_Red_C_front_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WUE_29_RED_CB
+switch (FEAT_TRAINS, SELF, switch_ITEM_WUE_29_RED_CB_graphics, position_in_articulated_veh % 8) {
+	0: switch_loadstack_Wue_29_Red_C_front;
+	1: switch_loadstack_Wue_29_Red_B_back;
+}
+
+// Articulated part self-reference for ITEM_WUE_29_RED_CB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WUE_29_RED_CB, extra_callback_info1) {
+	1: return ITEM_WUE_29_RED_CB;
+	return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+// DB "Stuttgarter Vorortwagen" Coach Red livery - 3rd / 2nd class (ID 11125, variant_group 7324)
+item (FEAT_TRAINS, ITEM_WUE_29_RED_CB, 11125)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_29_RED_CB);
+						variant_group:					7324;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					17;
+						vehicle_life: 					34;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						44 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					52;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_WUE_29_RED_CB_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_Wue_29;
+			articulated_part				: switch_articulated_ITEM_WUE_29_RED_CB;
+			purchase						: spriteset_ITEM_WUE_29_RED_CB_purchase;
+			cost_factor						: 445;
+			running_cost_factor				: switch_running_cost_Wue_29;
+			}
+		}
+
+// Purchase sprite (ITEM_WUE_29_RED_CC)
+spriteset (spriteset_ITEM_WUE_29_RED_CC_purchase, "gfx\Wue_29\Wue_29_Red_C_front_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_ITEM_WUE_29_RED_CC_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\Wue_29\Wue_29_Red_C_front_1x_32bpp.png", "gfx\Wue_29\Wue_29_Red_C_front_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WUE_29_RED_CC
+switch (FEAT_TRAINS, SELF, switch_ITEM_WUE_29_RED_CC_graphics, position_in_articulated_veh % 8) {
+	0: switch_loadstack_Wue_29_Red_C_front;
+	1: switch_loadstack_Wue_29_Red_C_back;
+}
+
+// Articulated part self-reference for ITEM_WUE_29_RED_CC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WUE_29_RED_CC, extra_callback_info1) {
+	1: return ITEM_WUE_29_RED_CC;
+	return CB_RESULT_NO_MORE_ARTICULATED_PARTS;
+}
+
+// DB "Stuttgarter Vorortwagen" Coach Red livery - 3rd / 3rd class (ID 11126, variant_group 7324)
+item (FEAT_TRAINS, ITEM_WUE_29_RED_CC, 11126)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WUE_29_RED_CC);
+						variant_group:					7324;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					17;
+						vehicle_life: 					34;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);						
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						44 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					52;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics{
+			default							: switch_ITEM_WUE_29_RED_CC_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_Wue_29;
+			articulated_part				: switch_articulated_ITEM_WUE_29_RED_CC;
+			purchase						: spriteset_ITEM_WUE_29_RED_CC_purchase;
+			cost_factor						: 445;
+			running_cost_factor				: switch_running_cost_Wue_29;
+			}
+		}

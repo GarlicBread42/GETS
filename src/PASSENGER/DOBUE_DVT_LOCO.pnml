@@ -109,7 +109,7 @@ item (FEAT_TRAINS , ITEM_DOBUE_DVT_LOCO, 5000)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							90 km/h;
+						speed: (wagon_speed_limits ? 90 : 999) km/h;
 						refit_cost: 					0;
 						misc_flags:						bitmask(TRAIN_FLAG_MU);
 						track_type: 					RAIL;	
@@ -158,7 +158,7 @@ item (FEAT_TRAINS , ITEM_DOBUE_DVT_LOCO_RED, 5001)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							90 km/h;
+						speed: (wagon_speed_limits ? 90 : 999) km/h;
 						refit_cost: 					0;
 						misc_flags:						bitmask(TRAIN_FLAG_MU);
 						track_type: 					RAIL;	
@@ -183,3 +183,10 @@ item (FEAT_TRAINS , ITEM_DOBUE_DVT_LOCO_RED, 5001)
 			running_cost_factor			: switch_running_cost_Dobue_DVT_LOCO;							
 			}
 	}
+
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5000, 5000);
+    disable_item(FEAT_TRAINS, 5001, 5001);
+}

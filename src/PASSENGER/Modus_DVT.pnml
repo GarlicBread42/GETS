@@ -71,7 +71,7 @@ item (FEAT_TRAINS , ITEM_MODUS_DVT, 7946)
 			{
 			//common properties
 						name: 							string(STR_NAME_MODUS_DVT);
-						extra_flags:					bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW);
+						extra_flags: bitmask(VEHICLE_FLAG_SYNC_VARIANT_EXCLUSIVE_PREVIEW, 4);
 						climates_available: 			ALL_CLIMATES;
 						introduction_date: 				date(1998,01,01);
 						model_life: 					60;

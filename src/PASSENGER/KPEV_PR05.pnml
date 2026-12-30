@@ -1554,3 +1554,1847 @@ item (FEAT_TRAINS , ITEM_KPEV_PR05_DB, 7228)
 
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11036-11062) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (PR05_AB_BH_KPEV)
+spriteset (spriteset_spriteset_PR05_AB_BH_KPEV_purchase, "gfx\KPEV_PR05\PR05_AB_BH_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_AB_BH_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_AB_BH_KPEV_1x_32bpp.png", "gfx\KPEV_PR05\PR05_AB_BH_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_KPEV_AB_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_KPEV_AB_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_AB_BH_KPEV;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_KPEV_AB_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_KPEV_AB_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_KPEV_AB_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// KPEV 4-axle Compartment Coach - 1st/2nd class (AB) (ID 11036, variant_group 7224)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_KPEV_AB_BH, 11036)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_KPEV_AB_BH);
+						variant_group:					7224;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1900,01,01);
+						model_life: 					60;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_KPEV_AB_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_KPEV_AB_BH;
+			purchase						: spriteset_spriteset_PR05_AB_BH_KPEV_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_ABC_BH_KPEV)
+spriteset (spriteset_spriteset_PR05_ABC_BH_KPEV_purchase, "gfx\KPEV_PR05\PR05_ABC_BH_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_ABC_BH_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_ABC_BH_KPEV_1x_32bpp.png", "gfx\KPEV_PR05\PR05_ABC_BH_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_KPEV_ABC_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_KPEV_ABC_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_ABC_BH_KPEV;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_KPEV_ABC_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_KPEV_ABC_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_KPEV_ABC_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// KPEV 4-axle Compartment Coach - 1st/2nd/3rd class (ABC) (ID 11037, variant_group 7224)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_KPEV_ABC_BH, 11037)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_KPEV_ABC_BH);
+						variant_group:					7224;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1900,01,01);
+						model_life: 					60;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_KPEV_ABC_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_KPEV_ABC_BH;
+			purchase						: spriteset_spriteset_PR05_ABC_BH_KPEV_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C_BH_KPEV)
+spriteset (spriteset_spriteset_PR05_C_BH_KPEV_purchase, "gfx\KPEV_PR05\PR05_C_BH_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C_BH_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C_BH_KPEV_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C_BH_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_KPEV_C_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_KPEV_C_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C_BH_KPEV;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_KPEV_C_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_KPEV_C_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_KPEV_C_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// KPEV 4-axle Compartment Coach - 3rd class (C) (ID 11038, variant_group 7224)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_KPEV_C_BH, 11038)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_KPEV_C_BH);
+						variant_group:					7224;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1900,01,01);
+						model_life: 					60;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_KPEV_C_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_KPEV_C_BH;
+			purchase						: spriteset_spriteset_PR05_C_BH_KPEV_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_BC_BH_DRG)
+spriteset (spriteset_spriteset_PR05_BC_BH_DRG_purchase, "gfx\KPEV_PR05\PR05_BC_BH_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_BC_BH_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_BC_BH_DRG_1x_32bpp.png", "gfx\KPEV_PR05\PR05_BC_BH_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_DRG_BC_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_DRG_BC_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_BC_BH_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_DRG_BC_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_DRG_BC_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_DRG_BC_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach - 2nd/3rd class (BC) w/ brakeman's cab (ID 11039, variant_group 7225)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_DRG_BC_BH, 11039)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_DRG_BC_BH);
+						variant_group:					7225;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_DRG_BC_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_DRG_BC_BH;
+			purchase						: spriteset_spriteset_PR05_BC_BH_DRG_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C_BH_DRG)
+spriteset (spriteset_spriteset_PR05_C_BH_DRG_purchase, "gfx\KPEV_PR05\PR05_C_BH_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C_BH_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C_BH_DRG_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C_BH_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_DRG_C1_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_DRG_C1_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C_BH_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_DRG_C1_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_DRG_C1_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_DRG_C1_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach - 3rd class (C var. 1) w/ brakeman's cab (ID 11040, variant_group 7225)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_DRG_C1_BH, 11040)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_DRG_C1_BH);
+						variant_group:					7225;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_DRG_C1_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_DRG_C1_BH;
+			purchase						: spriteset_spriteset_PR05_C_BH_DRG_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C2_BH_DRG)
+spriteset (spriteset_spriteset_PR05_C2_BH_DRG_purchase, "gfx\KPEV_PR05\PR05_C2_BH_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C2_BH_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C2_BH_DRG_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C2_BH_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_DRG_C2_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_DRG_C2_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C2_BH_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_DRG_C2_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_DRG_C2_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_DRG_C2_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach - 3rd class (C var. 2) w/ brakeman's cab (ID 11041, variant_group 7225)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_DRG_C2_BH, 11041)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_DRG_C2_BH);
+						variant_group:					7225;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_DRG_C2_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_DRG_C2_BH;
+			purchase						: spriteset_spriteset_PR05_C2_BH_DRG_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_BC_OBH_DRG)
+spriteset (spriteset_spriteset_PR05_BC_OBH_DRG_purchase, "gfx\KPEV_PR05\PR05_BC_OBH_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_BC_OBH_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_BC_OBH_DRG_1x_32bpp.png", "gfx\KPEV_PR05\PR05_BC_OBH_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_DRG_BC_OBH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_DRG_BC_OBH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_BC_OBH_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_DRG_BC_OBH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_DRG_BC_OBH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_DRG_BC_OBH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach - 2nd/3rd class (BC) w/o brakeman's cab (ID 11042, variant_group 7225)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_DRG_BC_OBH, 11042)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_DRG_BC_OBH);
+						variant_group:					7225;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_DRG_BC_OBH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_DRG_BC_OBH;
+			purchase						: spriteset_spriteset_PR05_BC_OBH_DRG_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C_OBH_DRG)
+spriteset (spriteset_spriteset_PR05_C_OBH_DRG_purchase, "gfx\KPEV_PR05\PR05_C_OBH_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C_OBH_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C_OBH_DRG_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C_OBH_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_DRG_C1_OBH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_DRG_C1_OBH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C_OBH_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_DRG_C1_OBH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_DRG_C1_OBH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_DRG_C1_OBH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach - 3rd class (C var. 1) w/o brakeman's cab (ID 11043, variant_group 7225)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_DRG_C1_OBH, 11043)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_DRG_C1_OBH);
+						variant_group:					7225;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_DRG_C1_OBH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_DRG_C1_OBH;
+			purchase						: spriteset_spriteset_PR05_C_OBH_DRG_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C2_OBH_DRG)
+spriteset (spriteset_spriteset_PR05_C2_OBH_DRG_purchase, "gfx\KPEV_PR05\PR05_C2_OBH_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C2_OBH_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C2_OBH_DRG_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C2_OBH_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_DRG_C2_OBH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_DRG_C2_OBH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C2_OBH_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_DRG_C2_OBH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_DRG_C2_OBH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_DRG_C2_OBH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach - 3rd class (C var. 2) w/o brakeman's cab (ID 11044, variant_group 7225)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_DRG_C2_OBH, 11044)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_DRG_C2_OBH);
+						variant_group:					7225;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_DRG_C2_OBH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_DRG_C2_OBH;
+			purchase						: spriteset_spriteset_PR05_C2_OBH_DRG_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_BC_BH_RSV1)
+spriteset (spriteset_spriteset_PR05_BC_BH_RSV1_purchase, "gfx\KPEV_PR05\PR05_BC_BH_RSV1_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_BC_BH_RSV1_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_BC_BH_RSV1_1x_32bpp.png", "gfx\KPEV_PR05\PR05_BC_BH_RSV1_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_RSV1_BC_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_RSV1_BC_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_BC_BH_RSV1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_RSV1_BC_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_RSV1_BC_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_RSV1_BC_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach early "Ruhrschnellverkehr" livery - 2nd/3rd class (BC) w/ brakeman's cab (ID 11045, variant_group 7226)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_RSV1_BC_BH, 11045)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_RSV1_BC_BH);
+						variant_group:					7226;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1932,01,01);
+						model_life: 					28;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_RSV1_BC_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_RSV1_BC_BH;
+			purchase						: spriteset_spriteset_PR05_BC_BH_RSV1_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C_BH_RSV1)
+spriteset (spriteset_spriteset_PR05_C_BH_RSV1_purchase, "gfx\KPEV_PR05\PR05_C_BH_RSV1_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C_BH_RSV1_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C_BH_RSV1_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C_BH_RSV1_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_RSV1_C1_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_RSV1_C1_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C_BH_RSV1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_RSV1_C1_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_RSV1_C1_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_RSV1_C1_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach early "Ruhrschnellverkehr" livery - 3rd class (C var. 1) w/ brakeman's cab (ID 11046, variant_group 7226)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_RSV1_C1_BH, 11046)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_RSV1_C1_BH);
+						variant_group:					7226;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1932,01,01);
+						model_life: 					28;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_RSV1_C1_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_RSV1_C1_BH;
+			purchase						: spriteset_spriteset_PR05_C_BH_RSV1_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C2_BH_RSV1)
+spriteset (spriteset_spriteset_PR05_C2_BH_RSV1_purchase, "gfx\KPEV_PR05\PR05_C2_BH_RSV1_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C2_BH_RSV1_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C2_BH_RSV1_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C2_BH_RSV1_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_RSV1_C2_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_RSV1_C2_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C2_BH_RSV1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_RSV1_C2_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_RSV1_C2_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_RSV1_C2_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach early "Ruhrschnellverkehr" livery - 3rd class (C var. 2) w/ brakeman's cab (ID 11047, variant_group 7226)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_RSV1_C2_BH, 11047)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_RSV1_C2_BH);
+						variant_group:					7226;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1932,01,01);
+						model_life: 					28;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_RSV1_C2_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_RSV1_C2_BH;
+			purchase						: spriteset_spriteset_PR05_C2_BH_RSV1_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_BC_OBH_RSV1)
+spriteset (spriteset_spriteset_PR05_BC_OBH_RSV1_purchase, "gfx\KPEV_PR05\PR05_BC_OBH_RSV1_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_BC_OBH_RSV1_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_BC_OBH_RSV1_1x_32bpp.png", "gfx\KPEV_PR05\PR05_BC_OBH_RSV1_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_RSV1_BC_OBH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_RSV1_BC_OBH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_BC_OBH_RSV1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_RSV1_BC_OBH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_RSV1_BC_OBH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_RSV1_BC_OBH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach early "Ruhrschnellverkehr" livery - 2nd/3rd class (BC) w/o brakeman's cab (ID 11048, variant_group 7226)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_RSV1_BC_OBH, 11048)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_RSV1_BC_OBH);
+						variant_group:					7226;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1932,01,01);
+						model_life: 					28;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_RSV1_BC_OBH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_RSV1_BC_OBH;
+			purchase						: spriteset_spriteset_PR05_BC_OBH_RSV1_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C_OBH_RSV1)
+spriteset (spriteset_spriteset_PR05_C_OBH_RSV1_purchase, "gfx\KPEV_PR05\PR05_C_OBH_RSV1_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C_OBH_RSV1_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C_OBH_RSV1_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C_OBH_RSV1_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_RSV1_C1_OBH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_RSV1_C1_OBH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C_OBH_RSV1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_RSV1_C1_OBH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_RSV1_C1_OBH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_RSV1_C1_OBH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach early "Ruhrschnellverkehr" livery - 3rd class (C var. 1) w/o brakeman's cab (ID 11049, variant_group 7226)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_RSV1_C1_OBH, 11049)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_RSV1_C1_OBH);
+						variant_group:					7226;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1932,01,01);
+						model_life: 					28;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_RSV1_C1_OBH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_RSV1_C1_OBH;
+			purchase						: spriteset_spriteset_PR05_C_OBH_RSV1_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C2_OBH_RSV1)
+spriteset (spriteset_spriteset_PR05_C2_OBH_RSV1_purchase, "gfx\KPEV_PR05\PR05_C2_OBH_RSV1_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C2_OBH_RSV1_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C2_OBH_RSV1_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C2_OBH_RSV1_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_RSV1_C2_OBH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_RSV1_C2_OBH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C2_OBH_RSV1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_RSV1_C2_OBH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_RSV1_C2_OBH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_RSV1_C2_OBH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach early "Ruhrschnellverkehr" livery - 3rd class (C var. 2) w/o brakeman's cab (ID 11050, variant_group 7226)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_RSV1_C2_OBH, 11050)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_RSV1_C2_OBH);
+						variant_group:					7226;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1932,01,01);
+						model_life: 					28;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_RSV1_C2_OBH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_RSV1_C2_OBH;
+			purchase						: spriteset_spriteset_PR05_C2_OBH_RSV1_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_BC_BH_RSV2)
+spriteset (spriteset_spriteset_PR05_BC_BH_RSV2_purchase, "gfx\KPEV_PR05\PR05_BC_BH_RSV2_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_BC_BH_RSV2_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_BC_BH_RSV2_1x_32bpp.png", "gfx\KPEV_PR05\PR05_BC_BH_RSV2_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_RSV2_BC_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_RSV2_BC_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_BC_BH_RSV2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_RSV2_BC_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_RSV2_BC_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_RSV2_BC_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach late "Ruhrschnellverkehr" livery - 2nd/3rd class (BC) w/ brakeman's cab (ID 11051, variant_group 7227)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_RSV2_BC_BH, 11051)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_RSV2_BC_BH);
+						variant_group:					7227;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1936,01,01);
+						model_life: 					24;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_RSV2_BC_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_RSV2_BC_BH;
+			purchase						: spriteset_spriteset_PR05_BC_BH_RSV2_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C_BH_RSV2)
+spriteset (spriteset_spriteset_PR05_C_BH_RSV2_purchase, "gfx\KPEV_PR05\PR05_C_BH_RSV2_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C_BH_RSV2_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C_BH_RSV2_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C_BH_RSV2_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_RSV2_C1_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_RSV2_C1_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C_BH_RSV2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_RSV2_C1_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_RSV2_C1_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_RSV2_C1_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach late "Ruhrschnellverkehr" livery - 3rd class (C var. 1) w/ brakeman's cab (ID 11052, variant_group 7227)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_RSV2_C1_BH, 11052)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_RSV2_C1_BH);
+						variant_group:					7227;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1936,01,01);
+						model_life: 					24;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_RSV2_C1_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_RSV2_C1_BH;
+			purchase						: spriteset_spriteset_PR05_C_BH_RSV2_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C2_BH_RSV2)
+spriteset (spriteset_spriteset_PR05_C2_BH_RSV2_purchase, "gfx\KPEV_PR05\PR05_C2_BH_RSV2_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C2_BH_RSV2_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C2_BH_RSV2_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C2_BH_RSV2_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_RSV2_C2_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_RSV2_C2_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C2_BH_RSV2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_RSV2_C2_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_RSV2_C2_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_RSV2_C2_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach late "Ruhrschnellverkehr" livery - 3rd class (C var. 2) w/ brakeman's cab (ID 11053, variant_group 7227)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_RSV2_C2_BH, 11053)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_RSV2_C2_BH);
+						variant_group:					7227;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1936,01,01);
+						model_life: 					24;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_RSV2_C2_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_RSV2_C2_BH;
+			purchase						: spriteset_spriteset_PR05_C2_BH_RSV2_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_BC_OBH_RSV2)
+spriteset (spriteset_spriteset_PR05_BC_OBH_RSV2_purchase, "gfx\KPEV_PR05\PR05_BC_OBH_RSV2_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_BC_OBH_RSV2_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_BC_OBH_RSV2_1x_32bpp.png", "gfx\KPEV_PR05\PR05_BC_OBH_RSV2_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_RSV2_BC_OBH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_RSV2_BC_OBH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_BC_OBH_RSV2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_RSV2_BC_OBH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_RSV2_BC_OBH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_RSV2_BC_OBH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach late "Ruhrschnellverkehr" livery - 2nd/3rd class (BC) w/o brakeman's cab (ID 11054, variant_group 7227)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_RSV2_BC_OBH, 11054)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_RSV2_BC_OBH);
+						variant_group:					7227;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1936,01,01);
+						model_life: 					24;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_RSV2_BC_OBH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_RSV2_BC_OBH;
+			purchase						: spriteset_spriteset_PR05_BC_OBH_RSV2_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C_OBH_RSV2)
+spriteset (spriteset_spriteset_PR05_C_OBH_RSV2_purchase, "gfx\KPEV_PR05\PR05_C_OBH_RSV2_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C_OBH_RSV2_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C_OBH_RSV2_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C_OBH_RSV2_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_RSV2_C1_OBH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_RSV2_C1_OBH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C_OBH_RSV2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_RSV2_C1_OBH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_RSV2_C1_OBH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_RSV2_C1_OBH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach late "Ruhrschnellverkehr" livery - 3rd class (C var. 1) w/o brakeman's cab (ID 11055, variant_group 7227)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_RSV2_C1_OBH, 11055)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_RSV2_C1_OBH);
+						variant_group:					7227;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1936,01,01);
+						model_life: 					24;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_RSV2_C1_OBH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_RSV2_C1_OBH;
+			purchase						: spriteset_spriteset_PR05_C_OBH_RSV2_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C2_OBH_RSV2)
+spriteset (spriteset_spriteset_PR05_C2_OBH_RSV2_purchase, "gfx\KPEV_PR05\PR05_C2_OBH_RSV2_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C2_OBH_RSV2_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C2_OBH_RSV2_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C2_OBH_RSV2_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_RSV2_C2_OBH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_RSV2_C2_OBH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C2_OBH_RSV2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_RSV2_C2_OBH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_RSV2_C2_OBH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_RSV2_C2_OBH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Compartment Coach late "Ruhrschnellverkehr" livery - 3rd class (C var. 2) w/o brakeman's cab (ID 11056, variant_group 7227)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_RSV2_C2_OBH, 11056)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_RSV2_C2_OBH);
+						variant_group:					7227;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1936,01,01);
+						model_life: 					24;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_RSV2_C2_OBH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_RSV2_C2_OBH;
+			purchase						: spriteset_spriteset_PR05_C2_OBH_RSV2_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_BC_BH_DB)
+spriteset (spriteset_spriteset_PR05_BC_BH_DB_purchase, "gfx\KPEV_PR05\PR05_BC_BH_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_BC_BH_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_BC_BH_DB_1x_32bpp.png", "gfx\KPEV_PR05\PR05_BC_BH_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_DB_BC_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_DB_BC_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_BC_BH_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_DB_BC_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_DB_BC_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_DB_BC_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 4-axle Compartment Coach - 2nd/3rd class (BC) w/ brakeman's cab (ID 11057, variant_group 7228)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_DB_BC_BH, 11057)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_DB_BC_BH);
+						variant_group:					7228;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					14;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_DB_BC_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_DB_BC_BH;
+			purchase						: spriteset_spriteset_PR05_BC_BH_DB_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C_BH_DB)
+spriteset (spriteset_spriteset_PR05_C_BH_DB_purchase, "gfx\KPEV_PR05\PR05_C_BH_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C_BH_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C_BH_DB_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C_BH_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_DB_C1_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_DB_C1_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C_BH_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_DB_C1_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_DB_C1_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_DB_C1_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 4-axle Compartment Coach - 3rd class (C var. 1) w/ brakeman's cab (ID 11058, variant_group 7228)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_DB_C1_BH, 11058)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_DB_C1_BH);
+						variant_group:					7228;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					14;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_DB_C1_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_DB_C1_BH;
+			purchase						: spriteset_spriteset_PR05_C_BH_DB_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C2_BH_DB)
+spriteset (spriteset_spriteset_PR05_C2_BH_DB_purchase, "gfx\KPEV_PR05\PR05_C2_BH_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C2_BH_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C2_BH_DB_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C2_BH_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_DB_C2_BH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_DB_C2_BH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C2_BH_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_DB_C2_BH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_DB_C2_BH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_DB_C2_BH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 4-axle Compartment Coach - 3rd class (C var. 2) w/ brakeman's cab (ID 11059, variant_group 7228)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_DB_C2_BH, 11059)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_DB_C2_BH);
+						variant_group:					7228;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					14;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_DB_C2_BH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_DB_C2_BH;
+			purchase						: spriteset_spriteset_PR05_C2_BH_DB_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_BC_OBH_DB)
+spriteset (spriteset_spriteset_PR05_BC_OBH_DB_purchase, "gfx\KPEV_PR05\PR05_BC_OBH_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_BC_OBH_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_BC_OBH_DB_1x_32bpp.png", "gfx\KPEV_PR05\PR05_BC_OBH_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_DB_BC_OBH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_DB_BC_OBH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_BC_OBH_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_DB_BC_OBH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_DB_BC_OBH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_DB_BC_OBH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 4-axle Compartment Coach - 2nd/3rd class (BC) w/o brakeman's cab (ID 11060, variant_group 7228)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_DB_BC_OBH, 11060)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_DB_BC_OBH);
+						variant_group:					7228;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					14;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_DB_BC_OBH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_DB_BC_OBH;
+			purchase						: spriteset_spriteset_PR05_BC_OBH_DB_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C_OBH_DB)
+spriteset (spriteset_spriteset_PR05_C_OBH_DB_purchase, "gfx\KPEV_PR05\PR05_C_OBH_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C_OBH_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C_OBH_DB_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C_OBH_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_DB_C1_OBH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_DB_C1_OBH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C_OBH_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_DB_C1_OBH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_DB_C1_OBH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_DB_C1_OBH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 4-axle Compartment Coach - 3rd class (C var. 1) w/o brakeman's cab (ID 11061, variant_group 7228)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_DB_C1_OBH, 11061)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_DB_C1_OBH);
+						variant_group:					7228;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					14;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_DB_C1_OBH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_DB_C1_OBH;
+			purchase						: spriteset_spriteset_PR05_C_OBH_DB_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}
+
+// Purchase sprite (PR05_C2_OBH_DB)
+spriteset (spriteset_spriteset_PR05_C2_OBH_DB_purchase, "gfx\KPEV_PR05\PR05_C2_OBH_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PR05_C2_OBH_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\KPEV_PR05\PR05_C2_OBH_DB_1x_32bpp.png", "gfx\KPEV_PR05\PR05_C2_OBH_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KPEV_PR05_DB_C2_OBH
+switch(FEAT_TRAINS, SELF, switch_ITEM_KPEV_PR05_DB_C2_OBH_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PR05_C2_OBH_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KPEV_PR05_DB_C2_OBH
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KPEV_PR05_DB_C2_OBH, extra_callback_info1) {
+							1 .. 2: return ITEM_KPEV_PR05_DB_C2_OBH;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 4-axle Compartment Coach - 3rd class (C var. 2) w/o brakeman's cab (ID 11062, variant_group 7228)
+item (FEAT_TRAINS, ITEM_KPEV_PR05_DB_C2_OBH, 11062)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KPEV_PR05_DB_C2_OBH);
+						variant_group:					7228;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					14;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							90 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						28 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					25;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KPEV_PR05_DB_C2_OBH_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_KPEV_PR05;
+			articulated_part				: switch_articulated_ITEM_KPEV_PR05_DB_C2_OBH;
+			purchase						: spriteset_spriteset_PR05_C2_OBH_DB_purchase;
+			cost_factor						: 320;
+			running_cost_factor				: switch_running_cost_KPEV_PR05;
+
+			 }
+		}

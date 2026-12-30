@@ -1382,3 +1382,1529 @@ item (FEAT_TRAINS , ITEM_N_WAGEN_ALEX, 7388)
 			running_cost_factor				: switch_running_cost_N_Wagen;					
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11139-11160) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (N_Wagen_schwarz_B)
+spriteset (spriteset_spriteset_N_Wagen_schwarz_B_purchase, "gfx\N_WAGEN/N_Wagen_schwarz_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_schwarz_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_schwarz_B_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_schwarz_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_SCHWARZ_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_SCHWARZ_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_schwarz_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_SCHWARZ_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_SCHWARZ_B, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_SCHWARZ_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen w/ black frame - 2nd class (ID 11139, variant_group 7377)
+item (FEAT_TRAINS, ITEM_N_WAGEN_SCHWARZ_B, 11139)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_SCHWARZ_B);
+						variant_group:					7377;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1959,01,01);
+						model_life: 					60;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_SCHWARZ_B_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_SCHWARZ_B;
+			purchase						: spriteset_spriteset_N_Wagen_schwarz_B_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_schwarz_AB)
+spriteset (spriteset_spriteset_N_Wagen_schwarz_AB_purchase, "gfx\N_WAGEN/N_Wagen_schwarz_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_schwarz_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_schwarz_AB_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_schwarz_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_SCHWARZ_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_SCHWARZ_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_schwarz_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_SCHWARZ_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_SCHWARZ_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_SCHWARZ_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen w/ black frame - 1st/2nd class (ID 11140, variant_group 7377)
+item (FEAT_TRAINS, ITEM_N_WAGEN_SCHWARZ_AB, 11140)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_SCHWARZ_AB);
+						variant_group:					7377;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1959,01,01);
+						model_life: 					60;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_SCHWARZ_AB_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_SCHWARZ_AB;
+			purchase						: spriteset_spriteset_N_Wagen_schwarz_AB_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_ozeanblau_B)
+spriteset (spriteset_spriteset_N_Wagen_ozeanblau_B_purchase, "gfx\N_WAGEN/N_Wagen_ozeanblau_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_ozeanblau_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_ozeanblau_B_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_ozeanblau_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_OZEANBLAU_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_OZEANBLAU_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_ozeanblau_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_OZEANBLAU_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_OZEANBLAU_B, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_OZEANBLAU_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen w/ oceanblue frame - 2nd class (ID 11141, variant_group 7378)
+item (FEAT_TRAINS, ITEM_N_WAGEN_OZEANBLAU_B, 11141)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_OZEANBLAU_B);
+						variant_group:					7378;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1975,01,01);
+						model_life: 					45;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_OZEANBLAU_B_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_OZEANBLAU_B;
+			purchase						: spriteset_spriteset_N_Wagen_ozeanblau_B_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_ozeanblau_AB)
+spriteset (spriteset_spriteset_N_Wagen_ozeanblau_AB_purchase, "gfx\N_WAGEN/N_Wagen_ozeanblau_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_ozeanblau_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_ozeanblau_AB_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_ozeanblau_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_OZEANBLAU_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_OZEANBLAU_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_ozeanblau_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_OZEANBLAU_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_OZEANBLAU_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_OZEANBLAU_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen w/ oceanblue frame - 1st/2nd class (ID 11142, variant_group 7378)
+item (FEAT_TRAINS, ITEM_N_WAGEN_OZEANBLAU_AB, 11142)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_OZEANBLAU_AB);
+						variant_group:					7378;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1975,01,01);
+						model_life: 					45;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_OZEANBLAU_AB_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_OZEANBLAU_AB;
+			purchase						: spriteset_spriteset_N_Wagen_ozeanblau_AB_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_Mint_Kaffeekuech)
+spriteset (spriteset_spriteset_N_Wagen_Mint_Kaffeekuech_purchase, "gfx\N_WAGEN/N_Wagen_Mint_Kaffeekuech_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_Mint_Kaffeekuech_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_Mint_Kaffeekuech_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_Mint_Kaffeekuech_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_MINT_CAFE
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_MINT_CAFE_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_Mint_Kaffeekuech;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_MINT_CAFE
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_MINT_CAFE, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_MINT_CAFE;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen mint livery - Café (Kaffeeküche) (ID 11143, variant_group 7379)
+item (FEAT_TRAINS, ITEM_N_WAGEN_MINT_CAFE, 11143)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_MINT_CAFE);
+						variant_group:					7379;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1988,01,01);
+						model_life: 					32;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_MINT_CAFE_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_MINT_CAFE;
+			purchase						: spriteset_spriteset_N_Wagen_Mint_Kaffeekuech_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_Mint_B)
+spriteset (spriteset_spriteset_N_Wagen_Mint_B_purchase, "gfx\N_WAGEN/N_Wagen_Mint_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_Mint_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_Mint_B_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_Mint_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_MINT_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_MINT_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_Mint_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_MINT_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_MINT_B, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_MINT_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen mint livery - 2nd class (ID 11144, variant_group 7379)
+item (FEAT_TRAINS, ITEM_N_WAGEN_MINT_B, 11144)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_MINT_B);
+						variant_group:					7379;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1988,01,01);
+						model_life: 					32;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_MINT_B_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_MINT_B;
+			purchase						: spriteset_spriteset_N_Wagen_Mint_B_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_Mint_AB)
+spriteset (spriteset_spriteset_N_Wagen_Mint_AB_purchase, "gfx\N_WAGEN/N_Wagen_Mint_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_Mint_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_Mint_AB_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_Mint_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_MINT_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_MINT_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_Mint_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_MINT_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_MINT_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_MINT_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen mint livery - 1st/2nd class (ID 11145, variant_group 7379)
+item (FEAT_TRAINS, ITEM_N_WAGEN_MINT_AB, 11145)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_MINT_AB);
+						variant_group:					7379;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1988,01,01);
+						model_life: 					32;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_MINT_AB_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_MINT_AB;
+			purchase						: spriteset_spriteset_N_Wagen_Mint_AB_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_verkehrsrot_B)
+spriteset (spriteset_spriteset_N_Wagen_verkehrsrot_B_purchase, "gfx\N_WAGEN/N_Wagen_verkehrsrot_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_verkehrsrot_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_verkehrsrot_B_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_verkehrsrot_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_VERKEHRSROT_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_VERKEHRSROT_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_verkehrsrot_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_VERKEHRSROT_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_VERKEHRSROT_B, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_VERKEHRSROT_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen traffic red livery - 2nd class (ID 11146, variant_group 7380)
+item (FEAT_TRAINS, ITEM_N_WAGEN_VERKEHRSROT_B, 11146)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_VERKEHRSROT_B);
+						variant_group:					7380;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					25;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_VERKEHRSROT_B_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_VERKEHRSROT_B;
+			purchase						: spriteset_spriteset_N_Wagen_verkehrsrot_B_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_verkehrsrot_AB)
+spriteset (spriteset_spriteset_N_Wagen_verkehrsrot_AB_purchase, "gfx\N_WAGEN/N_Wagen_verkehrsrot_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_verkehrsrot_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_verkehrsrot_AB_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_verkehrsrot_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_VERKEHRSROT_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_VERKEHRSROT_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_verkehrsrot_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_VERKEHRSROT_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_VERKEHRSROT_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_VERKEHRSROT_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen traffic red livery - 1st/2nd class (ID 11147, variant_group 7380)
+item (FEAT_TRAINS, ITEM_N_WAGEN_VERKEHRSROT_AB, 11147)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_VERKEHRSROT_AB);
+						variant_group:					7380;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1996,01,01);
+						model_life: 					25;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_VERKEHRSROT_AB_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_VERKEHRSROT_AB;
+			purchase						: spriteset_spriteset_N_Wagen_verkehrsrot_AB_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_Karlsruhe_B)
+spriteset (spriteset_spriteset_N_Wagen_Karlsruhe_B_purchase, "gfx\N_WAGEN/N_Wagen_Karlsruhe_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_Karlsruhe_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_Karlsruhe_B_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_Karlsruhe_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_KARLSRUHE_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_KARLSRUHE_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_Karlsruhe_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_KARLSRUHE_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_KARLSRUHE_B, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_KARLSRUHE_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen "Karlsruher Zug" livery - 2nd class (ID 11148, variant_group 7382)
+item (FEAT_TRAINS, ITEM_N_WAGEN_KARLSRUHE_B, 11148)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_KARLSRUHE_B);
+						variant_group:					7382;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1977,01,01);
+						model_life: 					42;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_KARLSRUHE_B_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_KARLSRUHE_B;
+			purchase						: spriteset_spriteset_N_Wagen_Karlsruhe_B_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_Karlsruhe_AB)
+spriteset (spriteset_spriteset_N_Wagen_Karlsruhe_AB_purchase, "gfx\N_WAGEN/N_Wagen_Karlsruhe_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_Karlsruhe_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_Karlsruhe_AB_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_Karlsruhe_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_KARLSRUHE_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_KARLSRUHE_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_Karlsruhe_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_KARLSRUHE_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_KARLSRUHE_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_KARLSRUHE_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen "Karlsruher Zug" livery - 1st/2nd class (ID 11149, variant_group 7382)
+item (FEAT_TRAINS, ITEM_N_WAGEN_KARLSRUHE_AB, 11149)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_KARLSRUHE_AB);
+						variant_group:					7382;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1977,01,01);
+						model_life: 					42;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_KARLSRUHE_AB_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_KARLSRUHE_AB;
+			purchase						: spriteset_spriteset_N_Wagen_Karlsruhe_AB_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_Flughafen_B)
+spriteset (spriteset_spriteset_N_Wagen_Flughafen_B_purchase, "gfx\N_WAGEN/N_Wagen_Flughafen_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_Flughafen_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_Flughafen_B_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_Flughafen_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_FLUGHAFEN_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_FLUGHAFEN_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_Flughafen_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_FLUGHAFEN_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_FLUGHAFEN_B, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_FLUGHAFEN_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen "Zug zum Flug" livery - 2nd class (ID 11150, variant_group 7383)
+item (FEAT_TRAINS, ITEM_N_WAGEN_FLUGHAFEN_B, 11150)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_FLUGHAFEN_B);
+						variant_group:					7383;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1978,01,01);
+						model_life: 					41;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_FLUGHAFEN_B_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_FLUGHAFEN_B;
+			purchase						: spriteset_spriteset_N_Wagen_Flughafen_B_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_Flughafen_AB)
+spriteset (spriteset_spriteset_N_Wagen_Flughafen_AB_purchase, "gfx\N_WAGEN/N_Wagen_Flughafen_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_Flughafen_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_Flughafen_AB_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_Flughafen_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_FLUGHAFEN_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_FLUGHAFEN_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_Flughafen_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_FLUGHAFEN_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_FLUGHAFEN_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_FLUGHAFEN_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen "Zug zum Flug" livery - 1st/2nd class (ID 11151, variant_group 7383)
+item (FEAT_TRAINS, ITEM_N_WAGEN_FLUGHAFEN_AB, 11151)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_FLUGHAFEN_AB);
+						variant_group:					7383;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1978,01,01);
+						model_life: 					41;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_FLUGHAFEN_AB_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_FLUGHAFEN_AB;
+			purchase						: spriteset_spriteset_N_Wagen_Flughafen_AB_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_Citybahn_Cafe)
+spriteset (spriteset_spriteset_N_Wagen_Citybahn_Cafe_purchase, "gfx\N_WAGEN/N_Wagen_Citybahn_Cafe_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_Citybahn_Cafe_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_Citybahn_Cafe_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_Citybahn_Cafe_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_CITYBAHN_CAFE
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_CITYBAHN_CAFE_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_Citybahn_Cafe;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_CITYBAHN_CAFE
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_CITYBAHN_CAFE, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_CITYBAHN_CAFE;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen City-Bahn livery - Café (ID 11152, variant_group 7384)
+item (FEAT_TRAINS, ITEM_N_WAGEN_CITYBAHN_CAFE, 11152)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_CITYBAHN_CAFE);
+						variant_group:					7384;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1984,01,01);
+						model_life: 					35;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_CITYBAHN_CAFE_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_CITYBAHN_CAFE;
+			purchase						: spriteset_spriteset_N_Wagen_Citybahn_Cafe_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_Citybahn_B)
+spriteset (spriteset_spriteset_N_Wagen_Citybahn_B_purchase, "gfx\N_WAGEN/N_Wagen_Citybahn_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_Citybahn_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_Citybahn_B_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_Citybahn_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_CITYBAHN_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_CITYBAHN_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_Citybahn_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_CITYBAHN_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_CITYBAHN_B, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_CITYBAHN_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen City-Bahn livery - 2nd class (ID 11153, variant_group 7384)
+item (FEAT_TRAINS, ITEM_N_WAGEN_CITYBAHN_B, 11153)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_CITYBAHN_B);
+						variant_group:					7384;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1984,01,01);
+						model_life: 					35;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_CITYBAHN_B_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_CITYBAHN_B;
+			purchase						: spriteset_spriteset_N_Wagen_Citybahn_B_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_Citybahn_AB)
+spriteset (spriteset_spriteset_N_Wagen_Citybahn_AB_purchase, "gfx\N_WAGEN/N_Wagen_Citybahn_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_Citybahn_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_Citybahn_AB_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_Citybahn_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_CITYBAHN_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_CITYBAHN_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_Citybahn_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_CITYBAHN_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_CITYBAHN_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_CITYBAHN_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen City-Bahn livery - 1st/2nd class (ID 11154, variant_group 7384)
+item (FEAT_TRAINS, ITEM_N_WAGEN_CITYBAHN_AB, 11154)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_CITYBAHN_AB);
+						variant_group:					7384;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1984,01,01);
+						model_life: 					35;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_CITYBAHN_AB_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_CITYBAHN_AB;
+			purchase						: spriteset_spriteset_N_Wagen_Citybahn_AB_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_NatX_B)
+spriteset (spriteset_spriteset_N_Wagen_NatX_B_purchase, "gfx\N_WAGEN/N_Wagen_NatX_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_NatX_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_NatX_B_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_NatX_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_NATX_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_NATX_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_NatX_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_NATX_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_NATX_B, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_NATX_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen National Express livery - 2nd class (ID 11155, variant_group 7385)
+item (FEAT_TRAINS, ITEM_N_WAGEN_NATX_B, 11155)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_NATX_B);
+						variant_group:					7385;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2000,01,01);
+						model_life: 					19;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_NATX_B_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_NATX_B;
+			purchase						: spriteset_spriteset_N_Wagen_NatX_B_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_NatX_AB)
+spriteset (spriteset_spriteset_N_Wagen_NatX_AB_purchase, "gfx\N_WAGEN/N_Wagen_NatX_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_NatX_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_NatX_AB_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_NatX_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_NATX_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_NATX_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_NatX_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_NATX_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_NATX_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_NATX_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen National Express livery - 1st/2nd class (ID 11156, variant_group 7385)
+item (FEAT_TRAINS, ITEM_N_WAGEN_NATX_AB, 11156)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_NATX_AB);
+						variant_group:					7385;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2000,01,01);
+						model_life: 					19;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_NATX_AB_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_NATX_AB;
+			purchase						: spriteset_spriteset_N_Wagen_NatX_AB_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_GFF_B)
+spriteset (spriteset_spriteset_N_Wagen_GFF_B_purchase, "gfx\N_WAGEN/N_Wagen_GFF_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_GFF_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_GFF_B_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_GFF_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_GFF_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_GFF_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_GFF_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_GFF_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_GFF_B, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_GFF_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen GFF livery - 2nd class (ID 11157, variant_group 7386)
+item (FEAT_TRAINS, ITEM_N_WAGEN_GFF_B, 11157)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_GFF_B);
+						variant_group:					7386;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2000,01,01);
+						model_life: 					19;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_GFF_B_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_GFF_B;
+			purchase						: spriteset_spriteset_N_Wagen_GFF_B_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_GFF_AB)
+spriteset (spriteset_spriteset_N_Wagen_GFF_AB_purchase, "gfx\N_WAGEN/N_Wagen_GFF_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_GFF_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_GFF_AB_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_GFF_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_GFF_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_GFF_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_GFF_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_GFF_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_GFF_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_GFF_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen GFF livery - 1st/2nd class (ID 11158, variant_group 7386)
+item (FEAT_TRAINS, ITEM_N_WAGEN_GFF_AB, 11158)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_GFF_AB);
+						variant_group:					7386;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2000,01,01);
+						model_life: 					19;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_GFF_AB_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_GFF_AB;
+			purchase						: spriteset_spriteset_N_Wagen_GFF_AB_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_Bwegt_B)
+spriteset (spriteset_spriteset_N_Wagen_Bwegt_B_purchase, "gfx\N_WAGEN/N_Wagen_Bwegt_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_Bwegt_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_Bwegt_B_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_Bwegt_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_BWEGT_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_BWEGT_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_Bwegt_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_BWEGT_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_BWEGT_B, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_BWEGT_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen "Bwegt" livery - 2nd class (ID 11159, variant_group 7387)
+item (FEAT_TRAINS, ITEM_N_WAGEN_BWEGT_B, 11159)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_BWEGT_B);
+						variant_group:					7387;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2000,01,01);
+						model_life: 					19;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_BWEGT_B_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_BWEGT_B;
+			purchase						: spriteset_spriteset_N_Wagen_Bwegt_B_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}
+
+// Purchase sprite (N_Wagen_Bwegt_AB)
+spriteset (spriteset_spriteset_N_Wagen_Bwegt_AB_purchase, "gfx\N_WAGEN/N_Wagen_Bwegt_AB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_N_Wagen_Bwegt_AB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN/N_Wagen_Bwegt_AB_1x_32bpp.png", "gfx\N_WAGEN/N_Wagen_Bwegt_AB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_N_WAGEN_BWEGT_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_N_WAGEN_BWEGT_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_N_Wagen_Bwegt_AB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_N_WAGEN_BWEGT_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_N_WAGEN_BWEGT_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_N_WAGEN_BWEGT_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Wagen "Bwegt" livery - 1st/2nd class (ID 11160, variant_group 7387)
+item (FEAT_TRAINS, ITEM_N_WAGEN_BWEGT_AB, 11160)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_N_WAGEN_BWEGT_AB);
+						variant_group:					7387;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(2000,01,01);
+						model_life: 					19;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					15;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						31 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_N_WAGEN_BWEGT_AB_graphics;
+			additional_text					: string(STR_DESC_N_WAGEN);
+			length							: switch_length_N_Wagen;
+			articulated_part				: switch_articulated_ITEM_N_WAGEN_BWEGT_AB;
+			purchase						: spriteset_spriteset_N_Wagen_Bwegt_AB_purchase;
+			speed							: switch_speed_N_Wagen;
+			cost_factor						: 470;
+			running_cost_factor				: switch_running_cost_N_Wagen;					
+			 }
+		}

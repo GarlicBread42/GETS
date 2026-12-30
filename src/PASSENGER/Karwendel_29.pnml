@@ -477,3 +477,425 @@ item (FEAT_TRAINS , ITEM_KARWENDEL_29_DB, 7619)
 			cargo_age_period				: switch_cargo_aging_Karwendel_29;				
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11213-11218) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (Karwendel_29_DRG_B_blau)
+spriteset (spriteset_spriteset_Karwendel_29_DRG_B_blau_purchase, "gfx/Karwendel_29/Karwendel_29_DRG_B_blau_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Karwendel_29_DRG_B_blau_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Karwendel_29/Karwendel_29_DRG_B_blau_1x_32bpp.png", "gfx/Karwendel_29/Karwendel_29_DRG_B_blau_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KARWENDEL_29_DRG_BLAU_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_KARWENDEL_29_DRG_BLAU_B_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Karwendel_29_DRG_B_blau;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KARWENDEL_29_DRG_BLAU_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KARWENDEL_29_DRG_BLAU_B, extra_callback_info1) {
+						1 .. 2: return ITEM_KARWENDEL_29_DRG_BLAU_B;												
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Karwendel" Express Coaches Blue DRG livery - 2nd class (ID 11213, variant_group 7617)
+item (FEAT_TRAINS, ITEM_KARWENDEL_29_DRG_BLAU_B, 11213)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KARWENDEL_29_DRG_BLAU_B);
+						variant_group:					7617;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1930,01,01);
+						model_life: 					50;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					26;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KARWENDEL_29_DRG_BLAU_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Karwendel_29;
+			articulated_part				: switch_articulated_ITEM_KARWENDEL_29_DRG_BLAU_B;
+			purchase						: spriteset_spriteset_Karwendel_29_DRG_B_blau_purchase;
+			cost_factor						: 450;
+			running_cost_factor				: switch_running_cost_Karwendel_29;
+			purchase_running_cost_factor	: 2225;	
+			cargo_age_period				: switch_cargo_aging_Karwendel_29;			
+			 }
+		}
+
+// Purchase sprite (Karwendel_29_DRG_C_blau)
+spriteset (spriteset_spriteset_Karwendel_29_DRG_C_blau_purchase, "gfx/Karwendel_29/Karwendel_29_DRG_C_blau_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Karwendel_29_DRG_C_blau_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Karwendel_29/Karwendel_29_DRG_C_blau_1x_32bpp.png", "gfx/Karwendel_29/Karwendel_29_DRG_C_blau_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KARWENDEL_29_DRG_BLAU_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_KARWENDEL_29_DRG_BLAU_C_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Karwendel_29_DRG_C_blau;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KARWENDEL_29_DRG_BLAU_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KARWENDEL_29_DRG_BLAU_C, extra_callback_info1) {
+						1 .. 2: return ITEM_KARWENDEL_29_DRG_BLAU_C;												
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Karwendel" Express Coaches Blue DRG livery - 3rd class (ID 11214, variant_group 7617)
+item (FEAT_TRAINS, ITEM_KARWENDEL_29_DRG_BLAU_C, 11214)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KARWENDEL_29_DRG_BLAU_C);
+						variant_group:					7617;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1930,01,01);
+						model_life: 					50;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					26;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KARWENDEL_29_DRG_BLAU_C_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Karwendel_29;
+			articulated_part				: switch_articulated_ITEM_KARWENDEL_29_DRG_BLAU_C;
+			purchase						: spriteset_spriteset_Karwendel_29_DRG_C_blau_purchase;
+			cost_factor						: 450;
+			running_cost_factor				: switch_running_cost_Karwendel_29;
+			purchase_running_cost_factor	: 2225;	
+			cargo_age_period				: switch_cargo_aging_Karwendel_29;			
+			 }
+		}
+
+// Purchase sprite (Karwendel_29_DRG_B_beige)
+spriteset (spriteset_spriteset_Karwendel_29_DRG_B_beige_purchase, "gfx/Karwendel_29/Karwendel_29_DRG_B_beige_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Karwendel_29_DRG_B_beige_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Karwendel_29/Karwendel_29_DRG_B_beige_1x_32bpp.png", "gfx/Karwendel_29/Karwendel_29_DRG_B_beige_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KARWENDEL_29_DRG_BEIGE_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_KARWENDEL_29_DRG_BEIGE_B_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Karwendel_29_DRG_B_beige;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KARWENDEL_29_DRG_BEIGE_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KARWENDEL_29_DRG_BEIGE_B, extra_callback_info1) {
+						1 .. 2: return ITEM_KARWENDEL_29_DRG_BEIGE_B;												
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Karwendel" Express Coaches Violet/Beige DRG livery - 2nd class (ID 11215, variant_group 7618)
+item (FEAT_TRAINS, ITEM_KARWENDEL_29_DRG_BEIGE_B, 11215)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KARWENDEL_29_DRG_BEIGE_B);
+						variant_group:					7618;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1933,01,01);
+						model_life: 					47;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					26;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KARWENDEL_29_DRG_BEIGE_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Karwendel_29;
+			articulated_part				: switch_articulated_ITEM_KARWENDEL_29_DRG_BEIGE_B;
+			purchase						: spriteset_spriteset_Karwendel_29_DRG_B_beige_purchase;
+			cost_factor						: 450;
+			running_cost_factor				: switch_running_cost_Karwendel_29;
+			purchase_running_cost_factor	: 2225;	
+			cargo_age_period				: switch_cargo_aging_Karwendel_29;			
+			 }
+		}
+
+// Purchase sprite (Karwendel_29_DRG_C_beige)
+spriteset (spriteset_spriteset_Karwendel_29_DRG_C_beige_purchase, "gfx/Karwendel_29/Karwendel_29_DRG_C_beige_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Karwendel_29_DRG_C_beige_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Karwendel_29/Karwendel_29_DRG_C_beige_1x_32bpp.png", "gfx/Karwendel_29/Karwendel_29_DRG_C_beige_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KARWENDEL_29_DRG_BEIGE_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_KARWENDEL_29_DRG_BEIGE_C_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Karwendel_29_DRG_C_beige;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KARWENDEL_29_DRG_BEIGE_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KARWENDEL_29_DRG_BEIGE_C, extra_callback_info1) {
+						1 .. 2: return ITEM_KARWENDEL_29_DRG_BEIGE_C;												
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG "Karwendel" Express Coaches Violet/Beige DRG livery - 3rd class (ID 11216, variant_group 7618)
+item (FEAT_TRAINS, ITEM_KARWENDEL_29_DRG_BEIGE_C, 11216)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KARWENDEL_29_DRG_BEIGE_C);
+						variant_group:					7618;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1933,01,01);
+						model_life: 					47;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					26;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KARWENDEL_29_DRG_BEIGE_C_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Karwendel_29;
+			articulated_part				: switch_articulated_ITEM_KARWENDEL_29_DRG_BEIGE_C;
+			purchase						: spriteset_spriteset_Karwendel_29_DRG_C_beige_purchase;
+			cost_factor						: 450;
+			running_cost_factor				: switch_running_cost_Karwendel_29;
+			purchase_running_cost_factor	: 2225;	
+			cargo_age_period				: switch_cargo_aging_Karwendel_29;			
+			 }
+		}
+
+// Purchase sprite (Karwendel_29_DB_B)
+spriteset (spriteset_spriteset_Karwendel_29_DB_B_purchase, "gfx/Karwendel_29/Karwendel_29_DB_B_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Karwendel_29_DB_B_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Karwendel_29/Karwendel_29_DB_B_1x_32bpp.png", "gfx/Karwendel_29/Karwendel_29_DB_B_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KARWENDEL_29_DB_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_KARWENDEL_29_DB_B_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Karwendel_29_DB_B;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KARWENDEL_29_DB_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KARWENDEL_29_DB_B, extra_callback_info1) {
+						1 .. 2: return ITEM_KARWENDEL_29_DB_B;												
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Karwendel" Express Coaches - 2nd class (ID 11217, variant_group 7619)
+item (FEAT_TRAINS, ITEM_KARWENDEL_29_DB_B, 11217)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KARWENDEL_29_DB_B);
+						variant_group:					7619;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					34;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					26;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KARWENDEL_29_DB_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Karwendel_29;
+			articulated_part				: switch_articulated_ITEM_KARWENDEL_29_DB_B;
+			purchase						: spriteset_spriteset_Karwendel_29_DB_B_purchase;
+			cost_factor						: 450;
+			running_cost_factor				: switch_running_cost_Karwendel_29;
+			purchase_running_cost_factor	: 2225;
+			cargo_age_period				: switch_cargo_aging_Karwendel_29;				
+			 }
+		}
+
+// Purchase sprite (Karwendel_29_DB_C)
+spriteset (spriteset_spriteset_Karwendel_29_DB_C_purchase, "gfx/Karwendel_29/Karwendel_29_DB_C_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Karwendel_29_DB_C_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/Karwendel_29/Karwendel_29_DB_C_1x_32bpp.png", "gfx/Karwendel_29/Karwendel_29_DB_C_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_KARWENDEL_29_DB_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_KARWENDEL_29_DB_C_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_Karwendel_29_DB_C;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_KARWENDEL_29_DB_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_KARWENDEL_29_DB_C, extra_callback_info1) {
+						1 .. 2: return ITEM_KARWENDEL_29_DB_C;												
+						return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Karwendel" Express Coaches - 3rd class (ID 11218, variant_group 7619)
+item (FEAT_TRAINS, ITEM_KARWENDEL_29_DB_C, 11218)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_KARWENDEL_29_DB_C);
+						variant_group:					7619;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					34;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							140 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						38 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					26;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_KARWENDEL_29_DB_C_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_Karwendel_29;
+			articulated_part				: switch_articulated_ITEM_KARWENDEL_29_DB_C;
+			purchase						: spriteset_spriteset_Karwendel_29_DB_C_purchase;
+			cost_factor						: 450;
+			running_cost_factor				: switch_running_cost_Karwendel_29;
+			purchase_running_cost_factor	: 2225;
+			cargo_age_period				: switch_cargo_aging_Karwendel_29;				
+			 }
+		}

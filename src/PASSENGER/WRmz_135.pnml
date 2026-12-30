@@ -821,3 +821,419 @@ item (FEAT_TRAINS , ITEM_WRMZ_135_REGIO, 5591)
 			running_cost_factor				: switch_running_cost_WRmz_135;				
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11292-11297) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (WRmz_135_TEE)
+spriteset (spriteset_spriteset_WRmz_135_TEE_purchase, "gfx/WRmz_135/WRmz_135_TEE_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_WRmz_135_TEE_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/WRmz_135/WRmz_135_TEE_1x_32bpp.png", "gfx/WRmz_135/WRmz_135_TEE_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WRMZ_135_TEE_TEE1
+switch(FEAT_TRAINS, SELF, switch_ITEM_WRMZ_135_TEE_TEE1_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_WRmz_135_TEE;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_WRMZ_135_TEE_TEE1
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WRMZ_135_TEE_TEE1, extra_callback_info1) {
+							1 ..2: return ITEM_WRMZ_135_TEE_TEE1;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB Dining Coach "WRmz" TEE livery - early TEE (ID 11292, variant_group 5585)
+item (FEAT_TRAINS, ITEM_WRMZ_135_TEE_TEE1, 11292)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WRMZ_135_TEE_TEE1);
+						variant_group:					5585;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1969,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					7;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						cargo_age_period:				232;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						50 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					14;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_WRMZ_135_TEE_TEE1_graphics;
+			additional_text					: string(STR_DESC_RESTAURANT);
+			length							: switch_length_WRmz_135;
+			articulated_part				: switch_articulated_ITEM_WRMZ_135_TEE_TEE1;
+			purchase						: spriteset_spriteset_WRmz_135_TEE_purchase;
+			cost_factor						: 860;
+			running_cost_factor				: switch_running_cost_WRmz_135;				
+			 }
+		}
+
+// Purchase sprite (WRmz_135_TEE_late)
+spriteset (spriteset_spriteset_WRmz_135_TEE_late_purchase, "gfx/WRmz_135/WRmz_135_TEE_late_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_WRmz_135_TEE_late_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/WRmz_135/WRmz_135_TEE_late_1x_32bpp.png", "gfx/WRmz_135/WRmz_135_TEE_late_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WRMZ_135_TEE_TEE2
+switch(FEAT_TRAINS, SELF, switch_ITEM_WRMZ_135_TEE_TEE2_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_WRmz_135_TEE_late;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_WRMZ_135_TEE_TEE2
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WRMZ_135_TEE_TEE2, extra_callback_info1) {
+							1 ..2: return ITEM_WRMZ_135_TEE_TEE2;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB Dining Coach "WRmz" TEE livery - late TEE (ID 11293, variant_group 5585)
+item (FEAT_TRAINS, ITEM_WRMZ_135_TEE_TEE2, 11293)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WRMZ_135_TEE_TEE2);
+						variant_group:					5585;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1969,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					7;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						cargo_age_period:				232;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						50 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					14;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_WRMZ_135_TEE_TEE2_graphics;
+			additional_text					: string(STR_DESC_RESTAURANT);
+			length							: switch_length_WRmz_135;
+			articulated_part				: switch_articulated_ITEM_WRMZ_135_TEE_TEE2;
+			purchase						: spriteset_spriteset_WRmz_135_TEE_late_purchase;
+			cost_factor						: 860;
+			running_cost_factor				: switch_running_cost_WRmz_135;				
+			 }
+		}
+
+// Purchase sprite (WRmz_135_Quickpick1)
+spriteset (spriteset_spriteset_WRmz_135_Quickpick1_purchase, "gfx/WRmz_135/WRmz_135_Quickpick1_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_WRmz_135_Quickpick1_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/WRmz_135/WRmz_135_Quickpick1_1x_32bpp.png", "gfx/WRmz_135/WRmz_135_Quickpick1_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WRMZ_135_QUICKPICK_QP1
+switch(FEAT_TRAINS, SELF, switch_ITEM_WRMZ_135_QUICKPICK_QP1_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_WRmz_135_Quickpick1;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_WRMZ_135_QUICKPICK_QP1
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WRMZ_135_QUICKPICK_QP1, extra_callback_info1) {
+							1 ..2: return ITEM_WRMZ_135_QUICKPICK_QP1;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB Dining Coach "WRmz" Quickpick livery - var. 1 (ID 11294, variant_group 5586)
+item (FEAT_TRAINS, ITEM_WRMZ_135_QUICKPICK_QP1, 11294)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WRMZ_135_QUICKPICK_QP1);
+						variant_group:					5586;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1975,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					7;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						cargo_age_period:				232;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						50 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					16;
+						ai_engine_rank: 				0;
+						length: 						8;																
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_WRMZ_135_QUICKPICK_QP1_graphics;
+			additional_text					: string(STR_DESC_RESTAURANT);
+			length							: switch_length_WRmz_135;
+			articulated_part				: switch_articulated_ITEM_WRMZ_135_QUICKPICK_QP1;
+			purchase						: spriteset_spriteset_WRmz_135_Quickpick1_purchase;
+			cost_factor						: 860;
+			running_cost_factor				: switch_running_cost_WRmz_135;				
+			 }
+		}
+
+// Purchase sprite (WRmz_135_Quickpick2)
+spriteset (spriteset_spriteset_WRmz_135_Quickpick2_purchase, "gfx/WRmz_135/WRmz_135_Quickpick2_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_WRmz_135_Quickpick2_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/WRmz_135/WRmz_135_Quickpick2_1x_32bpp.png", "gfx/WRmz_135/WRmz_135_Quickpick2_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WRMZ_135_QUICKPICK_QP2
+switch(FEAT_TRAINS, SELF, switch_ITEM_WRMZ_135_QUICKPICK_QP2_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_WRmz_135_Quickpick2;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_WRMZ_135_QUICKPICK_QP2
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WRMZ_135_QUICKPICK_QP2, extra_callback_info1) {
+							1 ..2: return ITEM_WRMZ_135_QUICKPICK_QP2;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB Dining Coach "WRmz" Quickpick livery - var. 2 (ID 11295, variant_group 5586)
+item (FEAT_TRAINS, ITEM_WRMZ_135_QUICKPICK_QP2, 11295)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WRMZ_135_QUICKPICK_QP2);
+						variant_group:					5586;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1975,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					7;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						cargo_age_period:				232;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						50 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					16;
+						ai_engine_rank: 				0;
+						length: 						8;																
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_WRMZ_135_QUICKPICK_QP2_graphics;
+			additional_text					: string(STR_DESC_RESTAURANT);
+			length							: switch_length_WRmz_135;
+			articulated_part				: switch_articulated_ITEM_WRMZ_135_QUICKPICK_QP2;
+			purchase						: spriteset_spriteset_WRmz_135_Quickpick2_purchase;
+			cost_factor						: 860;
+			running_cost_factor				: switch_running_cost_WRmz_135;				
+			 }
+		}
+
+// Purchase sprite (WRmz_135_icalt)
+spriteset (spriteset_spriteset_WRmz_135_icalt_purchase, "gfx/WRmz_135/WRmz_135_icalt_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_WRmz_135_icalt_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/WRmz_135/WRmz_135_icalt_1x_32bpp.png", "gfx/WRmz_135/WRmz_135_icalt_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WRMZ_135_ICALT_ICALT
+switch(FEAT_TRAINS, SELF, switch_ITEM_WRMZ_135_ICALT_ICALT_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_WRmz_135_icalt;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_WRMZ_135_ICALT_ICALT
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WRMZ_135_ICALT_ICALT, extra_callback_info1) {
+							1 ..2: return ITEM_WRMZ_135_ICALT_ICALT;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB Dining Coach "WRmz" (old) InterCity livery - InterCity (ID 11296, variant_group 5588)
+item (FEAT_TRAINS, ITEM_WRMZ_135_ICALT_ICALT, 11296)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WRMZ_135_ICALT_ICALT);
+						variant_group:					5588;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1978,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					7;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						cargo_age_period:				232;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						50 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					14;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_WRMZ_135_ICALT_ICALT_graphics;
+			additional_text					: string(STR_DESC_RESTAURANT);
+			length							: switch_length_WRmz_135;
+			articulated_part				: switch_articulated_ITEM_WRMZ_135_ICALT_ICALT;
+			purchase						: spriteset_spriteset_WRmz_135_icalt_purchase;
+			cost_factor						: 860;
+			running_cost_factor				: switch_running_cost_WRmz_135;				
+			 }
+		}
+
+// Purchase sprite (WRmz_135_McTrain)
+spriteset (spriteset_spriteset_WRmz_135_McTrain_purchase, "gfx/WRmz_135/WRmz_135_McTrain_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_WRmz_135_McTrain_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/WRmz_135/WRmz_135_McTrain_1x_32bpp.png", "gfx/WRmz_135/WRmz_135_McTrain_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_WRMZ_135_ICALT_MCTRAIN
+switch(FEAT_TRAINS, SELF, switch_ITEM_WRMZ_135_ICALT_MCTRAIN_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_WRmz_135_McTrain;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_WRMZ_135_ICALT_MCTRAIN
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_WRMZ_135_ICALT_MCTRAIN, extra_callback_info1) {
+							1 ..2: return ITEM_WRMZ_135_ICALT_MCTRAIN;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB Dining Coach "WRmz" (old) InterCity livery - McDonald's McTrain (ID 11297, variant_group 5588)
+item (FEAT_TRAINS, ITEM_WRMZ_135_ICALT_MCTRAIN, 11297)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_WRMZ_135_ICALT_MCTRAIN);
+						variant_group:					5588;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1978,01,01);
+						model_life: 					VEHICLE_NEVER_EXPIRES;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					7;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						cargo_age_period:				232;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							200 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						50 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					14;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_WRMZ_135_ICALT_MCTRAIN_graphics;
+			additional_text					: string(STR_DESC_RESTAURANT);
+			length							: switch_length_WRmz_135;
+			articulated_part				: switch_articulated_ITEM_WRMZ_135_ICALT_MCTRAIN;
+			purchase						: spriteset_spriteset_WRmz_135_McTrain_purchase;
+			cost_factor						: 860;
+			running_cost_factor				: switch_running_cost_WRmz_135;				
+			 }
+		}

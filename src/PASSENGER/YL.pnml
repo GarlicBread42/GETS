@@ -403,3 +403,283 @@ item (FEAT_TRAINS , ITEM_YL_OZEANBLAU, 7353)
 			running_cost_factor				: switch_running_cost_YL;					
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11129-11132) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (YL_B_gruen)
+spriteset (spriteset_spriteset_YL_B_gruen_purchase, "gfx\YL/YL_B_gruen_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_YL_B_gruen_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\YL/YL_B_gruen_1x_32bpp.png", "gfx\YL/YL_B_gruen_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_YL_GRUEN_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_YL_GRUEN_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_YL_B_gruen;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_YL_GRUEN_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_YL_GRUEN_B, extra_callback_info1) {
+							1 .. 2: return ITEM_YL_GRUEN_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Mitteleinstiegswagen" Coach green livery - 2nd class (ID 11129, variant_group 7352)
+item (FEAT_TRAINS, ITEM_YL_GRUEN_B, 11129)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_YL_GRUEN_B);
+						variant_group:					7352;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1951,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					10;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						33 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_YL_GRUEN_B_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_YL;
+			articulated_part				: switch_articulated_ITEM_YL_GRUEN_B;
+			purchase						: spriteset_spriteset_YL_B_gruen_purchase;
+			cost_factor						: 310;
+			running_cost_factor				: switch_running_cost_YL;					
+			 }
+		}
+
+// Purchase sprite (YL_AB_gruen)
+spriteset (spriteset_spriteset_YL_AB_gruen_purchase, "gfx\YL/YL_AB_gruen_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_YL_AB_gruen_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\YL/YL_AB_gruen_1x_32bpp.png", "gfx\YL/YL_AB_gruen_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_YL_GRUEN_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_YL_GRUEN_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_YL_AB_gruen;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_YL_GRUEN_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_YL_GRUEN_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_YL_GRUEN_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Mitteleinstiegswagen" Coach green livery - 1st/2nd class (ID 11130, variant_group 7352)
+item (FEAT_TRAINS, ITEM_YL_GRUEN_AB, 11130)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_YL_GRUEN_AB);
+						variant_group:					7352;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);	
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1951,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					10;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						33 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_YL_GRUEN_AB_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_YL;
+			articulated_part				: switch_articulated_ITEM_YL_GRUEN_AB;
+			purchase						: spriteset_spriteset_YL_AB_gruen_purchase;
+			cost_factor						: 310;
+			running_cost_factor				: switch_running_cost_YL;					
+			 }
+		}
+
+// Purchase sprite (YL_B_ozeanblau)
+spriteset (spriteset_spriteset_YL_B_ozeanblau_purchase, "gfx\YL/YL_B_ozeanblau_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_YL_B_ozeanblau_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\YL/YL_B_ozeanblau_1x_32bpp.png", "gfx\YL/YL_B_ozeanblau_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_YL_OZEANBLAU_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_YL_OZEANBLAU_B_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_YL_B_ozeanblau;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_YL_OZEANBLAU_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_YL_OZEANBLAU_B, extra_callback_info1) {
+							1 .. 2: return ITEM_YL_OZEANBLAU_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Mitteleinstiegswagen" Coach oceanblue/beige livery - 2nd class (ID 11131, variant_group 7353)
+item (FEAT_TRAINS, ITEM_YL_OZEANBLAU_B, 11131)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_YL_OZEANBLAU_B);
+						variant_group:					7353;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1975,01,01);
+						model_life: 					15;
+						vehicle_life: 					15;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					10;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						33 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_YL_OZEANBLAU_B_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_YL;
+			articulated_part				: switch_articulated_ITEM_YL_OZEANBLAU_B;
+			purchase						: spriteset_spriteset_YL_B_ozeanblau_purchase;
+			cost_factor						: 310;
+			running_cost_factor				: switch_running_cost_YL;					
+			 }
+		}
+
+// Purchase sprite (YL_AB_ozeanblau)
+spriteset (spriteset_spriteset_YL_AB_ozeanblau_purchase, "gfx\YL/YL_AB_ozeanblau_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_YL_AB_ozeanblau_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\YL/YL_AB_ozeanblau_1x_32bpp.png", "gfx\YL/YL_AB_ozeanblau_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_YL_OZEANBLAU_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_YL_OZEANBLAU_AB_graphics, position_in_articulated_veh  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_loadstack_YL_AB_ozeanblau;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_YL_OZEANBLAU_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_YL_OZEANBLAU_AB, extra_callback_info1) {
+							1 .. 2: return ITEM_YL_OZEANBLAU_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB "Mitteleinstiegswagen" Coach oceanblue/beige livery - 1st/2nd class (ID 11132, variant_group 7353)
+item (FEAT_TRAINS, ITEM_YL_OZEANBLAU_AB, 11132)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_YL_OZEANBLAU_AB);
+						variant_group:					7353;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1975,01,01);
+						model_life: 					15;
+						vehicle_life: 					15;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);	
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					10;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						33 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					28;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_YL_OZEANBLAU_AB_graphics;
+			additional_text					: string(STR_DESC_PASS);
+			length							: switch_length_YL;
+			articulated_part				: switch_articulated_ITEM_YL_OZEANBLAU_AB;
+			purchase						: spriteset_spriteset_YL_AB_ozeanblau_purchase;
+			cost_factor						: 310;
+			running_cost_factor				: switch_running_cost_YL;					
+			 }
+		}

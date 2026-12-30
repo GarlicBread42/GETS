@@ -629,3 +629,632 @@ item (FEAT_TRAINS , ITEM_4ue_PR05_DB, 7512)
 			cargo_age_period				: switch_cargo_aging_4ue_PR05;							
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11181-11189) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (4ue_PR05_AB_KPEV)
+spriteset (spriteset_spriteset_4ue_PR05_AB_KPEV_purchase, "gfx/KPEV_4ue_PR05/AB4ue_PR05_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4ue_PR05_AB_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/KPEV_4ue_PR05/AB4ue_PR05_KPEV_1x_32bpp.png", "gfx/KPEV_4ue_PR05/AB4ue_PR05_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4ue_PR05_KPEV_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_4ue_PR05_KPEV_AB_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_4ue_PR05_AB_KPEV;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4ue_PR05_KPEV_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4ue_PR05_KPEV_AB, extra_callback_info1) {
+							1 ..2: return ITEM_4ue_PR05_KPEV_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// KPEV 4-axle Express Coach - 1st/2nd class (ID 11181, variant_group 7510)
+item (FEAT_TRAINS, ITEM_4ue_PR05_KPEV_AB, 11181)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4ue_PR05_KPEV_AB);
+						variant_group:					7510;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1902,01,01);
+						model_life: 					58;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						35 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_4ue_PR05_KPEV_AB_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_4ue_PR05;
+			articulated_part				: switch_articulated_ITEM_4ue_PR05_KPEV_AB;
+			purchase						: spriteset_spriteset_4ue_PR05_AB_KPEV_purchase;
+			cost_factor						: 345;
+			running_cost_factor				: switch_running_cost_4ue_PR05;	
+			purchase_running_cost_factor	: 1700;
+			cargo_age_period				: switch_cargo_aging_4ue_PR05;							
+			 }
+		}
+
+// Purchase sprite (4ue_PR05_ABC_KPEV)
+spriteset (spriteset_spriteset_4ue_PR05_ABC_KPEV_purchase, "gfx/KPEV_4ue_PR05/ABC4ue_PR05_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4ue_PR05_ABC_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/KPEV_4ue_PR05/ABC4ue_PR05_KPEV_1x_32bpp.png", "gfx/KPEV_4ue_PR05/ABC4ue_PR05_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4ue_PR05_KPEV_ABC
+switch(FEAT_TRAINS, SELF, switch_ITEM_4ue_PR05_KPEV_ABC_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_4ue_PR05_ABC_KPEV;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4ue_PR05_KPEV_ABC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4ue_PR05_KPEV_ABC, extra_callback_info1) {
+							1 ..2: return ITEM_4ue_PR05_KPEV_ABC;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// KPEV 4-axle Express Coach - 1st/2nd/3rd class (ID 11182, variant_group 7510)
+item (FEAT_TRAINS, ITEM_4ue_PR05_KPEV_ABC, 11182)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4ue_PR05_KPEV_ABC);
+						variant_group:					7510;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1902,01,01);
+						model_life: 					58;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						35 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_4ue_PR05_KPEV_ABC_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_4ue_PR05;
+			articulated_part				: switch_articulated_ITEM_4ue_PR05_KPEV_ABC;
+			purchase						: spriteset_spriteset_4ue_PR05_ABC_KPEV_purchase;
+			cost_factor						: 345;
+			running_cost_factor				: switch_running_cost_4ue_PR05;	
+			purchase_running_cost_factor	: 1700;
+			cargo_age_period				: switch_cargo_aging_4ue_PR05;							
+			 }
+		}
+
+// Purchase sprite (4ue_PR05_C_KPEV)
+spriteset (spriteset_spriteset_4ue_PR05_C_KPEV_purchase, "gfx/KPEV_4ue_PR05/C4ue_PR05_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4ue_PR05_C_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/KPEV_4ue_PR05/C4ue_PR05_KPEV_1x_32bpp.png", "gfx/KPEV_4ue_PR05/C4ue_PR05_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4ue_PR05_KPEV_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_4ue_PR05_KPEV_C_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_4ue_PR05_C_KPEV;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4ue_PR05_KPEV_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4ue_PR05_KPEV_C, extra_callback_info1) {
+							1 ..2: return ITEM_4ue_PR05_KPEV_C;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// KPEV 4-axle Express Coach - 3rd class (ID 11183, variant_group 7510)
+item (FEAT_TRAINS, ITEM_4ue_PR05_KPEV_C, 11183)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4ue_PR05_KPEV_C);
+						variant_group:					7510;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1902,01,01);
+						model_life: 					58;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						35 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_4ue_PR05_KPEV_C_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_4ue_PR05;
+			articulated_part				: switch_articulated_ITEM_4ue_PR05_KPEV_C;
+			purchase						: spriteset_spriteset_4ue_PR05_C_KPEV_purchase;
+			cost_factor						: 345;
+			running_cost_factor				: switch_running_cost_4ue_PR05;	
+			purchase_running_cost_factor	: 1700;
+			cargo_age_period				: switch_cargo_aging_4ue_PR05;							
+			 }
+		}
+
+// Purchase sprite (4ue_PR05_AB_DRG)
+spriteset (spriteset_spriteset_4ue_PR05_AB_DRG_purchase, "gfx/KPEV_4ue_PR05/AB4ue_PR05_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4ue_PR05_AB_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/KPEV_4ue_PR05/AB4ue_PR05_DRG_1x_32bpp.png", "gfx/KPEV_4ue_PR05/AB4ue_PR05_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4ue_PR05_DRG_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_4ue_PR05_DRG_AB_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_4ue_PR05_AB_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4ue_PR05_DRG_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4ue_PR05_DRG_AB, extra_callback_info1) {
+							1 ..2: return ITEM_4ue_PR05_DRG_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Express Coach - 1st/2nd class (ID 11184, variant_group 7511)
+item (FEAT_TRAINS, ITEM_4ue_PR05_DRG_AB, 11184)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4ue_PR05_DRG_AB);
+						variant_group:					7511;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						35 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_4ue_PR05_DRG_AB_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_4ue_PR05;
+			articulated_part				: switch_articulated_ITEM_4ue_PR05_DRG_AB;
+			purchase						: spriteset_spriteset_4ue_PR05_AB_DRG_purchase;
+			cost_factor						: 345;
+			running_cost_factor				: switch_running_cost_4ue_PR05;	
+			purchase_running_cost_factor	: 1700;
+			cargo_age_period				: switch_cargo_aging_4ue_PR05;							
+			 }
+		}
+
+// Purchase sprite (4ue_PR05_ABC_DRG)
+spriteset (spriteset_spriteset_4ue_PR05_ABC_DRG_purchase, "gfx/KPEV_4ue_PR05/ABC4ue_PR05_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4ue_PR05_ABC_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/KPEV_4ue_PR05/ABC4ue_PR05_DRG_1x_32bpp.png", "gfx/KPEV_4ue_PR05/ABC4ue_PR05_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4ue_PR05_DRG_ABC
+switch(FEAT_TRAINS, SELF, switch_ITEM_4ue_PR05_DRG_ABC_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_4ue_PR05_ABC_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4ue_PR05_DRG_ABC
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4ue_PR05_DRG_ABC, extra_callback_info1) {
+							1 ..2: return ITEM_4ue_PR05_DRG_ABC;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Express Coach - 1st/2nd/3rd class (ID 11185, variant_group 7511)
+item (FEAT_TRAINS, ITEM_4ue_PR05_DRG_ABC, 11185)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4ue_PR05_DRG_ABC);
+						variant_group:					7511;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						35 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_4ue_PR05_DRG_ABC_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_4ue_PR05;
+			articulated_part				: switch_articulated_ITEM_4ue_PR05_DRG_ABC;
+			purchase						: spriteset_spriteset_4ue_PR05_ABC_DRG_purchase;
+			cost_factor						: 345;
+			running_cost_factor				: switch_running_cost_4ue_PR05;	
+			purchase_running_cost_factor	: 1700;
+			cargo_age_period				: switch_cargo_aging_4ue_PR05;							
+			 }
+		}
+
+// Purchase sprite (4ue_PR05_C_DRG)
+spriteset (spriteset_spriteset_4ue_PR05_C_DRG_purchase, "gfx/KPEV_4ue_PR05/C4ue_PR05_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4ue_PR05_C_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/KPEV_4ue_PR05/C4ue_PR05_DRG_1x_32bpp.png", "gfx/KPEV_4ue_PR05/C4ue_PR05_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4ue_PR05_DRG_C
+switch(FEAT_TRAINS, SELF, switch_ITEM_4ue_PR05_DRG_C_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_4ue_PR05_C_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4ue_PR05_DRG_C
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4ue_PR05_DRG_C, extra_callback_info1) {
+							1 ..2: return ITEM_4ue_PR05_DRG_C;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Express Coach - 3rd class (ID 11186, variant_group 7511)
+item (FEAT_TRAINS, ITEM_4ue_PR05_DRG_C, 11186)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4ue_PR05_DRG_C);
+						variant_group:					7511;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					40;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						35 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_4ue_PR05_DRG_C_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_4ue_PR05;
+			articulated_part				: switch_articulated_ITEM_4ue_PR05_DRG_C;
+			purchase						: spriteset_spriteset_4ue_PR05_C_DRG_purchase;
+			cost_factor						: 345;
+			running_cost_factor				: switch_running_cost_4ue_PR05;	
+			purchase_running_cost_factor	: 1700;
+			cargo_age_period				: switch_cargo_aging_4ue_PR05;							
+			 }
+		}
+
+// Purchase sprite (4ue_PR05_AB_DB)
+spriteset (spriteset_spriteset_4ue_PR05_AB_DB_purchase, "gfx/KPEV_4ue_PR05/AB4ue_PR05_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4ue_PR05_AB_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/KPEV_4ue_PR05/AB4ue_PR05_DB_1x_32bpp.png", "gfx/KPEV_4ue_PR05/AB4ue_PR05_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4ue_PR05_DB_AB
+switch(FEAT_TRAINS, SELF, switch_ITEM_4ue_PR05_DB_AB_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_4ue_PR05_AB_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4ue_PR05_DB_AB
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4ue_PR05_DB_AB, extra_callback_info1) {
+							1 ..2: return ITEM_4ue_PR05_DB_AB;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 4-axle Express Coach - 1st/2nd class (ID 11187, variant_group 7512)
+item (FEAT_TRAINS, ITEM_4ue_PR05_DB_AB, 11187)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4ue_PR05_DB_AB);
+						variant_group:					7512;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					14;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						35 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_4ue_PR05_DB_AB_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_4ue_PR05;
+			articulated_part				: switch_articulated_ITEM_4ue_PR05_DB_AB;
+			purchase						: spriteset_spriteset_4ue_PR05_AB_DB_purchase;
+			cost_factor						: 345;
+			running_cost_factor				: switch_running_cost_4ue_PR05;	
+			purchase_running_cost_factor	: 1700;
+			cargo_age_period				: switch_cargo_aging_4ue_PR05;							
+			 }
+		}
+
+// Purchase sprite (4ue_PR05_B_DB)
+spriteset (spriteset_spriteset_4ue_PR05_B_DB_purchase, "gfx/KPEV_4ue_PR05/B4ue_PR05_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4ue_PR05_B_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/KPEV_4ue_PR05/B4ue_PR05_DB_1x_32bpp.png", "gfx/KPEV_4ue_PR05/B4ue_PR05_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4ue_PR05_DB_B
+switch(FEAT_TRAINS, SELF, switch_ITEM_4ue_PR05_DB_B_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_4ue_PR05_B_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4ue_PR05_DB_B
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4ue_PR05_DB_B, extra_callback_info1) {
+							1 ..2: return ITEM_4ue_PR05_DB_B;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 4-axle Express Coach - 2nd class (ID 11188, variant_group 7512)
+item (FEAT_TRAINS, ITEM_4ue_PR05_DB_B, 11188)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4ue_PR05_DB_B);
+						variant_group:					7512;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					14;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						35 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_4ue_PR05_DB_B_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_4ue_PR05;
+			articulated_part				: switch_articulated_ITEM_4ue_PR05_DB_B;
+			purchase						: spriteset_spriteset_4ue_PR05_B_DB_purchase;
+			cost_factor						: 345;
+			running_cost_factor				: switch_running_cost_4ue_PR05;	
+			purchase_running_cost_factor	: 1700;
+			cargo_age_period				: switch_cargo_aging_4ue_PR05;							
+			 }
+		}
+
+// Purchase sprite (4ue_PR05_A_DB)
+spriteset (spriteset_spriteset_4ue_PR05_A_DB_purchase, "gfx/KPEV_4ue_PR05/A4ue_PR05_DB_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_4ue_PR05_A_DB_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/KPEV_4ue_PR05/A4ue_PR05_DB_1x_32bpp.png", "gfx/KPEV_4ue_PR05/A4ue_PR05_DB_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_4ue_PR05_DB_A
+switch(FEAT_TRAINS, SELF, switch_ITEM_4ue_PR05_DB_A_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return switch_spritestack_4ue_PR05_A_DB;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_4ue_PR05_DB_A
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_4ue_PR05_DB_A, extra_callback_info1) {
+							1 ..2: return ITEM_4ue_PR05_DB_A;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB 4-axle Express Coach - 1st class (ID 11189, variant_group 7512)
+item (FEAT_TRAINS, ITEM_4ue_PR05_DB_A, 11189)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_4ue_PR05_DB_A);
+						variant_group:					7512;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1946,01,01);
+						model_life: 					14;
+						vehicle_life: 					40;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						refittable_cargo_classes:		bitmask(CC_PASSENGERS);
+						cargo_allow_refit:				[PASS, TOUR];
+						loading_speed:					9;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						35 ton;
+						dual_headed: 					0;
+						default_cargo_type:				PASS;
+						cargo_capacity:					24;
+						ai_engine_rank: 				0;
+						length: 						8;												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_4ue_PR05_DB_A_graphics;
+			additional_text					: string(STR_DESC_EXPRESS);
+			length							: switch_length_4ue_PR05;
+			articulated_part				: switch_articulated_ITEM_4ue_PR05_DB_A;
+			purchase						: spriteset_spriteset_4ue_PR05_A_DB_purchase;
+			cost_factor						: 345;
+			running_cost_factor				: switch_running_cost_4ue_PR05;	
+			purchase_running_cost_factor	: 1700;
+			cargo_age_period				: switch_cargo_aging_4ue_PR05;							
+			 }
+		}

@@ -172,7 +172,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_LOCO_BUILD, 5010)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -239,7 +239,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_LOCO_CURRENT, 5011)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -301,7 +301,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_LOCO_SCHWARZ, 5012)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -363,7 +363,7 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_LOCO_OZEANBLAU, 5013)
 						
 			//Train specific properties
 						sprite_id: 						SPRITE_ID_NEW_TRAIN;
-						speed: 							120 km/h;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
 						refit_cost: 					0;
 						track_type: 					RAIL;	
 						power:  						1 hp;
@@ -390,3 +390,307 @@ item (FEAT_TRAINS , ITEM_HASENKASTEN_LOCO_OZEANBLAU, 5013)
 			running_cost_factor			: switch_running_cost_Hasenkasten_LOCO;							
 			}
 	}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11000-11003) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (Hasenkasten_LOCO_schwarz)
+spriteset (spriteset_spriteset_Hasenkasten_LOCO_schwarz_purchase, "gfx\N_WAGEN_DVT/Hasenkasten_LOCO_schwarz_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Hasenkasten_LOCO_schwarz_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN_DVT/Hasenkasten_LOCO_schwarz_1x_32bpp.png", "gfx\N_WAGEN_DVT/Hasenkasten_LOCO_schwarz_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_HASENKASTEN_LOCO_SCHWARZ_GANGWAY
+switch(FEAT_TRAINS, SELF, switch_ITEM_HASENKASTEN_LOCO_SCHWARZ_GANGWAY_graphics, position_in_vehid_chain  % 3) {
+								0:     spriteset_empty;
+								1:     return switch_spritestack_Hasenkasten_LOCO_schwarz;
+								2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_HASENKASTEN_LOCO_SCHWARZ_GANGWAY
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_HASENKASTEN_LOCO_SCHWARZ_GANGWAY, extra_callback_info1) {
+							1 .. 2: return ITEM_HASENKASTEN_LOCO_SCHWARZ_GANGWAY;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Coach DVT "Hasenkasten" w/ black frame - w/ gangway (ID 11000, variant_group 5012)
+item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_SCHWARZ_GANGWAY, 11000)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_HASENKASTEN_LOCO_SCHWARZ_GANGWAY);
+						variant_group:					5012;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1961,01,01);
+						model_life: 					30;
+						vehicle_life: 					30;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						cargo_allow_refit:              [PASS, TOUR, MAIL, GOOD, VALU];
+						loading_speed:					15;
+						cargo_capacity:                 32 ;
+						cost_factor: 					108;
+						running_cost_factor: 			90;
+						running_cost_base:              RUNNING_COST_DIESEL;	
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;	
+						power:  						1 hp;
+						weight: 						28 ton;
+						ai_engine_rank: 				0;
+						engine_class: 					ENGINE_CLASS_DIESEL;
+						visual_effect_and_powered: 		visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 2, DISABLE_WAGON_POWER);
+						dual_headed: 					0;
+						tractive_effort_coefficient: 	0.001;
+						length: 						8;
+											
+			}
+
+		//Vehicels Graphics
+			graphics
+			{
+			default						: switch_ITEM_HASENKASTEN_LOCO_SCHWARZ_GANGWAY_graphics;
+			additional_text				: string(STR_DESC_HASE);
+			length						: switch_length_Hasenkasten_LOCO;
+			articulated_part			: switch_articulated_ITEM_HASENKASTEN_LOCO_SCHWARZ_GANGWAY;
+			purchase					: spriteset_spriteset_Hasenkasten_LOCO_schwarz_purchase;
+			speed						: switch_speed_Hasenkasten_LOCO;
+			cost_factor					: 23;
+			running_cost_factor			: switch_running_cost_Hasenkasten_LOCO;							
+			}
+	}
+
+// Purchase sprite (Hasenkasten_LOCO_schwarz_ohne)
+spriteset (spriteset_spriteset_Hasenkasten_LOCO_schwarz_ohne_purchase, "gfx\N_WAGEN_DVT/Hasenkasten_LOCO_schwarz_ohne_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Hasenkasten_LOCO_schwarz_ohne_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN_DVT/Hasenkasten_LOCO_schwarz_ohne_1x_32bpp.png", "gfx\N_WAGEN_DVT/Hasenkasten_LOCO_schwarz_ohne_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_HASENKASTEN_LOCO_SCHWARZ_NO_GANGWAY
+switch(FEAT_TRAINS, SELF, switch_ITEM_HASENKASTEN_LOCO_SCHWARZ_NO_GANGWAY_graphics, position_in_vehid_chain  % 3) {
+								0:     spriteset_empty;
+								1:     return switch_spritestack_Hasenkasten_LOCO_schwarz_ohne;
+								2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_HASENKASTEN_LOCO_SCHWARZ_NO_GANGWAY
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_HASENKASTEN_LOCO_SCHWARZ_NO_GANGWAY, extra_callback_info1) {
+							1 .. 2: return ITEM_HASENKASTEN_LOCO_SCHWARZ_NO_GANGWAY;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Coach DVT "Hasenkasten" w/ black frame - w/o gangway (ID 11001, variant_group 5012)
+item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_SCHWARZ_NO_GANGWAY, 11001)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_HASENKASTEN_LOCO_SCHWARZ_NO_GANGWAY);
+						variant_group:					5012;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1961,01,01);
+						model_life: 					30;
+						vehicle_life: 					30;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						cargo_allow_refit:              [PASS, TOUR, MAIL, GOOD, VALU];
+						loading_speed:					15;
+						cargo_capacity:                 32 ;
+						cost_factor: 					108;
+						running_cost_factor: 			90;
+						running_cost_base:              RUNNING_COST_DIESEL;	
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;	
+						power:  						1 hp;
+						weight: 						28 ton;
+						ai_engine_rank: 				0;
+						engine_class: 					ENGINE_CLASS_DIESEL;
+						visual_effect_and_powered: 		visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 2, DISABLE_WAGON_POWER);
+						dual_headed: 					0;
+						tractive_effort_coefficient: 	0.001;
+						length: 						8;
+											
+			}
+
+		//Vehicels Graphics
+			graphics
+			{
+			default						: switch_ITEM_HASENKASTEN_LOCO_SCHWARZ_NO_GANGWAY_graphics;
+			additional_text				: string(STR_DESC_HASE);
+			length						: switch_length_Hasenkasten_LOCO;
+			articulated_part			: switch_articulated_ITEM_HASENKASTEN_LOCO_SCHWARZ_NO_GANGWAY;
+			purchase					: spriteset_spriteset_Hasenkasten_LOCO_schwarz_ohne_purchase;
+			speed						: switch_speed_Hasenkasten_LOCO;
+			cost_factor					: 23;
+			running_cost_factor			: switch_running_cost_Hasenkasten_LOCO;							
+			}
+	}
+
+// Purchase sprite (Hasenkasten_LOCO_ozeanblau)
+spriteset (spriteset_spriteset_Hasenkasten_LOCO_ozeanblau_purchase, "gfx\N_WAGEN_DVT/Hasenkasten_LOCO_ozeanblau_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Hasenkasten_LOCO_ozeanblau_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN_DVT/Hasenkasten_LOCO_ozeanblau_1x_32bpp.png", "gfx\N_WAGEN_DVT/Hasenkasten_LOCO_ozeanblau_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_HASENKASTEN_LOCO_OZEANBLAU_GANGWAY
+switch(FEAT_TRAINS, SELF, switch_ITEM_HASENKASTEN_LOCO_OZEANBLAU_GANGWAY_graphics, position_in_vehid_chain  % 3) {
+								0:     spriteset_empty;
+								1:     return switch_spritestack_Hasenkasten_LOCO_ozeanblau;
+								2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_HASENKASTEN_LOCO_OZEANBLAU_GANGWAY
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_HASENKASTEN_LOCO_OZEANBLAU_GANGWAY, extra_callback_info1) {
+							1 .. 2: return ITEM_HASENKASTEN_LOCO_OZEANBLAU_GANGWAY;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Coach DVT "Hasenkasten" w/ oceanblue frame - w/ gangway (ID 11002, variant_group 5013)
+item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_OZEANBLAU_GANGWAY, 11002)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_HASENKASTEN_LOCO_OZEANBLAU_GANGWAY);
+						variant_group:					5013;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1975,01,01);
+						model_life: 					16;
+						vehicle_life: 					30;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						cargo_allow_refit:              [PASS, TOUR, MAIL, GOOD, VALU];
+						loading_speed:					15;
+						cargo_capacity:                 32 ;
+						cost_factor: 					108;
+						running_cost_factor: 			90;
+						running_cost_base:              RUNNING_COST_DIESEL;	
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;	
+						power:  						1 hp;
+						weight: 						28 ton;
+						ai_engine_rank: 				0;
+						engine_class: 					ENGINE_CLASS_DIESEL;
+						visual_effect_and_powered: 		visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 2, DISABLE_WAGON_POWER);
+						dual_headed: 					0;
+						tractive_effort_coefficient: 	0.001;
+						length: 						8;
+											
+			}
+
+		//Vehicels Graphics
+			graphics
+			{
+			default						: switch_ITEM_HASENKASTEN_LOCO_OZEANBLAU_GANGWAY_graphics;
+			additional_text				: string(STR_DESC_HASE);
+			length						: switch_length_Hasenkasten_LOCO;
+			articulated_part			: switch_articulated_ITEM_HASENKASTEN_LOCO_OZEANBLAU_GANGWAY;
+			purchase					: spriteset_spriteset_Hasenkasten_LOCO_ozeanblau_purchase;
+			speed						: switch_speed_Hasenkasten_LOCO;
+			cost_factor					: 23;
+			running_cost_factor			: switch_running_cost_Hasenkasten_LOCO;							
+			}
+	}
+
+// Purchase sprite (Hasenkasten_LOCO_ozeanblau_ohne)
+spriteset (spriteset_spriteset_Hasenkasten_LOCO_ozeanblau_ohne_purchase, "gfx\N_WAGEN_DVT/Hasenkasten_LOCO_ozeanblau_ohne_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_Hasenkasten_LOCO_ozeanblau_ohne_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx\N_WAGEN_DVT/Hasenkasten_LOCO_ozeanblau_ohne_1x_32bpp.png", "gfx\N_WAGEN_DVT/Hasenkasten_LOCO_ozeanblau_ohne_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY
+switch(FEAT_TRAINS, SELF, switch_ITEM_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY_graphics, position_in_vehid_chain  % 3) {
+								0:     spriteset_empty;
+								1:     return switch_spritestack_Hasenkasten_LOCO_ozeanblau_ohne;
+								2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY, extra_callback_info1) {
+							1 .. 2: return ITEM_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY;
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DB n-Coach DVT "Hasenkasten" w/ oceanblue frame - w/o gangway (ID 11003, variant_group 5013)
+item (FEAT_TRAINS, ITEM_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY, 11003)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY);
+						variant_group:					5013;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1975,01,01);
+						model_life: 					16;
+						vehicle_life: 					30;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						misc_flags: 					bitmask(TRAIN_FLAG_SPRITE_STACK);
+						cargo_allow_refit:              [PASS, TOUR, MAIL, GOOD, VALU];
+						loading_speed:					15;
+						cargo_capacity:                 32 ;
+						cost_factor: 					108;
+						running_cost_factor: 			90;
+						running_cost_base:              RUNNING_COST_DIESEL;	
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							(wagon_speed_limits ? 120 : 999) km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;	
+						power:  						1 hp;
+						weight: 						28 ton;
+						ai_engine_rank: 				0;
+						engine_class: 					ENGINE_CLASS_DIESEL;
+						visual_effect_and_powered: 		visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 2, DISABLE_WAGON_POWER);
+						dual_headed: 					0;
+						tractive_effort_coefficient: 	0.001;
+						length: 						8;
+											
+			}
+
+		//Vehicels Graphics
+			graphics
+			{
+			default						: switch_ITEM_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY_graphics;
+			additional_text				: string(STR_DESC_HASE);
+			length						: switch_length_Hasenkasten_LOCO;
+			articulated_part			: switch_articulated_ITEM_HASENKASTEN_LOCO_OZEANBLAU_NO_GANGWAY;
+			purchase					: spriteset_spriteset_Hasenkasten_LOCO_ozeanblau_ohne_purchase;
+			speed						: switch_speed_Hasenkasten_LOCO;
+			cost_factor					: 23;
+			running_cost_factor			: switch_running_cost_Hasenkasten_LOCO;							
+			}
+	}
+
+// OpenTTD 16 uses the matching unpowered HasCab DVT wagon.
+if (openttd_version >= version_openttd(16, 0)) {
+    disable_item(FEAT_TRAINS, 5010, 5010);
+    disable_item(FEAT_TRAINS, 5011, 5011);
+    disable_item(FEAT_TRAINS, 5012, 5012);
+    disable_item(FEAT_TRAINS, 5013, 5013);
+    disable_item(FEAT_TRAINS, 11000, 11000);
+    disable_item(FEAT_TRAINS, 11001, 11001);
+    disable_item(FEAT_TRAINS, 11002, 11002);
+    disable_item(FEAT_TRAINS, 11003, 11003);
+}

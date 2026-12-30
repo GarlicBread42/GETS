@@ -505,3 +505,279 @@ item (FEAT_TRAINS , ITEM_PW4ue_DB, 5829)
 			running_cost_factor				: switch_running_cost_PW4ue;			
 			 }
 		}
+
+
+//######################################################################
+//### Manual class/sprite selection variants (IDs 11282-11285) ###
+//######################################################################
+// Fixed purchase-menu variants nested via variant_group under their
+// parent livery item so players can pick a specific class or sprite.
+// Original randomized items are kept unchanged for savegame compatibility.
+
+// Purchase sprite (PW4ue_GW_KPEV)
+spriteset (spriteset_spriteset_PW4ue_GW_KPEV_purchase, "gfx/PW4ue/PW4ue_GW_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PW4ue_GW_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/PW4ue/PW4ue_GW_KPEV_1x_32bpp.png", "gfx/PW4ue/PW4ue_GW_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_PW4ue_KPEV_GW
+switch(FEAT_TRAINS, SELF, switch_ITEM_PW4ue_KPEV_GW_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PW4ue_GW_KPEV;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_PW4ue_KPEV_GW
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_PW4ue_KPEV_GW, extra_callback_info1) {
+							1 .. 2 : return ITEM_PW4ue_KPEV_GW;				
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// KPEV 4-axle Express Baggage Car - w/ gangway (ID 11282, variant_group 5827)
+item (FEAT_TRAINS, ITEM_PW4ue_KPEV_GW, 11282)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_PW4ue_KPEV_GW);
+						variant_group:					5827;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1902,01,01);
+						model_life: 					58;
+						vehicle_life: 					20;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask();
+						cargo_allow_refit:				[MAIL, GOOD, VALU];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						41 ton;
+						dual_headed: 					0;
+						default_cargo_type:				MAIL;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_PW4ue_KPEV_GW_graphics;
+			additional_text					: string(STR_DESC_BAGG_EXP);
+			length							: switch_length_PW4ue;
+			articulated_part				: switch_articulated_ITEM_PW4ue_KPEV_GW;
+			purchase						: spriteset_spriteset_PW4ue_GW_KPEV_purchase;
+			cost_factor						: 230;
+			running_cost_factor				: switch_running_cost_PW4ue;			
+			 }
+		}
+
+// Purchase sprite (PW4ue_NGW_KPEV)
+spriteset (spriteset_spriteset_PW4ue_NGW_KPEV_purchase, "gfx/PW4ue/PW4ue_NGW_KPEV_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PW4ue_NGW_KPEV_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/PW4ue/PW4ue_NGW_KPEV_1x_32bpp.png", "gfx/PW4ue/PW4ue_NGW_KPEV_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_PW4ue_KPEV_NGW
+switch(FEAT_TRAINS, SELF, switch_ITEM_PW4ue_KPEV_NGW_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PW4ue_NGW_KPEV;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_PW4ue_KPEV_NGW
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_PW4ue_KPEV_NGW, extra_callback_info1) {
+							1 .. 2 : return ITEM_PW4ue_KPEV_NGW;				
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// KPEV 4-axle Express Baggage Car - w/o gangway (ID 11283, variant_group 5827)
+item (FEAT_TRAINS, ITEM_PW4ue_KPEV_NGW, 11283)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_PW4ue_KPEV_NGW);
+						variant_group:					5827;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1902,01,01);
+						model_life: 					58;
+						vehicle_life: 					20;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask();
+						cargo_allow_refit:				[MAIL, GOOD, VALU];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						41 ton;
+						dual_headed: 					0;
+						default_cargo_type:				MAIL;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_PW4ue_KPEV_NGW_graphics;
+			additional_text					: string(STR_DESC_BAGG_EXP);
+			length							: switch_length_PW4ue;
+			articulated_part				: switch_articulated_ITEM_PW4ue_KPEV_NGW;
+			purchase						: spriteset_spriteset_PW4ue_NGW_KPEV_purchase;
+			cost_factor						: 230;
+			running_cost_factor				: switch_running_cost_PW4ue;			
+			 }
+		}
+
+// Purchase sprite (PW4ue_GW_DRG)
+spriteset (spriteset_spriteset_PW4ue_GW_DRG_purchase, "gfx/PW4ue/PW4ue_GW_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PW4ue_GW_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/PW4ue/PW4ue_GW_DRG_1x_32bpp.png", "gfx/PW4ue/PW4ue_GW_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_PW4ue_DRG_GW
+switch(FEAT_TRAINS, SELF, switch_ITEM_PW4ue_DRG_GW_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PW4ue_GW_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_PW4ue_DRG_GW
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_PW4ue_DRG_GW, extra_callback_info1) {
+							1 .. 2 : return ITEM_PW4ue_DRG_GW;				
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Express Baggage Car - w/ gangway (ID 11284, variant_group 5828)
+item (FEAT_TRAINS, ITEM_PW4ue_DRG_GW, 11284)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_PW4ue_DRG_GW);
+						variant_group:					5828;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					40;
+						vehicle_life: 					20;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask();
+						cargo_allow_refit:				[MAIL, GOOD, VALU];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						41 ton;
+						dual_headed: 					0;
+						default_cargo_type:				MAIL;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_PW4ue_DRG_GW_graphics;
+			additional_text					: string(STR_DESC_BAGG_EXP);
+			length							: switch_length_PW4ue;
+			articulated_part				: switch_articulated_ITEM_PW4ue_DRG_GW;
+			purchase						: spriteset_spriteset_PW4ue_GW_DRG_purchase;
+			cost_factor						: 230;
+			running_cost_factor				: switch_running_cost_PW4ue;			
+			 }
+		}
+
+// Purchase sprite (PW4ue_NGW_DRG)
+spriteset (spriteset_spriteset_PW4ue_NGW_DRG_purchase, "gfx/PW4ue/PW4ue_NGW_DRG_1x_8bpp.png")
+	{template_purchase(0, 0)}
+alternative_sprites (spriteset_spriteset_PW4ue_NGW_DRG_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/PW4ue/PW4ue_NGW_DRG_1x_32bpp.png", "gfx/PW4ue/PW4ue_NGW_DRG_1x_mask.png")
+	{template_purchase(0, 0)}
+
+// Fixed graphics switch for ITEM_PW4ue_DRG_NGW
+switch(FEAT_TRAINS, SELF, switch_ITEM_PW4ue_DRG_NGW_graphics, position_in_vehid_chain  % 3) {
+							0:     spriteset_empty;
+							1:     return spritegroup_PW4ue_NGW_DRG;
+							2:     spriteset_empty;}
+
+// Articulated part self-reference for ITEM_PW4ue_DRG_NGW
+switch (FEAT_TRAINS, SELF, switch_articulated_ITEM_PW4ue_DRG_NGW, extra_callback_info1) {
+							1 .. 2 : return ITEM_PW4ue_DRG_NGW;				
+								return CB_RESULT_NO_MORE_ARTICULATED_PARTS;}
+
+// DRG 4-axle Express Baggage Car - w/o gangway (ID 11285, variant_group 5828)
+item (FEAT_TRAINS, ITEM_PW4ue_DRG_NGW, 11285)
+{
+	//property Block
+			property 
+			{
+			//common properties
+						name: 							string(STR_NAME_PW4ue_DRG_NGW);
+						variant_group:					5828;
+						extra_flags:					bitmask(VEHICLE_FLAG_DISABLE_NEW_VEHICLE_MESSAGE, VEHICLE_FLAG_DISABLE_EXCLUSIVE_PREVIEW);
+						climates_available: 			ALL_CLIMATES;
+						introduction_date: 				date(1920,01,01);
+						model_life: 					40;
+						vehicle_life: 					20;
+						retire_early:					-10;						
+						reliability_decay: 				20;
+						refittable_cargo_classes:		bitmask();
+						cargo_allow_refit:				[MAIL, GOOD, VALU];
+						loading_speed:					8;
+						cost_factor:                    108;
+						running_cost_base:              RUNNING_COST_DIESEL;
+						running_cost_factor: 			90;
+						
+			//Train specific properties
+						sprite_id: 						SPRITE_ID_NEW_TRAIN;
+						speed: 							120 km/h;
+						refit_cost: 					0;
+						track_type: 					RAIL;						
+						weight: 						41 ton;
+						dual_headed: 					0;
+						default_cargo_type:				MAIL;
+						cargo_capacity:					32;
+						ai_engine_rank: 				0;
+						length: 						8;
+												
+			}
+			
+	//Vehicels Graphics
+			graphics
+			{
+			default							: switch_ITEM_PW4ue_DRG_NGW_graphics;
+			additional_text					: string(STR_DESC_BAGG_EXP);
+			length							: switch_length_PW4ue;
+			articulated_part				: switch_articulated_ITEM_PW4ue_DRG_NGW;
+			purchase						: spriteset_spriteset_PW4ue_NGW_DRG_purchase;
+			cost_factor						: 230;
+			running_cost_factor				: switch_running_cost_PW4ue;			
+			 }
+		}
