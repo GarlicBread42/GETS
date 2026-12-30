@@ -1,4 +1,5 @@
 import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -18,6 +19,16 @@ class VersionTests(unittest.TestCase):
     def test_beta_build_version_is_accepted(self):
         with patch.dict("os.environ", {"GETS_BUILD_VERSION": "0.8-beta.feat-example.42"}):
             self.assertEqual(read_version(), "0.8-beta.feat-example.42")
+
+    def test_nml_compiler_is_available(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "nmlc"), "--version"],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        self.assertTrue(result.stdout.startswith("0.9.0"), result.stdout)
 
 
 class DvtCoverageTests(unittest.TestCase):
